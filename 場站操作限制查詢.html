@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03k">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03l">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -1107,74 +1107,6 @@ html[data-mode="dark"] .wxcard .k.fm{color:#9DB8FF}html[data-mode="dark"] .wxcar
 html[data-mode="dark"] .wxcard .tt-row .ch span.w{color:#F6C273}html[data-mode="dark"] .wxcard .tt-row .ch span.n{color:#FF9B93}
 html[data-mode="dark"] .wxcard .tt-sum.w{background:rgba(242,170,69,.14)}html[data-mode="dark"] .wxcard .tt-sum.n{background:rgba(242,105,95,.14)}
 </style>
-<style id="jma-css">
-/* ===== v2026.12.03g：氣象廳快速檢視 ===== */
-.wxcard .jma.in{display:inline-flex;gap:6px;align-self:center;letter-spacing:0}
-.wxcard .jma.in .jb{min-height:34px;padding:0 12px;font-size:13px}
-.wxcard .jma-sec{margin-bottom:10px}
-@media (max-width:520px){ .wxcard .jma-sec .jt{display:none} .wxcard .jma.in .jb{padding:0 13px;font-size:13px} .wxcard .jma.in .jb::before{display:none} }
-.wxcard .jma .jb{justify-content:center}
-.wxcard .jma .jl{font-size:12.5px;font-weight:800;color:var(--muted);margin-right:2px}
-.wxcard .jma .jb{appearance:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;min-height:36px;padding:0 14px;border-radius:999px;color:var(--text);
-  background:var(--panel);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(20,24,32,.06);display:inline-flex;align-items:center;gap:6px}
-.wxcard .jma .jb::before{content:"";width:14px;height:14px;background:currentColor;opacity:.7;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M9 10v10'/%3E%3C/svg%3E") center/contain no-repeat;
-          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M9 10v10'/%3E%3C/svg%3E") center/contain no-repeat}
-.wxcard .jma .jb:active{transform:translateY(1px)}
-html.jm-open,html.jm-open body{overflow:hidden}
-.jmav{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:rgba(12,14,18,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.jmav[hidden]{display:none}
-.jm-sheet{width:min(1240px,100%);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 24px);display:flex;flex-direction:column;background:var(--panel,#fff);color:var(--text);
-  border-radius:20px 20px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.4);padding-bottom:env(safe-area-inset-bottom,0px);animation:jmup .22s ease-out;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
-@media (min-width:761px){ .jmav{align-items:center} .jm-sheet{border-radius:20px;max-height:92vh;width:min(1240px,calc(100% - 48px))} }
-@keyframes jmup{from{transform:translateY(24px);opacity:0}}
-.jm-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 16px 8px;background:var(--panel,#fff);border-radius:20px 20px 0 0}
-.jm-t{display:flex;flex-direction:column;min-width:0}
-.jm-t b{font-size:18px;letter-spacing:.02em}
-.jm-t small{font-size:12.5px;color:var(--muted)}
-.jm-t .jm-u{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
-.jm-x{margin-left:auto;appearance:none;border:0;cursor:pointer;width:38px;height:38px;border-radius:50%;font-size:16px;color:var(--text);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.jm-seg{flex:none;display:flex;gap:4px;margin:0 16px 10px;padding:4px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2)}
-.jm-seg button{flex:1;appearance:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;min-height:36px;border-radius:9px;color:var(--muted);background:transparent}
-.jm-seg button[aria-selected="true"]{color:var(--text);background:var(--panel,#fff);box-shadow:0 1px 3px rgba(20,24,32,.15),inset 0 0 0 1px var(--line2)}
-.jm-body{position:relative;flex:none;min-height:220px;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:#fff;margin:0 12px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2)}
-.jm-body img{display:block;width:100%;height:auto}
-.jm-body.zoom img{width:auto;max-width:none}
-.jm-load{padding:60px 20px;text-align:center;font-size:13.5px;color:#6B7280}
-.jm-load.err{color:#B42A22;line-height:1.7}
-.jm-f{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px 14px;font-size:12px;color:var(--muted)}
-.jm-f #jmHint{flex:1 1 200px}
-.jm-z{appearance:none;border:0;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;min-height:34px;padding:0 12px;border-radius:999px;color:var(--text);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.jm-f a{font-size:12.5px;font-weight:700;color:var(--gold,#3E63DD);text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
-html[data-mode="dark"] .jmav{background:rgba(0,0,0,.6)}
-/* v2026.12.03h：時系列綜整摘要 */
-.jm-sum{flex:none;margin:0 16px 10px;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2);overflow:hidden}
-.jm-sum.w{background:rgba(240,160,48,.09);box-shadow:inset 0 0 0 1px rgba(240,160,48,.3)}
-.jm-sum.n{background:rgba(229,72,62,.07);box-shadow:inset 0 0 0 1px rgba(229,72,62,.28)}
-.jm-sum>summary{list-style:none;display:flex;align-items:baseline;gap:8px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:800}
-.jm-sum>summary::-webkit-details-marker{display:none}
-.jm-sum>summary::before{content:"";align-self:center;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
-.jm-sum[open]>summary::before{transform:rotate(45deg)}
-.jm-sum>summary small{font-size:11.5px;font-weight:500;color:var(--muted)}
-#jmSum{padding:0 14px 12px}
-.jms-h{font-size:14px;line-height:1.6;padding:8px 10px;border-radius:10px;margin-bottom:6px;background:var(--panel,#fff)}
-.jms-h.ok{color:#17805A;font-weight:700}
-.jms-h b{font-variant-numeric:tabular-nums}
-.jms-l{display:flex;flex-direction:column}
-.jms-r{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:6px 2px;border-top:1px solid var(--line2);font-size:13px;line-height:1.6}
-.jms-r:first-child{border-top:0}
-.jms-r u{text-decoration:none;font-weight:800;color:var(--muted)}
-.jms-r span{font-variant-numeric:tabular-nums}
-#jmSum .v1{background:#FFF27A;color:#5A4500;border-radius:4px;padding:0 4px;font-weight:700}
-#jmSum .v2{background:#FFC2DA;color:#8A1240;border-radius:4px;padding:0 4px;font-weight:700}
-#jmSum i.jl1,#jmSum i.jl2{font-style:normal;font-size:11px;font-weight:800;padding:0 5px;border-radius:4px;margin:0 3px 0 2px}
-#jmSum i.jl1{background:#FFF27A;color:#5A4500}#jmSum i.jl2{background:#FFC2DA;color:#8A1240}
-.jms-n{margin-top:6px;font-size:11.5px;line-height:1.6;color:var(--muted)}
-.jms-empty{font-size:13px;color:var(--muted);padding:6px 2px}
-html[data-mode="dark"] .jms-h.ok{color:#7FE0B4}
-
-
-</style>
 </head>
 <body>
 <div class="wrap">
@@ -1196,7 +1128,7 @@ html[data-mode="dark"] .jms-h.ok{color:#7FE0B4}
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03k</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03l</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -7350,10 +7282,7 @@ I18N.init();
     var more = '<a href="' + link + '" target="_blank" rel="noopener">METAR／TAF</a>';
     if(!st) return {cls:"", h:'<div class="t">' + title + '</div><div class="src">' + T("此站尚未設定天氣資料","No weather source for this station") + "</div>"};
     if(!e || e.loading) return {cls:"", h:'<div class="t">' + title + "<small>" + T("讀取中…","Loading…") + "</small></div>"};
-    /* v2026.12.03i：日本氣象廳區塊改成與「實況 METAR」「預報 TAF」相同的標題樣式 */
-    var jmaRow = /^R[JO]/.test(st[0]) ? '<div class="tt-sec jma-sec"><span class="src">' + T("日本氣象廳","JMA") + "</span>" + '<span class="jt">' + T("官方圖表","Official charts") + "</span>" +
-      '<span class="jma in"><button type="button" class="jb" data-jma="' + st[0] + '" data-jv="t1">' + T("時系列預報","Sequential forecast") + '</button><button type="button" class="jb" data-jma="' + st[0] + '" data-jv="c">' + T("氣象解說","WX commentary") + "</button></span></div>" : "";
-    if(e.fail) return {cls:"", h:'<div class="t">' + title + '</div><div class="src">' + T("天氣暫時無法讀取，","Weather unavailable. ") + more + "</div>" + jmaRow};
+    if(e.fail) return {cls:"", h:'<div class="t">' + title + '</div><div class="src">' + T("天氣暫時無法讀取，","Weather unavailable. ") + more + "</div>"};
     if(e.model){
       var c = e.model, w = c.weather_code;
       return {cls:"", h:'<div class="t">' + title + "<small>" + T("模式估計（非 METAR）","Model estimate (not METAR)") + '</small></div>' +
@@ -7406,8 +7335,6 @@ I18N.init();
            (A.notes.length ? '<div class="taf"><b>' + T("TAF 預報","TAF") + "</b>" + A.notes.slice(0,3).map(esc2).join("、") + "</div>"
          : '<div class="taf ok"><b>' + T("TAF 預報","TAF") + "</b>" + T("效期內未達警戒門檻","Below thresholds for the valid period") + "</div>");
     } else h += '<div class="taf">' + T("此站沒有 TAF，僅顯示實況","No TAF; observation only") + "</div>";
-    /* v2026.12.03g：日本場站加「氣象廳」快速檢視（時系列預報 Part1／Part2、氣象解說），按下直接在 app 內看圖 */
-    h += jmaRow;
     if(m && m.rawOb) h += '<div class="raw">' + esc2(m.rawOb) + "</div>";
     if(e.taf && e.taf.rawTAF) h += '<details class="rawtaf"><summary>' + T("TAF 原文","Raw TAF") + '</summary><div class="raw">' + esc2(e.taf.rawTAF) + "</div></details>";
     /* v2026.12.03f：時效膠囊移到各自區塊標題旁（METAR→實況、TAF→預報）；沒有該區塊時才留在上方 */
@@ -7462,7 +7389,6 @@ I18N.init();
     updateLive = function(){ var r = _ul.apply(this, arguments); try{ wxInject(); }catch(e){} window.cdTick(); return r; };
     try{ if(typeof current !== "undefined" && current) updateLive(); }catch(e){}
   }
-  window.JXWX = {ST:ST, WXC:WXC, parseTAF:parseTAF, spanOf:spanOf, TT:TT, loadWx:loadWx};
   window.cdTick();
   prefetchAll();
   setInterval(function(){ if(!document.hidden) prefetchAll(); }, 10*60000);
@@ -7495,220 +7421,5 @@ I18N.init();
 })();
 </script>
 
-<script id="jma-viewer">
-/* ===== v2026.12.03g：氣象廳時系列預報／氣象解說檢視器 ===== */
-(function(){
-  var EN = function(){ return document.documentElement.lang === "en"; }, T = function(z, e){ return EN() ? e : z; };
-  var BASE = "https://www.data.jma.go.jp/airinfo/data/";
-  var IMG = {t1:"pict/taf/QMCD98_", t2:"pict/taf/QMCJ98_", c:"pict/comment/ADJH01_"};
-  var PAGE = {t1:"awfo_taf.html?", t2:"awfo_taf.html?", c:"awfo_comment.html?"};
-  var NAME_EN = {RJAA:"Narita",RJFF:"Fukuoka",RJCC:"New Chitose",ROAH:"Naha",RJSS:"Sendai",RJBB:"Kansai",RJFT:"Kumamoto",RJGG:"Chubu",RJCH:"Hakodate",RJOT:"Takamatsu",RJBE:"Kobe",RORS:"Shimojishima"};
-  var NAME = {RJAA:"成田",RJFF:"福岡",RJCC:"新千歲",ROAH:"那霸",RJSS:"仙台",RJBB:"關西",RJFT:"熊本",RJGG:"中部",RJCH:"函館",RJOT:"高松",RJBE:"神戶",RORS:"下地島"};
-  /* ===== v2026.12.03h：時系列綜整摘要（依 TAF 逐小時推算，門檻採氣象廳圖表的黃／粉紅標示） ===== */
-  /* 跑道真方位（約略值，用來估算側風；兩向側風相同，只需一個方位） */
-  var RWY = {RJAA:[337,"34"], RJFF:[337,"34"], RJCC:[355,"01"], ROAH:[358,"36"], RJSS:[265,"27"], RJBB:[238,"24"],
-    RJFT:[248,"25"], RJGG:[358,"36"], RJCH:[298,"30"], RJOT:[258,"26"], RJBE:[269,"27"], RORS:[352,"35"]};
-  var p2 = function(n){ return String(n).padStart(2,"0"); };
-  var esc = function(x){ return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); };
-  var codeOf = function(icao){ var A = window.JXWX; if(!A) return null; for(var k in A.ST) if(A.ST[k][0] === icao) return k; return null; };
-  /* 氣象廳圖例：黃＝風 25–33kt／能見度 1000–3100m／雲幕 200–900ft；粉紅＝風 ≥34kt／能見度 ≤900m／雲幕 ≤100ft／雷雨 */
-  var jWind = function(w){ if(!w) return 0; var x = Math.max(w.spd||0, w.gst||0); return x >= 34 ? 2 : x >= 25 ? 1 : 0; };
-  var jVis = function(v){ return v == null ? 0 : v <= 900 ? 2 : v <= 3100 ? 1 : 0; };
-  var jCeil = function(c){ return !c || c.ceil == null ? 0 : c.ceil <= 100 ? 2 : c.ceil <= 900 ? 1 : 0; };
-  var jWx = function(xs){ return (xs||[]).some(function(x){ return x.ts; }) ? 2 : 0; };
-  var cross = function(w, rw){ if(!w || !rw || w.dir === "VRB" || w.dir == null || !w.spd) return null; return Math.round(Math.abs(w.spd * Math.sin(((+w.dir - rw) * Math.PI) / 180))); };
-
-  var hourly = function(P){
-    var A = window.JXWX, TTf = A.TT, now = Date.now(), H = 3600000;
-    var start = Math.max(P.validFrom, Math.floor(now / H) * H), end = Math.min(P.validTo, start + 30*H), out = [];
-    var gs = P.groups.map(function(g){ var f = g.from, t = g.to;
-      if(g.kind === "BECMG"){ var sp = A.spanOf(g.txt); if(sp) f = sp.from; }
-      var te = null; if(g.kind === "BECMG"){ var sp2 = A.spanOf(g.txt); if(sp2) te = sp2.to; }
-      return {k:g.kind, from:f == null ? P.validFrom : f, to:t == null ? P.validTo : t, te:te, it:TTf.items(g.txt), prob:g.prob}; });
-    /* 漸變期間取新舊兩者較差的值（保守） */
-    var worse = function(o, n){
-      var r = TTf.merge(o || {}, n);
-      if(o && o.wind && n.wind) r.wind = (Math.max(n.wind.spd, n.wind.gst||0) >= Math.max(o.wind.spd, o.wind.gst||0)) ? n.wind : o.wind;
-      if(o && o.vis != null && n.vis != null) r.vis = Math.min(o.vis, n.vis);
-      if(o && o.cloud && n.cloud){ var oc = o.cloud.ceil == null ? 1e9 : o.cloud.ceil, nc = n.cloud.ceil == null ? 1e9 : n.cloud.ceil; r.cloud = nc <= oc ? n.cloud : o.cloud; }
-      if(o && o.wx && n.wx){ var seen = {}; r.wx = o.wx.concat(n.wx).filter(function(x){ if(seen[x.t]) return false; seen[x.t] = 1; return true; }); }
-      return r;
-    };
-    for(var h = start; h < end; h += H){
-      var base = null, tmp = {}, tprob = null;
-      gs.forEach(function(g){
-        if(g.k === "MAIN" || g.k === "FM"){ if(g.from <= h) base = g.it; }
-        else if(g.k === "BECMG"){ if(g.from <= h) base = (g.te && h < g.te) ? worse(base, g.it) : TTf.merge(base || {}, g.it); }
-      });
-      gs.forEach(function(g){
-        if((g.k === "TEMPO" || g.k === "PROB") && g.from <= h && h < g.to){
-          ["wind","vis","cloud","wx"].forEach(function(k){ if(g.it[k] !== undefined) tmp[k] = g.it[k]; });
-          if(g.prob) tprob = g.prob;
-        }
-      });
-      out.push({h:h, b:base || {}, t:tmp, prob:tprob});
-    }
-    return out;
-  };
-  var D0 = 0, dd = function(ms){ return new Date(ms).getUTCDate(); };
-  var dl = function(ms){ return T(dd(ms) + "日 ", dd(ms) + "/"); };
-  var hz = function(ms){ return (dd(ms) !== D0 ? dl(ms) : "") + p2(new Date(ms).getUTCHours()) + "Z"; };
-  var span = function(a, b){ return (dd(a) !== D0 ? dl(a) : "") + p2(new Date(a).getUTCHours()) + "–" + (dd(b) !== dd(a) ? dl(b) : "") + p2(new Date(b).getUTCHours()) + "Z"; };
-  /* 把逐小時值切成連續段 */
-  var runs = function(rows, keyFn){
-    var out = [], cur = null;
-    rows.forEach(function(r){ var k = keyFn(r); var ks = k == null ? null : JSON.stringify(k);
-      if(cur && cur.ks === ks){ cur.b = r.h + 3600000; return; }
-      if(cur) out.push(cur); cur = ks == null ? null : {ks:ks, v:k, a:r.h, b:r.h + 3600000};
-      if(ks == null){ cur = null; } });
-    if(cur) out.push(cur);
-    return out;
-  };
-  var tag = function(l){ return l >= 2 ? '<i class="jl2">' + T("粉紅","Pink") + "</i>" : l === 1 ? '<i class="jl1">' + T("黃","Yellow") + "</i>" : ""; };
-  var mk = function(l, html){ return '<span class="' + (l >= 2 ? "v2" : l === 1 ? "v1" : "") + '">' + html + "</span>"; };
-
-  var buildSum = function(icao){
-    var A = window.JXWX; if(!A) return {h:""};
-    var code = codeOf(icao), e = code && A.WXC[code];
-    if(!e || e.loading) return {h:'<div class="jms-empty">' + T("TAF 讀取中…","Loading TAF…") + "</div>", wait:true};
-    if(!e.taf || !e.taf.rawTAF) return {h:'<div class="jms-empty">' + T("讀不到這站的 TAF，無法產生摘要；請直接看下方圖表。","No TAF for this station; see the chart below.") + "</div>"};
-    if(/\bCNL\b/.test(e.taf.rawTAF)) return {h:'<div class="jms-empty">' + T("此站 TAF 已取消（CNL），不產生摘要。","This TAF was cancelled (CNL).") + "</div>"};
-    var P = A.parseTAF(e.taf.rawTAF);
-    if(!P || P.expired || P.validFrom == null || P.validTo == null || (P.validTo <= Date.now())) return {h:'<div class="jms-empty">' + T("TAF 已過期或無法判讀，不產生摘要；請以下方圖表與最新 METAR 為準。","TAF expired or unreadable; see the chart and latest METAR.") + "</div>"};
-    var rows = hourly(P); if(!rows.length) return {h:""};
-    var rw = RWY[icao], TTf = A.TT, alerts = [], lines = [];
-    var first = rows[0].h, last = rows[rows.length-1].h + 3600000; D0 = dd(first);
-
-    /* 風 */
-    var ws = rows.map(function(r){ return r.b.wind; }).filter(Boolean);
-    if(ws.length){
-      var sp = ws.map(function(w){ return w.spd; }), dirs = ws.filter(function(w){ return w.dir !== "VRB"; }).map(function(w){ return +w.dir; });
-      var xs = ws.map(function(w){ return cross(w, rw && rw[0]); }).filter(function(x){ return x != null; });
-      var gmax = Math.max.apply(null, ws.map(function(w){ return w.gst || 0; }));
-      var d3 = function(d){ return String(d).padStart(3,"0"); };
-      var dtxt = dirs.length ? (Math.min.apply(null, dirs) === Math.max.apply(null, dirs) ? d3(dirs[0]) + "°" : d3(Math.min.apply(null, dirs)) + "–" + d3(Math.max.apply(null, dirs)) + "°") : T("風向不定","variable");
-      dirs = ws.filter(function(w){ return w.dir !== "VRB" && w.spd > 0; }).map(function(w){ return +w.dir; });
-      if(!dirs.length) dtxt = sp.every(function(x){ return x === 0; }) ? T("靜風","calm") : T("風向不定","variable");
-      else dtxt = Math.min.apply(null, dirs) === Math.max.apply(null, dirs) ? d3(dirs[0]) + "°" : d3(Math.min.apply(null, dirs)) + "–" + d3(Math.max.apply(null, dirs)) + "°";
-      var stxt = sp.every(function(x){ return x === 0; }) ? "" : Math.min.apply(null, sp) === Math.max.apply(null, sp) ? sp[0] + "kt" : Math.min.apply(null, sp) + "–" + Math.max.apply(null, sp) + "kt";
-      var wl = Math.max.apply(null, ws.map(jWind));
-      var wtx = mk(wl, dtxt + (stxt ? " " + stxt : "") + (gmax ? T(" 陣風最大 "," gusts to ") + gmax + "kt" : "")) +
-        (xs.length && rw ? T("，側風約 ",", crosswind ~") + (Math.min.apply(null, xs) === Math.max.apply(null, xs) ? xs[0] : Math.min.apply(null, xs) + "–" + Math.max.apply(null, xs)) + "kt" + T("（RWY"," (RWY") + rw[1] + T("）",")") : "");
-      var tw = runs(rows, function(r){ return r.t.wind ? {w:r.t.wind, p:r.prob} : null; }).map(function(x){
-        var w = x.v.w, l = jWind(w), pt = x.v.p ? T("（" + x.v.p + "%）"," (" + x.v.p + "%)") : ""; if(l) alerts.push({a:x.a, b:x.b, l:l, t:(w.gst ? T("短暫陣風 ","temp. gusts ") + w.gst : T("短暫風 ","temp. wind ") + w.spd) + "kt" + pt});
-        var c = cross(w, rw && rw[0]);
-        return span(x.a, x.b) + (x.v.p ? " " + x.v.p + "%" : "") + T(" 短暫 "," temp. ") + mk(l, (w.dir === "VRB" ? "VRB" : String(w.dir).padStart(3,"0") + "°") + "/" + w.spd + "kt" + (w.gst ? T(" 陣風 "," G") + w.gst + "kt" : "")) + (c != null ? T("（側風約 "," (xwind ~") + c + T("kt）","kt)") : "");
-      });
-      runs(rows, function(r){ var l = jWind(r.b.wind); return l ? {l:l, w:r.b.wind} : null; }).forEach(function(x){ alerts.push({a:x.a, b:x.b, l:x.v.l, t:T("風 ","wind ") + Math.max(x.v.w.spd, x.v.w.gst||0) + "kt"}); });
-      lines.push([T("風","Wind"), wtx + (tw.length ? T("；","; ") + tw.join(T("；","; ")) : "")]);
-    }
-    /* 能見度、雲幕：基本值的變化點＋短暫值 */
-    var trend = function(getB, getT, fmt, lvf, label, okTxt){
-      var br = runs(rows, function(r){ var v = getB(r.b); return v === undefined ? "—" : v; });
-      var parts = [];
-      br.forEach(function(x, i){ var v = x.v === "—" ? null : x.v, l = lvf(v);
-        if(l) alerts.push({a:x.a, b:x.b, l:l, t:label + " " + fmt(v)});
-        parts.push((i === 0 ? "" : T(hz(x.a) + " 起 ", "from " + hz(x.a) + " ")) + mk(l, fmt(v))); });
-      var tr = runs(rows, function(r){ var v = getT(r.t); return v === undefined ? null : {v:v, p:r.prob}; }).map(function(x){
-        var v = x.v.v, l = lvf(v), pt = x.v.p ? T("（" + x.v.p + "%）"," (" + x.v.p + "%)") : ""; if(l) alerts.push({a:x.a, b:x.b, l:l, t:label + T("短暫 "," temp. ") + fmt(v) + pt});
-        return span(x.a, x.b) + (x.v.p ? " " + x.v.p + "%" : "") + T(" 短暫 "," temp. ") + mk(l, fmt(v)); });
-      if(br.length === 1 && !tr.length && !lvf(br[0].v === "—" ? null : br[0].v)) return okTxt(br[0].v === "—" ? null : br[0].v);
-      return parts.join(T("，",", ")) + (tr.length ? T("；","; ") + tr.join(T("；","; ")) : "");
-    };
-    var visF = function(v){ return v == null || v === "—" ? T("未註明","n/a") : v >= 9999 ? T("10km 以上","10km+") : v + "m"; };
-    var ceilF = function(v){ return v === "none" ? T("無雲幕","no ceiling") : v == null || v === "—" ? T("未註明","n/a") : v + "ft"; };
-    lines.push([T("能見度","Visibility"), trend(function(b){ return b.vis; }, function(t){ return t.vis; }, visF,
-      function(v){ return typeof v === "number" ? jVis(v) : 0; }, T("能見度","vis"),
-      function(v){ return T("全段 ","Throughout: ") + visF(v); })]);
-    lines.push([T("雲幕","Ceiling"), trend(function(b){ return b.cloud ? (b.cloud.ceil == null ? "none" : b.cloud.ceil) : undefined; }, function(t){ return t.cloud ? (t.cloud.ceil == null ? "none" : t.cloud.ceil) : undefined; }, ceilF,
-      function(v){ return typeof v === "number" ? jCeil({ceil:v}) : 0; }, T("雲幕","ceiling"),
-      function(v){ return T("全段 ","Throughout: ") + ceilF(v == null ? "—" : v); })]);
-    /* 天氣現象 */
-    var wxName = function(xs){ return (xs||[]).map(function(x){ return x.t; }).join("、"); };
-    var bw = runs(rows, function(r){ var n = wxName(r.b.wx); return n || null; }).map(function(x){ return span(x.a, x.b) + " " + esc(x.v); });
-    var tw2 = runs(rows, function(r){ var n = wxName(r.t.wx); return n ? {n:n, ts:jWx(r.t.wx), p:r.prob} : null; }).map(function(x){
-      if(x.v.ts) alerts.push({a:x.a, b:x.b, l:2, t:T("短暫雷雨","temp. TS") + (x.v.p ? T("（" + x.v.p + "%）"," (" + x.v.p + "%)") : "")});
-      return span(x.a, x.b) + " " + (x.v.p ? x.v.p + T("% 機率","% chance ") : "") + T("短暫 ","temp. ") + mk(x.v.ts, esc(x.v.n)); });
-    runs(rows, function(r){ return jWx(r.b.wx) ? 1 : null; }).forEach(function(x){ alerts.push({a:x.a, b:x.b, l:2, t:T("雷雨","TS")}); });
-    lines.push([T("天氣","Weather"), bw.length || tw2.length ? bw.concat(tw2).join(T("；","; ")) : T("無特殊天氣現象","No significant weather")]);
-    var anyTS = rows.some(function(r){ return jWx(r.b.wx) || jWx(r.t.wx); });
-    lines.push([T("雷雨","TS"), anyTS ? mk(2, T("TAF 有預報雷雨，詳見圖表雷雨機率","TAF forecasts TS; see TS probability on chart")) : T("TAF 未預報雷雨（圖表的雷雨機率等級請看圖）","No TS in TAF (see chart for TS probability)")]);
-
-    /* 一句話結論 */
-    /* 同一時段的項目合併成一條，依時間排序 */
-    var grp = {}, al = [];
-    alerts.forEach(function(x){ var k = x.a + "|" + x.b; if(!grp[k]){ grp[k] = {a:x.a, b:x.b, l:0, t:[]}; al.push(grp[k]); } grp[k].l = Math.max(grp[k].l, x.l); if(grp[k].t.indexOf(x.t) < 0) grp[k].t.push(x.t); });
-    al.sort(function(x, y){ return x.a - y.a || x.b - y.b; });
-    var more = al.length > 6 ? al.length - 6 : 0; al = al.slice(0, 6);
-    al.forEach(function(x){ x.t = x.t.join(T("、",", ")); });
-    var maxL = Math.max.apply(null, [0].concat(alerts.map(function(x){ return x.l; })));
-    var head = al.length
-      ? T("需留意：","Watch: ") + al.map(function(x){ return "<b>" + span(x.a, x.b) + "</b> " + mk(x.l, esc(x.t)); }).join(T("；","; ")) + (more ? T("；另有 " + more + " 段，見下方","; " + more + " more below") : "") + T("。",".")
-      : T("全段未達氣象廳圖表的黃色標示門檻，天氣穩定。","No period reaches the JMA chart's yellow thresholds; stable.");
-    return {lv:maxL, h:'<div class="jms-h' + (maxL >= 2 ? " n" : maxL ? " w" : " ok") + '">' + head + "</div>" +
-      '<div class="jms-l">' + lines.map(function(x){ return '<div class="jms-r"><u>' + x[0] + "</u><span>" + x[1] + "</span></div>"; }).join("") + "</div>" +
-      '<div class="jms-n">' + T("依 TAF 逐小時推算 ","Hourly from TAF, ") + span(first, last) + T("（日本當地 = UTC+9），門檻與圖表底色相同：", " (Japan local = UTC+9). Thresholds match the chart: ") + tag(1) + T("風 25–33kt／能見度 1000–3100m／雲幕 200–900ft；","wind 25–33kt / vis 1000–3100m / ceiling 200–900ft; ") + tag(2) + T("風 34kt 以上／能見度 900m 以下／雲幕 100ft 以下／雷雨。","wind ≥34kt / vis ≤900m / ceiling ≤100ft / TS. ") + (rw ? T("側風依跑道方位估算，僅供參考。","Crosswind estimated from runway heading; advisory.") : "") + "</div>"};
-  };
-
-  var dlg = document.createElement("div");
-  dlg.className = "jmav"; dlg.hidden = true; dlg.setAttribute("role","dialog"); dlg.setAttribute("aria-modal","true"); dlg.setAttribute("data-noi18n","");
-  dlg.innerHTML = '<div class="jm-sheet"><div class="jm-h"><div class="jm-t"><b id="jmT"></b><small id="jmS"></small><small class="jm-u" id="jmU"></small></div><button type="button" class="jm-x" id="jmX" aria-label="關閉">✕</button></div>' +
-    '<details class="jm-sum" id="jmSumD" open><summary><span id="jmSumT"></span><small id="jmSumS"></small></summary><div id="jmSum"></div></details>' +
-    '<div class="jm-seg" role="tablist"><button type="button" data-v="t1"></button><button type="button" data-v="t2"></button><button type="button" data-v="c"></button></div>' +
-    '<div class="jm-body" id="jmB"><div class="jm-load" id="jmL"></div><img id="jmI" alt=""></div>' +
-    '<div class="jm-f"><span id="jmHint"></span><button type="button" class="jm-z" id="jmZ"></button><a id="jmA" target="_blank" rel="noopener"></a></div></div>';
-  document.body.appendChild(dlg);
-  var $ = function(id){ return document.getElementById(id); }, icao = "", view = "t1", zoom = false, lastAt = 0, timer = null;
-  var tpe = function(ms){ return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Taipei",hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ms)); };
-  var paintAt = function(){ $("jmU").textContent = lastAt ? T("最後更新 ","Updated ") + tpe(lastAt) + T("（台北）・開著時每 10 分鐘自動更新"," TPE · auto-refresh every 10 min") : ""; };
-  var paint = function(){
-    $("jmT").textContent = icao + " " + ((EN() ? NAME_EN[icao] : NAME[icao]) || "");
-    $("jmS").textContent = T("日本氣象廳・", "Japan Meteorological Agency · ") + (view === "c" ? T("飛行場氣象解說","Aerodrome WX commentary") : T("飛行場時系列預報","Aerodrome sequential forecast"));
-    var seg = dlg.querySelectorAll(".jm-seg button"), lab = {t1:T("時系列 Part 1","Part 1"), t2:T("時系列 Part 2","Part 2"), c:T("氣象解說","Commentary")};
-    [].forEach.call(seg, function(b){ b.textContent = lab[b.dataset.v]; b.setAttribute("aria-selected", b.dataset.v === view); });
-    $("jmA").textContent = T("在氣象廳網站開啟 ↗","Open on JMA site ↗"); $("jmA").href = BASE + PAGE[view] + icao + "#contents_area2";
-    $("jmZ").textContent = zoom ? T("符合寬度","Fit width") : T("放大原尺寸","Actual size");
-    $("jmHint").textContent = view === "c" ? T("時間為日本時間（JST）","Times in JST") : T("時間為 UTC；黃色／粉紅色為達門檻時段","Times in UTC; yellow/pink mark thresholds");
-    $("jmB").classList.toggle("zoom", zoom);
-  };
-  var load = function(silent){
-    var im = $("jmI"), ld = $("jmL");
-    var url = BASE + IMG[view] + icao + ".png?t=" + Date.now();
-    if(silent && !im.hidden){
-      /* 背景重抓：先在暗處載好再換上，畫面不閃、捲動位置不變 */
-      var pre = new Image(), v0 = view, c0 = icao;
-      pre.onload = function(){ if(v0 === view && c0 === icao && !dlg.hidden){ im.src = pre.src; lastAt = Date.now(); paintAt(); } };
-      pre.src = url; return;
-    }
-    im.hidden = true; ld.hidden = false; ld.className = "jm-load"; ld.textContent = T("讀取中…","Loading…");
-    im.onload = function(){ ld.hidden = true; im.hidden = false; lastAt = Date.now(); paintAt(); };
-    im.onerror = function(){ ld.className = "jm-load err"; ld.innerHTML = (view === "c" ? T("此站目前沒有氣象解說，或暫時讀不到。","No commentary for this station, or it can't be loaded now.") : T("暫時讀不到氣象廳的圖。","Couldn't load the JMA chart.")) + "<br>" + T("可改按下方「在氣象廳網站開啟」。","Try “Open on JMA site” below."); };
-    im.src = url; lastAt = 0; paintAt();
-    paint();
-  };
-  var paintSum = function(tries){
-    $("jmSumT").textContent = T("綜整摘要","Summary"); $("jmSumS").textContent = T("依 TAF 推算，與下方三個頁籤同一時段","From TAF, same period as the tabs below");
-    var r = buildSum(icao); $("jmSum").innerHTML = r.h; $("jmSumD").className = "jm-sum" + (r.lv >= 2 ? " n" : r.lv ? " w" : "");
-    if(r.wait && (tries||0) < 20) setTimeout(function(){ if(!dlg.hidden) paintSum((tries||0) + 1); }, 800);
-  };
-  try{ if(localStorage.getItem("jx-jm-sum") === "0") $("jmSumD").open = false; }catch(e){}
-  $("jmSumD").addEventListener("toggle", function(){ try{ localStorage.setItem("jx-jm-sum", $("jmSumD").open ? "1" : "0"); }catch(e){} });
-  window.JXJMA = {buildSum:buildSum, hourly:hourly};
-  var startAuto = function(){ stopAuto(); timer = setInterval(function(){ if(!dlg.hidden && !document.hidden){ load(true); paintSum(0); } }, 10*60000); };
-  var stopAuto = function(){ if(timer){ clearInterval(timer); timer = null; } };
-  document.addEventListener("visibilitychange", function(){ if(!document.hidden && !dlg.hidden && Date.now() - lastAt > 60000) load(true); });
-  var open = function(code, v){ icao = code; view = v || "t1"; zoom = false; dlg.hidden = false; document.documentElement.classList.add("jm-open"); load(); startAuto();
-    try{ var A = window.JXWX, cd = codeOf(code); if(A && cd && (!A.WXC[cd] || !A.WXC[cd].taf)) A.loadWx(cd); }catch(e){} paintSum(0); setTimeout(function(){ $("jmX").focus(); }, 30); };
-  var close = function(){ stopAuto(); dlg.hidden = true; document.documentElement.classList.remove("jm-open"); $("jmI").removeAttribute("src"); };
-  document.addEventListener("click", function(e){ var b = e.target.closest("[data-jma]"); if(b){ e.preventDefault(); open(b.dataset.jma, b.dataset.jv); } });
-  dlg.addEventListener("click", function(e){
-    if(e.target === dlg || e.target.id === "jmX") return close();
-    var s = e.target.closest(".jm-seg button"); if(s && s.dataset.v !== view){ view = s.dataset.v; zoom = false; load(); }
-  });
-  $("jmZ").onclick = function(){ zoom = !zoom; paint(); };
-  document.addEventListener("keydown", function(e){ if(!dlg.hidden && e.key === "Escape") close(); });
-  new MutationObserver(function(){ if(!dlg.hidden){ paint(); paintAt(); paintSum(0); } }).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
-})();
-</script>
 </body>
 </html>
