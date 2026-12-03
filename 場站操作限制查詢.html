@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03e">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03f">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -1010,6 +1010,10 @@ html[data-skin="glass"]:not([data-mode="dark"]) select option{background-color:#
 .wxcard .tt-sec>*{white-space:nowrap}
 .wxcard .tt-sec .src{font-size:15px;font-weight:800;letter-spacing:0;padding:3px 10px;border-radius:8px;color:#1B1E24;background:#FFFF3F;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 html[data-mode="dark"] .wxcard .tt-sec .src{color:#1B1E24;background:#FFFF3F;box-shadow:none}
+.wxcard .tt-sec .vt.in{display:inline-flex;margin:0;align-self:center;letter-spacing:0}
+.wxcard .tt-sec .vt.in span{font-size:12px;white-space:nowrap}
+.wxcard .tt-sec .vt.in b{display:none}
+@media (max-width:520px){ .wxcard .tt-sec small{font-size:12px} .wxcard .tt-sec small .u{display:none} .wxcard .tt-sec .vt.in span{font-size:11.5px;padding:3px 8px} }
 .wxcard .tt-sec small{margin-left:auto;font-weight:500;letter-spacing:0;color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px}
 .wxcard .tt-sec + .g{margin-top:4px}
 .wxcard .tt-sum{margin:4px 0 8px;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.6;color:var(--text);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2)}
@@ -1124,7 +1128,7 @@ html[data-mode="dark"] .wxcard .tt-sum.w{background:rgba(242,170,69,.14)}html[da
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03e</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03f</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -7317,8 +7321,8 @@ I18N.init();
       var wd = m.wspd === 0 ? "CALM" : (m.wdir === "VRB" || m.wdir == null ? "VRB" : String(m.wdir).padStart(3,"0") + "°") + "/" + (m.wspd==null ? "—" : m.wspd) + (m.wgst ? "G" + m.wgst : "") + "kt";
       var old = m.obsTime && (Date.now() - m.obsTime*1000 > 3*3600000);
       if(m.obsTime){ var ob = m.obsTime*1000, otz = TZMAP[code];
-        h += '<div class="tt-sec"><span class="src">' + T("實況 METAR","METAR obs") + "</span>" + T("現在","Now") + "<small>" + T("觀測於 ","Observed ") + p2(new Date(ob).getUTCHours()) + ":" + p2(new Date(ob).getUTCMinutes()) + "Z" +
-          (otz ? T("・當地 "," · LT ") + new Intl.DateTimeFormat("en-GB",{timeZone:otz,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ob)) : "") + "</small></div>"; }
+        h += '<div class="tt-sec"><span class="src">' + T("實況 METAR","METAR obs") + "</span>" + T("現在","Now") + "<small>" + '<span class="u">' + T("觀測於 ","Observed ") + p2(new Date(ob).getUTCHours()) + ":" + p2(new Date(ob).getUTCMinutes()) + "Z" + (otz ? T("・"," · ") : "") + "</span>" +
+          (otz ? T("當地 ","LT ") + new Intl.DateTimeFormat("en-GB",{timeZone:otz,hour:"2-digit",minute:"2-digit",hour12:false}).format(new Date(ob)) : "") + "</small></div>"; }
       h += '<div class="g' + (old ? ' old" title="' + T("實況已超過 3 小時，數值僅供參考","Observation over 3h old") : "") + '"><span>' + T("風","Wind") + "<b>" + wd + "</b></span><span>" + T("能見度","Visibility") + "<b>" + fmtVis(vm) + "</b></span><span>" +
         (ceil != null ? T("雲幕","Ceiling") + "<b>" + ceil + "ft" : T("雲","Cloud") + "<b>" + esc2(cl || m.cover || "—")) + "</b></span><span>" + T("氣溫","Temp") + "<b>" + (m.temp==null ? "—" : Math.round(m.temp) + "°C") + "</b></span></div>";
     }
@@ -7330,6 +7334,12 @@ I18N.init();
     } else h += '<div class="taf">' + T("此站沒有 TAF，僅顯示實況","No TAF; observation only") + "</div>";
     if(m && m.rawOb) h += '<div class="raw">' + esc2(m.rawOb) + "</div>";
     if(e.taf && e.taf.rawTAF) h += '<details class="rawtaf"><summary>' + T("TAF 原文","Raw TAF") + '</summary><div class="raw">' + esc2(e.taf.rawTAF) + "</div></details>";
+    /* v2026.12.03f：時效膠囊移到各自區塊標題旁（METAR→實況、TAF→預報）；沒有該區塊時才留在上方 */
+    var vtRow = '<div class="vt">' + vt.join("") + "</div>", leftV = [];
+    var mk = T("現在","Now") + "<small>", tk = T("接下來","Next") + "<small>";
+    if(h.indexOf(mk) >= 0) h = h.replace(mk, T("現在","Now") + '<span class="vt in">' + vt[0] + "</span><small>"); else leftV.push(vt[0]);
+    if(h.indexOf(tk) >= 0) h = h.replace(tk, T("接下來","Next") + '<span class="vt in">' + vt[1] + "</span><small>"); else leftV.push(vt[1]);
+    h = h.replace(vtRow, leftV.length ? '<div class="vt">' + leftV.join("") + "</div>" : "");
     return {cls: lv ? " lv-" + lv.k : "", h:h};
   };
   function wxInject(){
