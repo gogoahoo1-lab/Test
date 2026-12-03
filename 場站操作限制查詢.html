@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03j">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03k">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -1125,30 +1125,30 @@ html.jm-open,html.jm-open body{overflow:hidden}
 .jmav{position:fixed;inset:0;z-index:120;display:flex;align-items:flex-end;justify-content:center;background:rgba(12,14,18,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .jmav[hidden]{display:none}
 .jm-sheet{width:min(1240px,100%);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 24px);display:flex;flex-direction:column;background:var(--panel,#fff);color:var(--text);
-  border-radius:20px 20px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.4);padding-bottom:env(safe-area-inset-bottom,0px);animation:jmup .22s ease-out}
+  border-radius:20px 20px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.4);padding-bottom:env(safe-area-inset-bottom,0px);animation:jmup .22s ease-out;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 @media (min-width:761px){ .jmav{align-items:center} .jm-sheet{border-radius:20px;max-height:92vh;width:min(1240px,calc(100% - 48px))} }
 @keyframes jmup{from{transform:translateY(24px);opacity:0}}
-.jm-h{display:flex;align-items:center;gap:10px;padding:14px 16px 8px}
+.jm-h{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:14px 16px 8px;background:var(--panel,#fff);border-radius:20px 20px 0 0}
 .jm-t{display:flex;flex-direction:column;min-width:0}
 .jm-t b{font-size:18px;letter-spacing:.02em}
 .jm-t small{font-size:12.5px;color:var(--muted)}
 .jm-t .jm-u{font-size:11.5px;color:var(--dim);font-variant-numeric:tabular-nums}
 .jm-x{margin-left:auto;appearance:none;border:0;cursor:pointer;width:38px;height:38px;border-radius:50%;font-size:16px;color:var(--text);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.jm-seg{display:flex;gap:4px;margin:0 16px 10px;padding:4px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2)}
+.jm-seg{flex:none;display:flex;gap:4px;margin:0 16px 10px;padding:4px;border-radius:12px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2)}
 .jm-seg button{flex:1;appearance:none;border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:700;min-height:36px;border-radius:9px;color:var(--muted);background:transparent}
 .jm-seg button[aria-selected="true"]{color:var(--text);background:var(--panel,#fff);box-shadow:0 1px 3px rgba(20,24,32,.15),inset 0 0 0 1px var(--line2)}
-.jm-body{position:relative;flex:1;min-height:200px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:#fff;margin:0 12px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2)}
+.jm-body{position:relative;flex:none;min-height:220px;overflow-x:auto;overflow-y:visible;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;background:#fff;margin:0 12px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line2)}
 .jm-body img{display:block;width:100%;height:auto}
 .jm-body.zoom img{width:auto;max-width:none}
 .jm-load{padding:60px 20px;text-align:center;font-size:13.5px;color:#6B7280}
 .jm-load.err{color:#B42A22;line-height:1.7}
-.jm-f{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px 14px;font-size:12px;color:var(--muted)}
+.jm-f{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px 14px;font-size:12px;color:var(--muted)}
 .jm-f #jmHint{flex:1 1 200px}
 .jm-z{appearance:none;border:0;cursor:pointer;font:inherit;font-size:12.5px;font-weight:700;min-height:34px;padding:0 12px;border-radius:999px;color:var(--text);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
 .jm-f a{font-size:12.5px;font-weight:700;color:var(--gold,#3E63DD);text-decoration:none;min-height:34px;display:inline-flex;align-items:center}
 html[data-mode="dark"] .jmav{background:rgba(0,0,0,.6)}
 /* v2026.12.03h：時系列綜整摘要 */
-.jm-sum{margin:0 16px 10px;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2);overflow:hidden}
+.jm-sum{flex:none;margin:0 16px 10px;border-radius:14px;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2);overflow:hidden}
 .jm-sum.w{background:rgba(240,160,48,.09);box-shadow:inset 0 0 0 1px rgba(240,160,48,.3)}
 .jm-sum.n{background:rgba(229,72,62,.07);box-shadow:inset 0 0 0 1px rgba(229,72,62,.28)}
 .jm-sum>summary{list-style:none;display:flex;align-items:baseline;gap:8px;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:800}
@@ -1156,7 +1156,7 @@ html[data-mode="dark"] .jmav{background:rgba(0,0,0,.6)}
 .jm-sum>summary::before{content:"";align-self:center;width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .2s}
 .jm-sum[open]>summary::before{transform:rotate(45deg)}
 .jm-sum>summary small{font-size:11.5px;font-weight:500;color:var(--muted)}
-#jmSum{padding:0 14px 12px;max-height:38vh;overflow:auto}
+#jmSum{padding:0 14px 12px}
 .jms-h{font-size:14px;line-height:1.6;padding:8px 10px;border-radius:10px;margin-bottom:6px;background:var(--panel,#fff)}
 .jms-h.ok{color:#17805A;font-weight:700}
 .jms-h b{font-variant-numeric:tabular-nums}
@@ -1172,7 +1172,7 @@ html[data-mode="dark"] .jmav{background:rgba(0,0,0,.6)}
 .jms-n{margin-top:6px;font-size:11.5px;line-height:1.6;color:var(--muted)}
 .jms-empty{font-size:13px;color:var(--muted);padding:6px 2px}
 html[data-mode="dark"] .jms-h.ok{color:#7FE0B4}
-@media (max-width:760px){ #jmSum{max-height:32vh} }
+
 
 </style>
 </head>
@@ -1196,7 +1196,7 @@ html[data-mode="dark"] .jms-h.ok{color:#7FE0B4}
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03j</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03k</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
