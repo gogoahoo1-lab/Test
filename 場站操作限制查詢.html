@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03a">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03d">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -1006,12 +1006,32 @@ html[data-skin="glass"]:not([data-mode="dark"]) select option{background-color:#
 </style>
 <style id="taf-trend">
 /* ===== v2026.12.03：TAF 趨勢解讀 ===== */
-.wxcard .tt-sec{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
-.wxcard .tt-sec .src{font-weight:800;letter-spacing:0;padding:1px 8px;border-radius:6px;color:var(--sub,var(--text));background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.wxcard .tt-sec small{margin-left:auto;font-weight:500;letter-spacing:0;color:var(--dim);font-variant-numeric:tabular-nums;font-size:11.5px}
+.wxcard .tt-sec{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:16px 0 8px;font-size:15px;line-height:1.3;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.wxcard .tt-sec>*{white-space:nowrap}
+.wxcard .tt-sec .src{font-size:15px;font-weight:800;letter-spacing:0;padding:3px 10px;border-radius:8px;color:#1B1E24;background:#FFFF3F;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+html[data-mode="dark"] .wxcard .tt-sec .src{color:#1B1E24;background:#FFFF3F;box-shadow:none}
+.wxcard .tt-sec small{margin-left:auto;font-weight:500;letter-spacing:0;color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px}
 .wxcard .tt-sec + .g{margin-top:4px}
 .wxcard .tt-sum{margin:4px 0 8px;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.6;color:var(--text);background:var(--soft);box-shadow:inset 0 0 0 1px var(--line2)}
-.wxcard .tt-sum b{font-weight:800}
+.wxcard .tt-sum{padding:2px 12px}
+.wxcard .tt-it{position:relative;display:grid;grid-template-columns:104px 1fr;gap:2px 10px;padding:8px 0;border-top:1px solid var(--line2)}
+.wxcard .tt-it:first-child{border-top:0}
+.wxcard .tt-it::before{content:"";position:absolute;left:-12px;top:9px;bottom:9px;width:3px;border-radius:3px;background:transparent}
+.wxcard .tt-it.cur::before{background:#6E8BF0}.wxcard .tt-it.w::before{background:#F0A030}.wxcard .tt-it.n::before{background:#E5483E}
+.wxcard .tt-it .tm b{display:block;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+.wxcard .tt-it.cur .tm b{color:#3E63DD}
+.wxcard .tt-it .tm small{display:block;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1.4}
+.wxcard .tt-it .tx{font-size:13px;line-height:1.55;min-width:0}
+.wxcard .tt-it.n .tx{color:#B42A22}
+.wxcard .tt-it .k{display:inline-block;font-size:11px;font-weight:800;padding:0 7px;border-radius:6px;margin-right:6px;vertical-align:1px;color:#0B6E8A;background:rgba(19,154,190,.12)}
+.wxcard .tt-it .k.pb{color:#9A5B0B;background:rgba(240,160,48,.16)}.wxcard .tt-it .k.bc{color:#6A3FC9;background:rgba(128,90,213,.12)}
+.wxcard .tt-it .lv{display:inline-block;font-size:11px;font-weight:800;padding:0 8px;border-radius:999px;margin-left:6px;vertical-align:1px;color:#fff}
+.wxcard .tt-it .lv.n{background:#E5483E}.wxcard .tt-it .lv.w{background:#F0A030}
+.wxcard .tt-more{padding:7px 0;border-top:1px solid var(--line2);font-size:12px;color:var(--muted)}
+.wxcard .tt-more.ok{color:#17805A;font-weight:700}
+html[data-mode="dark"] .wxcard .tt-it.cur .tm b{color:#9DB8FF}html[data-mode="dark"] .wxcard .tt-it.n .tx{color:#FF9B93}
+html[data-mode="dark"] .wxcard .tt-it .k{color:#7ED3EA}html[data-mode="dark"] .wxcard .tt-it .k.pb{color:#F6C273}html[data-mode="dark"] .wxcard .tt-it .k.bc{color:#C4B0FF}
+html[data-mode="dark"] .wxcard .tt-more.ok{color:#7FE0B4}
 .wxcard .tt-sum.w{background:rgba(240,160,48,.13);box-shadow:none}
 .wxcard .tt-sum.n{background:rgba(229,72,62,.10);box-shadow:none}
 .wxcard .tt-tl{position:relative;margin:2px 0 4px;padding-top:18px}
@@ -1085,7 +1105,7 @@ html[data-mode="dark"] .wxcard .tt-sum.w{background:rgba(242,170,69,.14)}html[da
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03a</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03d</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -7167,22 +7187,28 @@ I18N.init();
       /* 目前生效：最後一個已開始的基本段，加上正在進行的短暫段 */
       var curBase = null; rows.forEach(function(r){ if(r.cur && (r.k === "MAIN" || r.k === "FM" || r.k === "BECMG")) curBase = r; });
       rows.forEach(function(r){ if(r.cur && (r.k === "MAIN" || r.k === "FM" || r.k === "BECMG") && r !== curBase) r.cur = false; });
-      /* 一句話摘要 */
-      var sumL = 0, parts = [];
+      /* 趨勢摘要：依時間序上下排列 */
+      var li = [];
       var curState = null; P.groups.forEach(function(g){ if(g.kind === "TEMPO" || g.kind === "PROB") return; var f = g.kind === "BECMG" ? (spanOf(g.txt)||{}).from : g.from; if(f == null || f <= now) curState = g.kind === "BECMG" ? merge(curState || {}, items(g.txt)) : items(g.txt); });
-      if(curState) parts.push(T("目前 ","Now ") + "<b>" + esc2(shortTxt(curState)) + "</b>");
-      var fut = rows.filter(function(r){ return r.from > now || (!r.cur && (r.k === "TEMPO" || r.k === "PROB")) || (r.cur && (r.k === "TEMPO" || r.k === "PROB")); });
-      fut.slice(0, 4).forEach(function(r){
-        var when = r.k === "FM" ? T("","From ") + dPre(r.from) + zH(r.from) + "Z" + (tz ? T("（當地 "," (LT ") + lt(r.from) + T("）",")") : "") + T("起",": ")
-                 : rng(r.from, r.to) + (tz && r.k !== "BECMG" ? T("（當地 "," (LT ") + lt(r.from) + "–" + lt(r.to) + T("）",")") : "");
-        var pre = r.k === "TEMPO" ? T("短暫","temporary ") : r.k === "PROB" ? T(r.g.prob + "% 機率短暫", r.g.prob + "% chance of temporary ") : "";
+      if(curState){ var cl = lvlOf(curState, {}); li.push({t:T("目前","Now"), l:T("現在起","from now"), k:"", txt:shortTxt(curState), lv:cl, cur:true}); }
+      var fut = rows.filter(function(r){ return r.from > now || r.k === "TEMPO" || r.k === "PROB"; });
+      fut.slice(0, 6).forEach(function(r){
         var txt = shortTxt(r.it, r.g); if(!txt) return;
-        sumL = Math.max(sumL, r.l);
-        parts.push("<b>" + when + "</b>" + (r.k === "FM" ? "" : T(""," ")) + pre + esc2(txt) + lvTxt(r.l));
+        var isFM = r.k === "FM";
+        li.push({t: isFM ? T("","From ") + dPre(r.from) + zH(r.from) + T("Z 起","Z") : rng(r.from, r.to),
+          l: tz ? (isFM ? T("當地 ","LT ") + lt(r.from) + T(" 起","") : T("當地 ","LT ") + lt(r.from) + "–" + lt(r.to)) : "",
+          k: r.k === "TEMPO" ? T("短暫","Temp") : r.k === "PROB" ? T(r.g.prob + "% 短暫", r.g.prob + "% temp") : r.k === "BECMG" ? T("漸變","Becmg") : "",
+          kc: r.k === "PROB" ? "pb" : r.k === "BECMG" ? "bc" : "tp",
+          txt: txt.replace(/^(漸轉|becoming )/, ""), lv:r.l});
       });
-      if(fut.length > 4) parts.push(T("其後還有 " + (fut.length - 4) + " 段，見下方",(fut.length - 4) + " more below"));
-      if(!fut.length) parts.push(T("效期內不再變化","no further changes in this TAF"));
-      var sum = parts.join(T("；","; ")) + T("。",".") + (maxL ? "" : T("整段<b>未達警戒</b>。"," Below alert thresholds throughout."));
+      var sum = li.map(function(x){
+        return '<div class="tt-it' + (x.lv >= 2 ? " n" : x.lv === 1 ? " w" : "") + (x.cur ? " cur" : "") + '"><div class="tm"><b>' + x.t + "</b>" + (x.l ? "<small>" + x.l + "</small>" : "") + "</div>" +
+          '<div class="tx">' + (x.k ? '<span class="k ' + x.kc + '">' + x.k + "</span>" : "") + esc2(x.txt) +
+          (x.lv ? '<span class="lv ' + (x.lv >= 2 ? "n" : "w") + '">' + (x.lv >= 2 ? T("嚴重","Severe") : T("觀察","Watch")) + "</span>" : "") + "</div></div>";
+      }).join("");
+      if(fut.length > 6) sum += '<div class="tt-more">' + T("其後還有 " + (fut.length - 6) + " 段，見下方逐段解讀",(fut.length - 6) + " more periods below") + "</div>";
+      if(!fut.length) sum += '<div class="tt-more">' + T("效期內不再變化","No further changes in this TAF") + "</div>";
+      if(!maxL) sum += '<div class="tt-more ok">' + T("整段未達警戒門檻","Below alert thresholds throughout") + "</div>";
       /* 時間軸 */
       var pct = function(ms){ return Math.max(0, Math.min(100, (ms - vF) / span * 100)); };
       var bar = segs.filter(function(s){ return s.b > s.a; }).map(function(s){ return '<div class="seg ' + (s.tr ? "sx" : "s" + s.l) + '" style="left:' + pct(s.a).toFixed(2) + "%;width:" + (pct(s.b) - pct(s.a)).toFixed(2) + '%"></div>'; }).join("");
