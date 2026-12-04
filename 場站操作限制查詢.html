@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.04d">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.04e">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -1238,6 +1238,60 @@ html[data-mode="dark"] .clcard .cl-hz li.l2{background:rgba(242,150,69,.14)}html
 html[data-mode="dark"] .clcard .cl-ok{color:#7FE0B4}
 html[data-mode="dark"] .clcard .cl-ld button{color:#9DB8FF}
 @media print{ .wxseg{display:none} }
+/* v2026.12.04e：提案 G-1 溫度膠囊＋平均溫泡泡＋雨量條＋風向箭頭 */
+.clcard .cl-lg .mvlg{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px #1B1E24}
+.clcard .cl-lg .wdlg{width:12px;height:12px;border-radius:50%;background:#EEE9FB;box-shadow:inset 0 0 0 2px #6A4FC9}
+.clcard .cl-chw{position:relative;margin-top:6px}
+.clcard .cl-ch.g1{gap:0;margin-top:0}
+.clcard .cl-ch.g1 .cl-col{padding:6px 1px 6px;border-radius:12px}
+.clcard .cl-ln{position:absolute;left:0;width:100%;top:28px;height:172px;pointer-events:none;overflow:visible;z-index:1}
+.clcard .cl-ln path{stroke:rgba(27,30,36,.45);stroke-width:1.6}
+.clcard .cl-ch.g1 .cl-tz{height:208px}
+.clcard .cl-ch.g1 .cl-in{position:absolute;left:0;right:0;top:22px;bottom:14px}
+.clcard .cl-ch.g1 .cl-tb{width:14px;margin-left:-7px;border-radius:999px;opacity:.92}
+.clcard .cl-ch.g1 .cl-col.on .cl-tb{width:16px;margin-left:-8px;opacity:1}
+.clcard .cl-ch.g1 em.hi{font-size:11.5px;font-weight:800;color:var(--text)}
+.clcard .cl-ch.g1 em.lo{font-size:11px;font-weight:600;color:var(--muted)}
+.clcard .cl-ch.g1 .mv{position:absolute;left:50%;z-index:2;transform:translate(-50%,50%);display:flex;align-items:center;justify-content:center;min-width:32px;height:18px;padding:0 5px;border-radius:999px;
+  background:var(--panel,#fff);box-shadow:0 0 0 1.6px #1B1E24,0 2px 5px -2px rgba(20,24,32,.35);font-size:11px;font-variant-numeric:tabular-nums;color:#1B1E24;line-height:1}
+.clcard .cl-ch.g1 .mv b{font-weight:800}
+.clcard .cl-ch.g1 .mv .i{display:none}
+.clcard .cl-ch.g1 .cl-col.on .mv{background:#1B1E24;color:#fff;box-shadow:0 0 0 2px #fff,0 3px 8px -2px rgba(20,24,32,.45)}
+.clcard .cl-ch.g1 .cl-rw{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;margin-top:10px}
+.clcard .cl-ch.g1 .cl-rp{display:block;height:6px;border-radius:3px;background:#BCD5F3;max-width:42px}
+.clcard .cl-ch.g1 .cl-col.on .cl-rp{background:#3E7BDB}
+.clcard .cl-ch.g1 .cl-rw em{font-style:normal;font-size:11px;font-weight:600;color:#6F95CF;font-variant-numeric:tabular-nums;line-height:1}
+.clcard .cl-ch.g1 .cl-col.on .cl-rw em{color:#2F62B8;font-weight:800}
+.clcard .cl-ch.g1 .cl-wd{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:10px;line-height:1.1}
+.clcard .cl-ch.g1 .cl-wd .bg{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#F1EDFC;color:rgba(106,79,201,var(--wa,.7))}
+.clcard .cl-ch.g1 .cl-wd .bg>span{display:block;width:18px;height:18px}
+.clcard .cl-ch.g1 .cl-wd svg{width:18px;height:18px;display:block}
+.clcard .cl-ch.g1 .cl-col.on .cl-wd .bg{background:#6A4FC9;color:#fff}
+.clcard .cl-ch.g1 .cl-wd em{font-style:normal;font-size:11px;font-weight:800;color:#7B68C8;font-variant-numeric:tabular-nums;margin-top:3px}
+.clcard .cl-ch.g1 .cl-wd em small{font-size:9.5px;font-weight:600}
+.clcard .cl-ch.g1 .cl-wd .dn{font-size:10.5px;font-weight:600;color:#A596DC;white-space:nowrap}
+.clcard .cl-ch.g1 .cl-col.on .cl-wd em,.clcard .cl-ch.g1 .cl-col.on .cl-wd .dn{color:#4B33A8;font-weight:800}
+@media (max-width:560px){
+  .clcard .cl-ch.g1 .mv{min-width:20px;height:18px;padding:0 3px;font-size:10px}
+  .clcard .cl-ch.g1 .mv .d{display:none}.clcard .cl-ch.g1 .mv .i{display:inline}
+  .clcard .cl-ch.g1 .cl-tb{width:12px;margin-left:-6px}.clcard .cl-ch.g1 .cl-col.on .cl-tb{width:14px;margin-left:-7px}
+  .clcard .cl-ch.g1 em.hi{font-size:10.5px}.clcard .cl-ch.g1 em.lo{font-size:10px}
+  .clcard .cl-ch.g1 .cl-rw em{font-size:9px;letter-spacing:-.04em}
+  .clcard .cl-ch.g1 .cl-wd .bg{width:21px;height:21px}.clcard .cl-ch.g1 .cl-wd .bg>span,.clcard .cl-ch.g1 .cl-wd svg{width:15px;height:15px}
+  .clcard .cl-ch.g1 .cl-wd em small{display:none}
+  .clcard .cl-ch.g1 .cl-wd .dn{font-size:9px;letter-spacing:-.05em}
+}
+html[data-mode="dark"] .clcard .cl-ln path{stroke:rgba(243,238,230,.45)}
+html[data-mode="dark"] .clcard .cl-ch.g1 .mv{background:#1C1814;color:#F3EEE6;box-shadow:0 0 0 1.6px #F3EEE6,0 2px 5px -2px rgba(0,0,0,.6)}
+html[data-mode="dark"] .clcard .cl-ch.g1 .cl-col.on .mv{background:#F3EEE6;color:#14110D;box-shadow:0 0 0 2px #14110D,0 3px 8px -2px rgba(0,0,0,.6)}
+html[data-mode="dark"] .clcard .cl-ch.g1 .cl-rp{background:#3B5578}html[data-mode="dark"] .clcard .cl-ch.g1 .cl-col.on .cl-rp{background:#6FA3F0}
+html[data-mode="dark"] .clcard .cl-ch.g1 .cl-rw em{color:#8FB0E6}html[data-mode="dark"] .clcard .cl-ch.g1 .cl-col.on .cl-rw em{color:#B5CCF5}
+html[data-mode="dark"] .clcard .cl-ch.g1 .cl-wd .bg{background:rgba(155,130,240,.16);color:rgba(190,170,255,var(--wa,.7))}
+html[data-mode="dark"] .clcard .cl-ch.g1 .cl-col.on .cl-wd .bg{background:#8E74E8;color:#fff}
+html[data-mode="dark"] .clcard .cl-ch.g1 .cl-wd em{color:#B9A8F2}html[data-mode="dark"] .clcard .cl-ch.g1 .cl-wd .dn{color:#9787D6}
+html[data-mode="dark"] .clcard .cl-ch.g1 .cl-col.on .cl-wd em,html[data-mode="dark"] .clcard .cl-ch.g1 .cl-col.on .cl-wd .dn{color:#D7CCFF}
+html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 0 0 0 2px #F3EEE6}
+
 </style>
 </head>
 <body>
@@ -1260,7 +1314,7 @@ html[data-mode="dark"] .clcard .cl-ld button{color:#9DB8FF}
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.04d</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.04e</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -7748,19 +7802,36 @@ I18N.init();
           "<div><span>" + T("最冷月","Coldest") + "</span><b>" + mName(cold) + " " + Math.round(m[cold][1]) + "°</b></div>" +
           "<div><span>" + T("最濕月","Wettest") + "</span><b>" + mName(wet) + " " + m[wet][2] + "mm</b></div>" +
           '<div><span>' + T("主要風險期","Main risk") + '</span><b title="' + esc2(topTxt) + '">' + esc2(topTxt) + "</b></div></div>";
-        /* 每月氣溫區間與雨量 */
+        /* 每月溫度膠囊（平均最高～最低）＋平均溫泡泡連線＋雨量條＋風向箭頭（提案 G-1） */
         var lo = Math.min.apply(null, m.map(function(r){ return r[1]; })), hi = Math.max.apply(null, m.map(function(r){ return r[0]; }));
-        lo = Math.floor(lo - 2); hi = Math.ceil(hi + 2);
+        lo = Math.floor(lo - 1); hi = Math.ceil(hi + 1);
         var pmax = Math.max(50, Math.max.apply(null, m.map(function(r){ return r[2]; })));
+        var wmax = Math.max(1, Math.max.apply(null, m.map(function(r){ return r[12] || 0; })));
         var y = function(t){ return (t - lo) / (hi - lo) * 100; };
-        h += '<div class="cl-lg"><span><i style="background:linear-gradient(90deg,#64A0EB,#F2C14E,#F08A4B)"></i>' + T("每月平均最低～最高氣溫 °C","Avg low–high °C") + '</span><span><i style="background:#A9C8EE"></i>' + T("月雨量 mm","Rain mm") + '</span><span><i style="background:#E5483E;width:6px;height:6px;border-radius:50%"></i>' + T("本月","This month") + "</span></div>";
-        h += '<div class="cl-ch" role="group" aria-label="' + T("選擇月份","Pick a month") + '">' + m.map(function(r, i){
-          var b = y(r[1]), t = y(r[0]);
-          return '<button type="button" class="cl-col' + (i === si ? " on" : "") + (i === now ? " now" : "") + '" data-m="' + i + '" aria-pressed="' + (i === si) + '" aria-label="' + mName(i) + " " + Math.round(r[1]) + "–" + Math.round(r[0]) + "°C, " + r[2] + 'mm">' +
-            '<span class="cl-tz"><em style="bottom:calc(' + t.toFixed(1) + '% + 5px)">' + Math.round(r[0]) + '</em><span class="cl-tb" style="bottom:' + b.toFixed(1) + "%;height:" + Math.max(3, t - b).toFixed(1) + "%;background:linear-gradient(0deg," + tColor(r[1]) + "," + tColor(r[0]) + ')"></span><em class="lo" style="top:calc(' + (100 - b).toFixed(1) + '% + 5px)">' + Math.round(r[1]) + "</em></span>" +
-            '<span class="cl-rz">' + (i === si ? '<em style="bottom:calc(' + Math.max(5, r[2] / pmax * 100).toFixed(1) + '% + 3px)">' + r[2] + "</em>" : "") + '<span class="cl-rb" style="height:' + Math.max(5, r[2] / pmax * 100).toFixed(1) + '%"></span></span>' +
+        var pts = m.map(function(r, i){ return [(i + .5) * 100, 100 - y(r[11])]; });
+        var path = "M" + pts[0][0] + "," + pts[0][1];
+        for(var k = 0; k < 11; k++){
+          var p0 = pts[Math.max(0, k-1)], p1 = pts[k], p2 = pts[k+1], p3 = pts[Math.min(11, k+2)], c = .2;
+          path += " C" + (p1[0] + (p2[0]-p0[0])*c).toFixed(1) + "," + (p1[1] + (p2[1]-p0[1])*c).toFixed(1) + " " + (p2[0] - (p3[0]-p1[0])*c).toFixed(1) + "," + (p2[1] - (p3[1]-p1[1])*c).toFixed(1) + " " + p2[0] + "," + p2[1].toFixed(1);
+        }
+        var arrow = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0,7 L0,-6 M-4.2,-1.8 L0,-6.6 L4.2,-1.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        h += '<div class="cl-lg"><span><i style="background:linear-gradient(0deg,#F2C14E,#F08A4B);width:8px;height:14px"></i>' + T("膠囊上緣＝平均最高、下緣＝平均最低","Capsule top = avg high, bottom = avg low") + '</span><span><i class="mvlg"></i>' + T("平均溫 °C","Mean °C") + '</span><span><i style="background:#A9C8EE"></i>' + T("雨量 mm（越寬越多）","Rain mm (wider = more)") + '</span><span><i class="wdlg"></i>' + T("風速 kt・風向（箭頭＝風吹去的方向）","Wind kt · arrow = blowing toward") + "</span></div>";
+        h += '<div class="cl-chw"><svg class="cl-ln" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + path + '" fill="none" vector-effect="non-scaling-stroke"/></svg>' +
+          '<div class="cl-ch g1" role="group" aria-label="' + T("選擇月份","Pick a month") + '">' + m.map(function(r, i){
+          var b = y(r[1]), t = y(r[0]), mv = y(r[11]), on = i === si;
+          var wd = r[14] != null ? (r[14] + 180) % 360 : null, wa = r[12] == null ? .5 : .45 + .55 * r[12] / wmax;
+          return '<button type="button" class="cl-col' + (on ? " on" : "") + (i === now ? " now" : "") + '" data-m="' + i + '" aria-pressed="' + on + '" aria-label="' + mName(i) + T(" 平均 "," mean ") + r[11].toFixed(1) + "°C, " + Math.round(r[1]) + "–" + Math.round(r[0]) + "°C, " + r[2] + "mm" + (r[12] != null ? ", " + Math.round(r[12]) + "kt" : "") + '">' +
+            '<span class="cl-tz"><span class="cl-in">' +
+              '<em class="hi" style="bottom:calc(' + t.toFixed(1) + '% + 4px)">' + Math.round(r[0]) + "</em>" +
+              '<span class="cl-tb" style="bottom:' + b.toFixed(1) + "%;height:" + Math.max(3, t - b).toFixed(1) + "%;background:linear-gradient(0deg," + tColor(r[1]) + "," + tColor(r[0]) + ')"></span>' +
+              '<span class="mv" style="bottom:' + mv.toFixed(1) + '%"><b class="d">' + r[11].toFixed(1) + '</b><b class="i">' + Math.round(r[11]) + "</b></span>" +
+              '<em class="lo" style="top:calc(' + (100 - b).toFixed(1) + '% + 4px)">' + Math.round(r[1]) + "</em>" +
+            "</span></span>" +
+            '<span class="cl-rw"><span class="cl-rp" style="width:' + (18 + r[2] / pmax * 70).toFixed(0) + '%"></span><em>' + r[2] + "</em></span>" +
+            '<span class="cl-wd">' + (wd != null ? '<span class="bg" style="--wa:' + wa.toFixed(2) + '"><span style="transform:rotate(' + wd + 'deg)">' + arrow + "</span></span>" : '<span class="bg"></span>') +
+              "<em>" + (r[12] == null ? "—" : Math.round(r[12]) + '<small> kt</small>') + "</em><small class=\"dn\">" + (r[14] != null ? dirName(r[14]) : "") + "</small></span>" +
             '<span class="cl-ml">' + (EN() ? ME[i] : (i + 1)) + '</span><span class="nd"></span></button>';
-        }).join("") + "</div>";
+        }).join("") + "</div></div>";
       } else {
         var st = busy[code] ? T("讀取近 5 年實測資料中…","Loading 5 years of observations…")
           : Date.now() < backoff ? T("資料來源目前忙碌，稍後會自動重試；先顯示航務經驗判斷。","Data source busy; will retry. Showing ops experience for now.")
