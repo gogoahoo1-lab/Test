@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.03o">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.04d">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -1115,6 +1115,130 @@ html[data-mode="dark"] .wxcard .k.fm{color:#9DB8FF}html[data-mode="dark"] .wxcar
 html[data-mode="dark"] .wxcard .tt-row .ch span.w{color:#F6C273}html[data-mode="dark"] .wxcard .tt-row .ch span.n{color:#FF9B93}
 html[data-mode="dark"] .wxcard .tt-sum.w{background:rgba(242,170,69,.14)}html[data-mode="dark"] .wxcard .tt-sum.n{background:rgba(242,105,95,.14)}
 </style>
+<style id="climate">
+/* ===== v2026.12.04a：場站天氣子分頁（即時／全年氣候） ===== */
+.wxseg{display:flex;gap:4px;padding:4px;margin:10px 0 0;border-radius:999px;background:var(--soft);box-shadow:inset 0 1px 2px rgba(20,24,32,.07),inset 0 0 0 1px var(--line2)}
+.wxseg button{flex:1;appearance:none;border:0;background:transparent;font:inherit;font-size:13.5px;font-weight:700;color:var(--muted);padding:8px 10px;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;transition:background .25s,color .2s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.wxseg button[aria-selected="true"]{color:var(--text);background:linear-gradient(180deg,#fff,#F6F7F9);box-shadow:inset 0 -2px 0 rgba(176,186,206,.25),0 0 0 .5px rgba(100,108,128,.18),0 1px 1px rgba(55,62,80,.12),0 3px 8px -3px rgba(45,50,66,.22)}
+.wxseg button:active{transform:translateY(1px)}
+.clcard{margin:10px 0 6px;padding:13px 14px 12px;border-radius:14px;background:var(--soft);border-left:3px solid #4A79F0}
+.clcard.lv1{border-left-color:#E0A33A}.clcard.lv2{border-left-color:#F08A30}.clcard.lv3{border-left-color:#E5483E}
+.clcard .cl-t{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-weight:700;font-size:14px;color:var(--text)}
+.clcard .cl-t small{flex-basis:100%;order:3;font-size:11px;font-weight:600;color:var(--dim)}
+.clcard .cl-t .bd{margin-left:auto;font-size:11px;font-weight:800;color:#fff;padding:2px 9px;border-radius:999px;background:#17905F;white-space:nowrap}
+.clcard .bd.l1{background:#D99A2B}.clcard .bd.l2{background:#EE8230}.clcard .bd.l3{background:#E5483E}
+.clcard .cl-ov{margin:8px 0 12px;font-size:13px;line-height:1.7;color:var(--sub,var(--text))}
+.clcard .cl-kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.clcard .cl-kpi>div{background:var(--panel);border-radius:11px;padding:8px 10px;box-shadow:inset 0 0 0 1px var(--line2);min-width:0}
+.clcard .cl-kpi span{display:block;font-size:11px;color:var(--muted);line-height:1.4}
+.clcard .cl-kpi b{display:block;font-size:14px;font-weight:800;color:var(--text);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){ .clcard .cl-kpi{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.clcard .cl-lg{display:flex;flex-wrap:wrap;gap:3px 14px;margin:14px 2px 2px;font-size:11.5px;color:var(--muted)}
+.clcard .cl-lg i{display:inline-block;width:14px;height:8px;border-radius:4px;margin-right:5px;vertical-align:middle}
+.clcard .cl-ch{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;margin-top:4px}
+.clcard .cl-col{appearance:none;border:0;background:transparent;padding:6px 0 6px;border-radius:10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;font:inherit;color:var(--text);min-width:0;-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s}
+.clcard .cl-col:hover{background:rgba(110,139,240,.06)}
+.clcard .cl-col.on{background:var(--panel);box-shadow:inset 0 0 0 1.5px #6E8BF0,0 2px 6px -3px rgba(45,50,66,.25)}
+.clcard .cl-tz{position:relative;width:100%;height:118px}
+.clcard .cl-tb{position:absolute;left:50%;width:8px;margin-left:-4px;border-radius:999px;min-height:4px}
+.clcard .cl-col.on .cl-tb{width:10px;margin-left:-5px}
+.clcard .cl-tz em{position:absolute;left:0;right:0;text-align:center;font-style:normal;font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;color:var(--sub,var(--text));white-space:nowrap}
+.clcard .cl-tz em.lo{color:var(--muted);font-weight:600}
+.clcard .cl-rz{width:100%;height:40px;display:flex;align-items:flex-end;justify-content:center;margin-top:18px;position:relative}
+.clcard .cl-rb{width:58%;max-width:15px;min-height:2px;border-radius:4px 4px 1px 1px;background:#A9C8EE}
+.clcard .cl-col.on .cl-rb{background:#3E7BDB}
+.clcard .cl-rz em{position:absolute;left:0;right:0;font-style:normal;font-size:10px;font-weight:700;text-align:center;color:#2F62B8;font-variant-numeric:tabular-nums;line-height:1}
+.clcard .cl-ml{font-size:11px;font-weight:700;margin-top:6px;color:var(--muted);font-variant-numeric:tabular-nums}
+.clcard .cl-col.on .cl-ml{color:var(--text)}
+.clcard .cl-col .nd{width:5px;height:5px;border-radius:50%;margin-top:3px;background:transparent}
+.clcard .cl-col.now .nd{background:#E5483E}
+.clcard .cl-ld{padding:26px 8px;text-align:center;font-size:12.5px;color:var(--muted);border-radius:12px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line2);margin-top:12px}
+.clcard .cl-ld button{appearance:none;border:0;background:transparent;color:#3E63DD;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;margin-left:4px}
+.clcard .cl-mo{margin-top:10px;padding:13px 14px;border-radius:14px;background:var(--panel);box-shadow:inset 0 0 0 1px var(--line2),0 1px 2px rgba(0,0,0,.03)}
+.clcard .cl-mh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.clcard .cl-mh b{font-size:16px;font-weight:800;letter-spacing:.01em}
+.clcard .cl-mh small{margin-left:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.clcard .cl-fx{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 2px}
+.clcard .cl-fx span{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--sub,var(--text));font-variant-numeric:tabular-nums;box-shadow:inset 0 0 0 1px var(--line2)}
+.clcard .cl-tx{margin:8px 0 0;font-size:13px;line-height:1.7;color:var(--sub,var(--text))}
+.clcard .cl-hz{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:7px}
+.clcard .cl-hz li{display:grid;grid-template-columns:1fr;gap:4px;align-items:start;padding:9px 11px;border-radius:11px;background:var(--soft)}
+.clcard .cl-hz li.l2{background:rgba(240,140,48,.10)}.clcard .cl-hz li.l3{background:rgba(229,72,62,.09)}
+.clcard .cl-hz .k{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;white-space:nowrap;color:var(--text)}
+.clcard .cl-hz .k i{font-style:normal;font-size:10.5px;font-weight:800;color:#fff;padding:1px 7px;border-radius:999px;background:#D99A2B}
+.clcard .cl-hz li.l2 .k i{background:#EE8230}.clcard .cl-hz li.l3 .k i{background:#E5483E}
+.clcard .cl-hz .n{font-size:12.5px;line-height:1.6;color:var(--sub,var(--text))}
+.clcard .cl-ok{margin-top:10px;font-size:12.5px;font-weight:700;color:#17805A}
+.clcard .cl-tbl{margin-top:12px}
+.clcard .cl-tbl h6,.clcard .cl-cal h6{margin:0 0 6px;font-size:12.5px;font-weight:800;color:var(--text);display:flex;align-items:baseline;gap:8px}
+.clcard .cl-tbl h6 small{font-weight:500;color:var(--muted);font-size:11.5px}
+.clcard .cl-tbl table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;table-layout:fixed;background:var(--panel);border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line2)}
+.clcard .cl-tbl th,.clcard .cl-tbl td{position:relative;padding:7px 3px;text-align:center;white-space:nowrap;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums;background:transparent;left:auto;top:auto;z-index:auto}
+.clcard .cl-tbl th{font-size:11px;font-weight:700;color:var(--muted);line-height:1.25;background:var(--soft)}
+.clcard .cl-tbl th small{display:block;font-size:10px;font-weight:600;color:var(--dim)}
+.clcard .cl-tbl th:first-child,.clcard .cl-tbl td:first-child{width:15%;font-weight:700;letter-spacing:0;padding-left:6px}
+.clcard .cl-tbl tbody tr{cursor:pointer}
+.clcard .cl-tbl tbody tr:last-child td{border-bottom:0}
+.clcard .cl-tbl tbody tr:hover td{background:rgba(110,139,240,.05)}
+.clcard .cl-tbl tbody tr.on td{background:rgba(110,139,240,.11)}
+.clcard .cl-tbl tbody tr.on td:first-child{box-shadow:inset 3px 0 0 #6E8BF0}
+.clcard .cl-tbl tr.now td:first-child::after{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#E5483E;margin-left:4px;vertical-align:2px}
+.clcard .cl-tbl td.tm{font-weight:800;color:var(--text)}
+.clcard .cl-tbl td.tm::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--tc);margin-right:5px;vertical-align:1px}
+.clcard .cl-tbl td i{font-style:normal;color:var(--dim);font-size:11px;margin-left:2px}
+.clcard .cl-tbl td i.z{margin:0}
+.clcard .cl-tbl td i.sl{margin:0 3px;color:var(--dim)}
+.clcard .cl-tbl .rb{position:absolute;left:6px;bottom:3px;height:3px;width:calc((100% - 12px) * var(--w) / 100);border-radius:2px;background:#A9C8EE;opacity:.85}
+@media (max-width:420px){ .clcard .cl-tbl table{font-size:12px} .clcard .cl-tbl td i:not(.z):not(.sl){display:block;margin:0;font-size:10px;line-height:1.1} }
+html[data-mode="dark"] .clcard .cl-tbl .rb{background:#3B5578}
+html[data-mode="dark"] .clcard .cl-tbl tbody tr.on td{background:rgba(226,196,138,.12)}
+html[data-mode="dark"] .clcard .cl-tbl tbody tr.on td:first-child{box-shadow:inset 3px 0 0 #E2C48A}
+.clcard .cl-cal{margin-top:14px}
+.clcard{position:relative}
+.clcard .cl-gr .c.v{height:20px;font:inherit;font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;line-height:20px;text-align:center;overflow:hidden;white-space:nowrap;letter-spacing:-.02em}
+.clcard .cl-gr .hd.now::after{content:"";display:block;width:4px;height:4px;border-radius:50%;background:#E5483E;margin:1px auto 0}
+.clcard .cl-gr .sep{grid-column:1/-1;margin:8px 0 1px;font-size:11px;font-weight:800;color:var(--muted);display:flex;align-items:center;gap:8px}
+.clcard .cl-gr .sep::after{content:"";flex:1;height:1px;background:var(--line2)}
+.clcard .cl-gr .c:hover{filter:brightness(.96) saturate(1.1)}
+@media (max-width:520px){ .clcard .cl-gr{grid-template-columns:64px repeat(12,minmax(0,1fr));gap:2px} .clcard .cl-gr .c.v{font-size:10px;letter-spacing:-.04em} .clcard .cl-gr .c.v.w3{font-size:8.5px;letter-spacing:-.06em} .clcard .cl-gr .lb{font-size:11px} }
+.clcard .cl-tip{position:absolute;z-index:5;min-width:178px;max-width:240px;padding:10px 12px;border-radius:12px;pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s;
+  background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 0 0 .5px rgba(100,108,128,.22),0 12px 28px -10px rgba(40,45,60,.4);font-size:12.5px;color:var(--text)}
+.clcard .cl-tip.show{opacity:1;transform:none}
+.clcard .cl-tip b{display:block;font-size:13.5px;font-weight:800;margin-bottom:6px}
+.clcard .cl-tip dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0}
+.clcard .cl-tip dt{color:var(--muted);font-size:12px}
+.clcard .cl-tip dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.clcard .cl-tip dd small{margin-left:6px;font-size:11px;font-weight:500;color:var(--muted)}
+.clcard .cl-tip .hz{margin-top:7px;padding-top:6px;border-top:1px solid var(--line2);font-size:11.5px;font-weight:700;color:#B4541A}
+.clcard .cl-tip .na{font-size:12px;color:var(--muted)}
+html[data-mode="dark"] .clcard .cl-tip{background:rgba(36,31,25,.97);box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 14px 30px -10px rgba(0,0,0,.7)}
+html[data-mode="dark"] .clcard .cl-tip .hz{color:#F6C273}
+.clcard .cl-cal h6 small{font-weight:500;color:var(--muted);font-size:11.5px}
+.clcard .cl-gr{display:grid;grid-template-columns:76px repeat(12,minmax(0,1fr));gap:3px;align-items:center}
+.clcard .cl-gr .lb{font-size:11.5px;font-weight:600;color:var(--sub,var(--text));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:4px}
+.clcard .cl-gr .hd{font-size:10.5px;text-align:center;color:var(--dim);font-variant-numeric:tabular-nums;cursor:pointer}
+.clcard .cl-gr .hd.on{color:var(--text);font-weight:800}
+.clcard .cl-gr .c{height:16px;border-radius:4px;background:rgba(20,24,32,.05);cursor:pointer;border:0;padding:0}
+.clcard .cl-gr .c.l1{background:#F6D9A2}.clcard .cl-gr .c.l2{background:#F2A04A}.clcard .cl-gr .c.l3{background:#E5483E}
+.clcard .cl-gr .c.on{box-shadow:0 0 0 1.5px var(--panel),0 0 0 3px #6E8BF0}
+.clcard .cl-cl{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:8px;font-size:11px;color:var(--muted)}
+.clcard .cl-cl i{display:inline-block;width:12px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.clcard .cl-src{margin-top:10px;font-size:10.5px;line-height:1.6;color:var(--dim)}
+.clcard .cl-src button{appearance:none;border:0;background:transparent;color:var(--dim);font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+html[data-mode="dark"] .wxseg{box-shadow:inset 0 1px 3px rgba(0,0,0,.45),inset 0 0 0 1px var(--line2)}
+html[data-mode="dark"] .wxseg button[aria-selected="true"]{color:#EBCF95;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.07));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 0 .5px rgba(255,255,255,.12),0 0 12px 1px rgba(230,195,125,.25)}
+html[data-mode="dark"] .clcard .cl-col.on{box-shadow:inset 0 0 0 1.5px #E2C48A}
+html[data-mode="dark"] .clcard .cl-col.on .cl-rb{background:#6FA3F0}
+html[data-mode="dark"] .clcard .cl-rb{background:#3B5578}
+html[data-mode="dark"] .clcard .cl-rz em{color:#9DB8FF}
+html[data-mode="dark"] .clcard .cl-gr .c{background:rgba(255,255,255,.06)}
+html[data-mode="dark"] .clcard .cl-gr .c.l1{background:rgba(242,170,69,.38)}html[data-mode="dark"] .clcard .cl-gr .c.l2{background:#D9862E}html[data-mode="dark"] .clcard .cl-gr .c.l3{background:#E05A4F}
+html[data-mode="dark"] .clcard .cl-gr .c.on{box-shadow:0 0 0 1.5px var(--panel),0 0 0 3px #E2C48A}
+html[data-mode="dark"] .clcard .cl-hz li.l2{background:rgba(242,150,69,.14)}html[data-mode="dark"] .clcard .cl-hz li.l3{background:rgba(242,105,95,.14)}
+html[data-mode="dark"] .clcard .cl-ok{color:#7FE0B4}
+html[data-mode="dark"] .clcard .cl-ld button{color:#9DB8FF}
+@media print{ .wxseg{display:none} }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1136,7 +1260,7 @@ html[data-mode="dark"] .wxcard .tt-sum.w{background:rgba(242,170,69,.14)}html[da
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.03o</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.04d</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -7400,12 +7524,409 @@ I18N.init();
   };
   setInterval(function(){ if(!document.hidden) ttTick(); }, 30000);
   document.addEventListener("visibilitychange", function(){ if(!document.hidden) ttTick(); });
+  /* ===== v2026.12.04a：全年氣候（近 5 年實測再分析 × 各站航務經驗） ===== */
+  var CL = (function(){
+    /* 統計期間：永遠取最近 5 個完整年度；歷史資料約延遲 5 天，1/10 前仍用前一組年度 */
+    var _n = new Date(), Y1 = _n.getFullYear() - ((_n.getMonth() === 0 && _n.getDate() < 10) ? 2 : 1), Y0 = Y1 - 4, YL = Y0 + "–" + Y1;
+    var TTL = 180*86400000, LSK = "jx-clim2-";
+    var MZ = ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
+    var ME = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var mName = function(i){ return EN() ? ME[i] : MZ[i]; };
+    var ORDER = ["TY","SN","TS","WET","FG","WD","HT","HZ","VA"];
+    var HZN = {TY:["颱風／熱帶氣旋","Tropical cyclone","🌀"], WET:["豪雨／雨季","Heavy rain","🌧"], TS:["雷雨","Thunderstorm","⛈"],
+      FG:["霧／低雲","Fog / low cloud","🌫"], SN:["降雪／結冰","Snow / icing","❄️"], WD:["強風／側風","Strong wind","💨"],
+      HT:["高溫","Heat","🌡"], HZ:["霾／煙塵","Haze / smoke","🌁"], VA:["火山灰","Volcanic ash","🌋"]};
+    var LVN = [["","",""],["低","Low"],["中","Mod"],["高","High"]];
+    var OPS = {
+      TY:["提早掌握路徑與暴風圈時間，決定停航、提前或延後；機坪繫留、空橋與地面裝備防颱；旅客改票、住宿與轉機安排。",
+          "Track the storm early to decide cancel/advance/delay; secure the ramp, bridges and GSE; plan rebooking, hotels and connections."],
+      WET:["跑道積水與水花、能見度下降；機坪雷擊與滑倒風險；行李與貨物防水，作業時間拉長要預留。",
+           "Standing water and spray, reduced visibility; slips on the ramp; protect bags and cargo, allow extra turnaround time."],
+      TS:["機坪雷擊警報時須停止加油與裝卸；進場延誤、盤旋甚至轉降，請預留燃油與 MCT 緩衝。",
+          "Stop fuelling and loading under lightning alerts; expect holding or diversion, carry extra fuel and buffer connections."],
+      FG:["能見度與雲幕可能低於標準，確認 CAT II／III 可用性；早班機最易延誤或轉降。",
+          "Visibility and ceiling may drop below minima; check CAT II/III availability; early departures are hit hardest."],
+      SN:["除冰／防冰排程與保持時間（HOT）、跑道除雪與摩擦係數；地勤防滑、裝備預熱，延誤與取消風險升高。",
+          "De/anti-icing slots and holdover times, runway clearing and braking action; anti-slip and GSE warm-up; delays likely."],
+      WD:["側風或陣風超限可能延誤、重飛或轉降；空橋與登機梯有風速限制，開關艙門與 ULD 作業注意安全。",
+          "Crosswind or gusts may exceed limits (go-around, diversion); bridge and stair wind limits; take care with doors and ULDs."],
+      HT:["高溫影響起飛性能與載重（可能減載）；地面空調與 APU 需求大；地勤人員防中暑，留意輪胎與煞車溫度。",
+          "Heat reduces take-off performance and payload; high PCA/APU demand; protect staff from heat stress, watch brake temps."],
+      HZ:["能見度下降、空氣品質差；地勤人員配戴防護，目視進場可能受限。",
+          "Reduced visibility and poor air quality; staff protection; visual approaches may be limited."],
+      VA:["留意 VAAC 火山灰公告，航路或機場可能關閉；落地後依規定檢查發動機與機體。",
+          "Watch VAAC advisories; routes or the airport may close; inspect engines and airframe as required."]
+    };
+    /* 各站航務經驗：概述＋季節風險（月份:等級 1 低／2 中／3 高；可跨年如 11-3） */
+    var S = {
+      TPE:["冬季東北季風濕冷多雨、側風偏強；春季鋒面與梅雨帶來低雲霧；夏季午後雷陣雨，7–9 月颱風最頻繁。","TY 7-9:3 6:1 10:2|WET 5-6:2|TS 5-9:2|FG 2-4:2 12-1:1|WD 10-3:2|HZ 3-4:1"],
+      TSA:["位於台北盆地，冬季東北季風多雨低雲，春季梅雨，夏季午後雷陣雨與颱風。","TY 7-9:3 6:1 10:2|WET 5-6:2|TS 5-9:2|FG 2-4:1|WD 11-2:1"],
+      RMQ:["秋冬東北季風在台中沿海特別強勁，陣風與側風是主要課題；夏季颱風與午後雷雨，冬春空品較差。","WD 10-3:3|TY 7-9:3 6:1 10:1|TS 5-9:2|WET 5-6:2|FG 1-3:1|HZ 11-3:1"],
+      KHH:["冬季乾燥少雨但霾害明顯；6–8 月西南氣流豪雨與颱風集中，午後雷雨頻繁。","TY 7-9:3 6:2 10:2|WET 6-8:3 5:1|TS 5-9:2|HZ 11-3:2|FG 1-3:1"],
+      HKG:["2–4 月潮濕多霧、低雲；5–9 月雨季雷暴暴雨，6–10 月颱風（八號以上風球影響大）；冬季東北季風乾燥。","TY 7-9:3 6:2 10:2|WET 5-9:2|TS 4-9:2|FG 2-4:2|WD 12-2:1"],
+      MFM:["與香港相近：春季潮濕霧多，夏季暴雨雷暴，6–10 月颱風；跑道臨海，風切與側風需留意。","TY 7-9:3 6:2 10:2|WET 5-9:2|TS 4-9:2|FG 2-4:2|WD 11-2:1"],
+      NRT:["冬季乾冷、西北季風強，1–2 月南岸低氣壓可能帶來大雪；6–7 月梅雨，8–10 月颱風；秋冬晴夜易生輻射霧。","TY 8-10:3 7:1|WET 6-7:2 9-10:2|TS 7-8:1|FG 10-12:2 6:1|SN 1-2:2 3:1 12:1|WD 12-4:2|HT 7-8:1"],
+      FUK:["市區機場；6–7 月梅雨豪雨最劇，8–9 月颱風；冬季日本海側寒風偶有降雪，春季黃沙。","WET 6-7:3|TY 8-9:3 7:2 10:1|TS 7-8:2|SN 1-2:1|WD 12-2:1|HZ 3-5:1|HT 7-8:1"],
+      CTS:["11–3 月大雪，除冰、跑道除雪與取消頻繁；夏季涼爽無梅雨，偶有晨霧；颱風多已減弱。","SN 12-2:3 11:2 3:2 4:1|WD 12-2:2|FG 6-8:1|TY 8-9:1"],
+      HKD:["冬季降雪與強風並存，夏季海霧多；颱風北上時多已減弱。","SN 12-2:3 3:2 11:1|WD 11-3:2|FG 6-7:2|TY 8-9:1"],
+      SDJ:["冬季乾冷偶有大雪與強西風；6–7 月東北風「山背」帶來低雲霧；8–10 月颱風。","SN 12-2:2 3:1|FG 6-7:2|WET 6-7:1|TY 8-10:2|WD 12-3:2"],
+      KIX:["海上機場，颱風伴隨暴潮與強風（2018 年曾淹水停擺）；6–7 月梅雨；冬季季風、偶有降雪。","TY 8-9:3 7:2 10:2|WET 6-7:2|TS 7-8:1|WD 12-2:2|HT 7-8:1|SN 1-2:1"],
+      UKB:["神戶海上機場，與關西相近：颱風、梅雨，夏季炎熱。","TY 8-9:3 7:2 10:2|WET 6-7:2|TS 7-8:1|WD 12-2:1|HT 7-8:1"],
+      NGO:["夏季濕熱、梅雨與颱風；冬季「伊吹颪」西北強風，偶有降雪。","TY 8-9:3 7:1 10:2|WET 6-7:2|TS 7-8:1|SN 1-2:1 12:1|WD 12-2:2|HT 7-8:2"],
+      TAK:["瀨戶內海氣候，雨量少；颱風與梅雨是主要風險，春季機場位於丘陵偶有霧。","TY 8-9:3 7:1 10:1|WET 6-7:2|FG 3-6:1|HT 7-8:1|SN 1-2:1"],
+      KMJ:["6–7 月梅雨豪雨為九州最劇，8–9 月颱風；阿蘇山噴發時有火山灰影響。","WET 6-7:3|TY 8-9:3 7:1 10:1|TS 7-8:2|VA 1-12:1|FG 10-12:1|HT 7-8:1"],
+      OKA:["亞熱帶氣候，5–6 月梅雨，7–10 月颱風最頻繁且強；冬季北風強、雲多。","TY 7-9:3 6:1 10:2|WET 5-6:2|TS 5-9:1|WD 11-3:2"],
+      SHI:["宮古群島，颱風路徑要衝；5–6 月梅雨，冬季東北風強。","TY 7-9:3 6:1 10:2|WET 5-6:2|WD 11-3:2|TS 6-9:1"],
+      PUS:["春季至初夏海霧與黃沙，7–8 月梅雨與颱風；冬季乾冷西北風，地形使側風與盤旋進場更具挑戰。","TY 8-9:3 7:1|WET 7:2 8:1|FG 4-7:2|HZ 3-5:2|WD 11-3:2|SN 1:1"],
+      MNL:["6–10 月西南季風雨季與颱風（7–10 月最頻繁），11–5 月乾季，4–5 月最熱。","TY 7-10:3 6:2 11:2 5:1|WET 6-9:3 10:1|TS 5-10:2|HT 4-5:1"],
+      CRK:["與馬尼拉相近，雨季豪雨與颱風；乾季 3–5 月內陸炎熱。","TY 7-10:3 6:2 11:1|WET 6-9:3|TS 5-10:2|HT 3-5:2"],
+      CEB:["雨量全年較分散；颱風較常在 10–12 月接近米沙鄢地區。","TY 11-12:2 10:2 7-9:1|WET 6-11:1|TS 5-10:2"],
+      HAN:["1–3 月濕冷，毛毛雨、低雲與霧最多；5–9 月雷暴與暴雨，7–9 月颱風；夏季炎熱。","FG 1-3:3 12:1|TS 5-9:2|WET 6-9:2|TY 7-9:2|HT 5-7:1"],
+      DAD:["9–12 月雨季，颱風與洪水集中在 9–11 月；夏季乾熱。","TY 9-11:3 8:1|WET 9-12:3|TS 5-9:1|HT 6-8:1"],
+      SGN:["5–11 月雨季，午後雷暴強而短；12–4 月乾季，4 月最熱；颱風極少直撲。","WET 5-10:2 11:1|TS 4-11:3|HT 3-5:1"],
+      PQC:["5–10 月西南季風，雨多浪大、雷雨頻繁；11–4 月乾季天氣穩定。","WET 6-9:3 5:1 10:2|TS 4-10:2|WD 6-9:1"],
+      BKK:["3–5 月熱季，5–10 月雨季午後雷暴；11–2 月乾季，晨間常有霾。","TS 4-10:3|WET 8-10:2 5-7:1|HT 3-5:2|HZ 12-3:1|FG 12-1:1"],
+      CNX:["2–4 月燒山煙霾嚴重、能見度差；5–10 月雨季雷雨；冬季晨霧。","HZ 2-4:3 1:1|TS 4-9:2|WET 7-9:2|FG 11-1:2|HT 3-5:2"],
+      KUL:["全年濕熱，季風交替期（3–5、9–11 月）午後雷暴最強；8–10 月偶有印尼燒林霾害。","TS 3-5:3 9-11:3 6-8:2 12:2 1-2:1|WET 10-12:2|HZ 8-10:1"],
+      SIN:["11–1 月東北季風雨多；季間午後雷暴；6–8 月清晨常有「蘇門答臘颮線」強風雷雨。","TS 4-5:2 10-11:2 6-9:2 1-3:1 12:1|WET 11-1:2|HZ 8-10:1|WD 6-8:1"],
+      CGK:["11–3 月雨季豪雨與淹水，雷暴頻繁；周邊火山活動可能影響航路。","WET 12-2:3 11:2 3:2|TS 10-4:2|VA 1-12:1"],
+      DPS:["11–3 月雨季雷雨，4–10 月乾季穩定；阿貢等火山噴發時常致機場關閉。","WET 12-2:2 11:1 3:1|TS 11-3:2|VA 1-12:2|WD 7-9:1"],
+      LAX:["地中海型氣候；5–7 月海洋層低雲（六月陰），冬季偶有大雨；秋季焚風期野火煙塵。","FG 5-7:2 8:1|WET 1-2:1|WD 10-12:1|HZ 10-11:1"],
+      SFO:["夏季午後強西風與低雲霧，限縮平行跑道進場、延誤常見；11–3 月雨季。","FG 6-9:3 5:1|WD 4-8:2|WET 12-2:1|HZ 8-10:1"],
+      SEA:["10–3 月雨季，多雲低雲與晨霧；冬季偶有降雪結冰；夏季乾燥偶有野火煙。","WET 11-1:2|FG 10-1:2|SN 12-2:1|WD 11-1:1|HZ 8-9:1"],
+      ONT:["內陸乾熱，夏季高溫；秋冬聖塔安娜強風與野火煙。","HT 7-9:2 6:1|WD 10-1:2|HZ 9-11:1|FG 5-6:1"],
+      PHX:["5–9 月極端高溫（密度高度、載重與人員安全）；7–9 月季風雷暴與沙塵暴。","HT 6-8:3 5:2 9:2|TS 7-9:2|HZ 7-9:2"],
+      DFW:["3–6 月劇烈雷暴、冰雹與龍捲風；夏季酷熱；冬季偶有冰風暴。","TS 4-6:3 3:2 7-9:1|HT 7-8:2 6:1|SN 12-2:1|WD 3-5:1"],
+      IAD:["冬季降雪與凍雨；夏季濕熱、午後雷暴；颶風殘餘偶有影響。","SN 1-2:2 12:1 3:1|TS 6-8:2|HT 7:1|FG 10-12:1|TY 8-10:1"],
+      BOS:["冬季東北風暴大雪強風；春夏海霧；颶風殘餘偶發。","SN 1-2:3 12:2 3:2|WD 11-3:2|FG 4-7:2|TS 6-8:1|TY 8-10:1"],
+      PRG:["10–2 月濃霧與低雲（倚賴 CAT II／III）、結冰降雪；夏季雷暴。","FG 10-2:3|SN 12-2:2 11:1 3:1|TS 6-8:2|WD 11-2:1"],
+      SYD:["6–8 月西風強、晨霧；夏季雷暴與冰雹，偶有山火煙；交叉跑道受側風影響。","WD 7-9:2|FG 5-8:2|TS 11-2:2|HT 12-2:1|HZ 11-1:1"],
+      AKL:["海洋性氣候，西風全年多變；冬季多雨晨霧；夏季偶有熱帶氣旋殘餘。","WD 7-10:2|FG 5-8:2|WET 6-8:1|TY 1-3:1"]
+    };
+    var parseH = function(spec){
+      var o = {};
+      String(spec||"").split("|").forEach(function(g){
+        var t = g.trim().split(/\s+/), k = t.shift(); if(!k) return;
+        var a = o[k] || (o[k] = [0,0,0,0,0,0,0,0,0,0,0,0]);
+        t.forEach(function(r){
+          var m = /^(\d+)(?:-(\d+))?:(\d)$/.exec(r); if(!m) return;
+          var s = +m[1], e = m[2] ? +m[2] : s, lv = +m[3], i = s;
+          for(var n = 0; n < 12; n++){ a[i-1] = Math.max(a[i-1], lv); if(i === e) break; i = i % 12 + 1; }
+        });
+      });
+      return o;
+    };
+    var D = {}, busy = {}, err = {}, backoff = 0, sel = {}, mode = "live";
+    try{ mode = localStorage.getItem("jx-wx-tab") === "clim" ? "clim" : "live"; }catch(e){}
+    var load = function(code){
+      if(D[code] && D[code].y === YL) return D[code];
+      try{ var j = JSON.parse(localStorage.getItem(LSK + code) || "null"); if(j && j.m && j.y === YL && Date.now() - j.t < TTL){ D[code] = j; return j; } }catch(e){}
+      return null;
+    };
+    /* 逐日資料 → 每月統計：[均高, 均低, 月雨量, 極端高, 極端低, 降雪日, 結冰日, 高溫日, 大雨日, 強陣風日, 雨日, 均溫, 平均每日最大風速 kt, 月雪量 cm, 盛行風向] */
+    var compute = function(j){
+      var d = j && j.daily; if(!d || !d.time) throw new Error("bad");
+      var acc = [], ym = {}, ys = {};
+      for(var i = 0; i < 12; i++) acc.push({tx:0, tn:0, nt:0, ax:-99, an:99, sn:0, fr:0, ht:0, hr:0, gd:0, rd:0, nd:0, tm:0, nm:0, ws:0, nw:0, du:0, dv:0});
+      d.time.forEach(function(t, k){
+        var mo = +t.slice(5,7) - 1, a = acc[mo], tx = d.temperature_2m_max[k], tn = d.temperature_2m_min[k], p = d.precipitation_sum[k], g = d.wind_gusts_10m_max[k], c = d.weather_code[k], tm = d.temperature_2m_mean ? d.temperature_2m_mean[k] : null, ws = d.wind_speed_10m_max ? d.wind_speed_10m_max[k] : null, sf = d.snowfall_sum ? d.snowfall_sum[k] : null, wd = d.wind_direction_10m_dominant ? d.wind_direction_10m_dominant[k] : null;
+        if(tx == null || tn == null) return;
+        a.nd++; a.tx += tx; a.tn += tn; a.nt++; a.ax = Math.max(a.ax, tx); a.an = Math.min(a.an, tn);
+        if(tn <= 0) a.fr++; if(tx >= 35) a.ht++;
+        if(c != null && ((c >= 71 && c <= 77) || c === 85 || c === 86)) a.sn++;
+        if(p != null){ if(p >= 50) a.hr++; if(p >= 1) a.rd++; var key = t.slice(0,7); ym[key] = (ym[key]||0) + p; }
+        if(g != null && g >= 40) a.gd++;
+        a.tm += tm != null ? tm : (tx + tn) / 2; a.nm++;
+        if(ws != null){ a.ws += ws; a.nw++; }
+        if(wd != null){ var rad = wd * Math.PI / 180; a.du += Math.sin(rad); a.dv += Math.cos(rad); }
+        if(sf != null){ var sk = t.slice(0,7); ys[sk] = (ys[sk]||0) + sf; }
+      });
+      var yrs = {}, yss = {}; Object.keys(ym).forEach(function(k){ var mo = +k.slice(5,7) - 1; (yrs[mo] = yrs[mo] || []).push(ym[k]); });
+      Object.keys(ys).forEach(function(k){ var mo = +k.slice(5,7) - 1; (yss[mo] = yss[mo] || []).push(ys[k]); });
+      var r1 = function(x){ return Math.round(x*10)/10; };
+      return acc.map(function(a, mo){
+        var ny = a.nd / 30.4 || 1, pl = yrs[mo] || [], pm = pl.length ? pl.reduce(function(s,x){ return s+x; }, 0) / pl.length : 0;
+        var sl = yss[mo] || [], sm = sl.length ? sl.reduce(function(s,x){ return s+x; }, 0) / sl.length : 0;
+        var dir = (a.du || a.dv) ? Math.round((Math.atan2(a.du, a.dv) * 180 / Math.PI + 360) % 360) : null;
+        return [r1(a.tx/a.nt), r1(a.tn/a.nt), Math.round(pm), r1(a.ax), r1(a.an), r1(a.sn/ny), r1(a.fr/ny), r1(a.ht/ny), r1(a.hr/ny), r1(a.gd/ny), r1(a.rd/ny), r1(a.tm/(a.nm||1)), a.nw ? r1(a.ws/a.nw) : null, r1(sm), dir];
+      });
+    };
+    var fetchC = function(code){
+      if(busy[code]) return busy[code];
+      var st = ST[code]; if(!st) return Promise.reject(new Error("nost"));
+      if(Date.now() < backoff) return Promise.reject(new Error("429"));
+      var url = "https://archive-api.open-meteo.com/v1/archive?latitude=" + st[1] + "&longitude=" + st[2] + "&start_date=" + Y0 + "-01-01&end_date=" + Y1 +
+        "-12-31&daily=temperature_2m_max,temperature_2m_min,temperature_2m_mean,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,weather_code&wind_speed_unit=kn&timezone=auto";
+      busy[code] = tryJSON(url, 25000).then(function(j){
+        var o = {t:Date.now(), y:YL, m:compute(j)};
+        D[code] = o; delete err[code];
+        try{ localStorage.setItem(LSK + code, JSON.stringify(o)); }catch(e){}
+        return o;
+      }).catch(function(e){
+        if(/429/.test(String(e && e.message))) backoff = Date.now() + 15*60000;
+        err[code] = Date.now(); throw e;
+      }).then(function(o){ delete busy[code]; repaint(code); return o; }, function(e){ delete busy[code]; repaint(code); throw e; });
+      return busy[code];
+    };
+    /* 背景慢慢補齊各站（一次一站、約 100 秒一站，避免超過免費額度）；目前查看的站優先 */
+    var tick = function(){
+      if(document.hidden || !navigator.onLine || Date.now() < backoff) return;
+      var cur = typeof current !== "undefined" && current ? current.code : null;
+      var list = (cur ? [cur] : []).concat(Object.keys(ST));
+      for(var i = 0; i < list.length; i++){
+        var c = list[i];
+        if(!ST[c] || load(c) || busy[c] || (err[c] && Date.now() - err[c] < 30*60000)) continue;
+        fetchC(c).catch(function(){}); return;
+      }
+    };
+    setTimeout(tick, 15000); setInterval(tick, 100000);
+    var levels = function(code, d){
+      var L = parseH(S[code] ? S[code][1] : ""), m = d && d.m;
+      if(m){
+        var up = function(k, i, v){ if(!v) return; var a = L[k] || (L[k] = [0,0,0,0,0,0,0,0,0,0,0,0]); a[i] = Math.max(a[i], v); };
+        m.forEach(function(x, i){
+          up("SN", i, x[5] >= 3 ? 3 : x[5] >= 1 ? 2 : (x[5] >= .3 || x[6] >= 10) ? 1 : 0);
+          up("HT", i, x[7] >= 10 ? 3 : x[7] >= 3 ? 2 : (x[7] >= 1 || x[0] >= 33) ? 1 : 0);
+          up("WET", i, (x[8] >= 1.5 || x[2] >= 450) ? 3 : (x[8] >= .6 || x[2] >= 300) ? 2 : (x[8] >= .25 || x[2] >= 200) ? 1 : 0);
+          up("WD", i, x[9] >= 4 ? 2 : x[9] >= 1.5 ? 1 : 0);
+        });
+      }
+      return L;
+    };
+    var localMonth = function(code){
+      try{ return +new Intl.DateTimeFormat("en-US",{timeZone:TZMAP[code] || "UTC", month:"numeric"}).format(new Date()) - 1; }catch(e){ return new Date().getMonth(); }
+    };
+    var tColor = function(t){
+      var P = [[-15,[91,120,230]],[0,[100,160,235]],[10,[110,200,210]],[18,[150,205,120]],[24,[242,193,78]],[30,[240,138,75]],[36,[229,72,62]]];
+      if(t <= P[0][0]) return "rgb(" + P[0][1] + ")";
+      for(var i = 1; i < P.length; i++){ if(t <= P[i][0]){ var a = P[i-1], b = P[i], f = (t - a[0]) / (b[0] - a[0]);
+        return "rgb(" + [0,1,2].map(function(k){ return Math.round(a[1][k] + (b[1][k] - a[1][k]) * f); }).join(",") + ")"; } }
+      return "rgb(" + P[P.length-1][1] + ")";
+    };
+    var monthSpan = function(ms){
+      if(!ms.length) return "";
+      if(ms.length === 12) return T("全年","All year");
+      var s = ms.slice().sort(function(a,b){ return a-b; }), runs = [], st = s[0], pv = s[0];
+      for(var i = 1; i <= s.length; i++){ if(s[i] === pv + 1){ pv = s[i]; continue; } runs.push([st, pv]); st = pv = s[i]; }
+      if(runs.length > 1 && runs[0][0] === 0 && runs[runs.length-1][1] === 11){ var f = runs.shift(); runs[runs.length-1][1] = f[1] + 12; }
+      return runs.map(function(r){ var a = r[0] % 12 + 1, b = r[1] % 12 + 1; return a === b ? (EN() ? ME[a-1] : a + "月") : (EN() ? ME[a-1] + "–" + ME[b-1] : a + "–" + b + "月"); }).join(T("、",", "));
+    };
+    var dirName = function(deg){ var Z = ["北","東北","東","東南","南","西南","西","西北"], E = ["N","NE","E","SE","S","SW","W","NW"], k = Math.round(deg / 45) % 8; return EN() ? E[k] : Z[k]; };
+    var fmtSn = function(v){ return v >= 10 ? Math.round(v) : (Math.round(v*10)/10).toFixed(1); };
+    var headline = function(L, i, x){
+      var best = null;
+      ORDER.forEach(function(k){ var v = L[k] ? L[k][i] : 0; if(v >= 2 && (!best || v > best[1])) best = [k, v]; });
+      if(best){
+        var H = {TY:[["颱風季","Typhoon season"],["颱風高峰","Peak typhoon"]], SN:[["降雪期","Snow season"],["大雪除冰期","Heavy snow & de-icing"]],
+          TS:[["雷雨季","Thunderstorm season"],["雷雨頻繁","Frequent thunderstorms"]], WET:[["雨季","Wet season"],["豪雨最多","Wettest period"]],
+          FG:[["霧季","Fog season"],["濃霧季","Dense fog season"]], WD:[["強風期","Windy period"],["強風高峰","Peak winds"]],
+          HT:[["炎熱","Hot"],["極端高溫","Extreme heat"]], HZ:[["霾害期","Haze period"],["煙霾最嚴重","Worst haze"]], VA:[["火山灰風險","Ash risk"],["火山灰風險高","High ash risk"]]};
+        var h = H[best[0]][best[1] >= 3 ? 1 : 0]; return T(h[0], h[1]);
+      }
+      if(!x) return "";
+      var avg = (x[0] + x[1]) / 2;
+      return avg >= 27 ? T("炎熱穩定","Hot, settled") : avg >= 20 ? T("溫暖穩定","Warm, settled") : avg >= 12 ? T("舒適穩定","Mild, settled") : avg >= 4 ? T("涼冷","Cool") : T("嚴寒","Cold");
+    };
+    var html = function(code){
+      var d = load(code), info = S[code], L = levels(code, d), now = localMonth(code);
+      var si = sel[code] != null ? sel[code] : now, m = d && d.m, x = m ? m[si] : null;
+      var pmaxT = m ? Math.max(1, Math.max.apply(null, m.map(function(r){ return r[2]; }))) : 1;
+      var mx = function(i){ var v = 0; ORDER.forEach(function(k){ if(L[k]) v = Math.max(v, L[k][i]); }); return v; };
+      var lvNow = mx(now), lvTxt = [T("本月無明顯風險","No notable risk this month"), T("本月低風險","Low risk this month"), T("本月中度風險","Moderate risk this month"), T("本月高風險","High risk this month")][lvNow];
+      var h = '<div class="cl-t"><span>📅 ' + code + T(" 全年氣候"," climate") + '</span><span class="bd l' + lvNow + '">' + lvTxt + "</span>" +
+        "<small>" + (d ? T("近 5 年實測（","Observed ") + d.y + T("）× 航務經驗",", plus ops experience") : T("航務經驗判斷，實測資料讀取後補上氣溫雨量","Ops experience; temperatures and rain load next")) + "</small></div>";
+      if(info) h += '<p class="cl-ov">' + esc2(info[0]) + "</p>";
+      /* 重點數字 */
+      if(m){
+        var arg = function(f, best){ var b = 0; for(var i = 1; i < 12; i++) if(best(f(m[i]), f(m[b]))) b = i; return b; };
+        var hot = arg(function(r){ return r[0]; }, function(a,b){ return a > b; }), cold = arg(function(r){ return r[1]; }, function(a,b){ return a < b; }), wet = arg(function(r){ return r[2]; }, function(a,b){ return a > b; });
+        var topK = null, topS = 0;
+        ORDER.forEach(function(k){ if(!L[k]) return; var s = L[k].reduce(function(a,b){ return a + b*b; }, 0); if(s > topS){ topS = s; topK = k; } });
+        var topTxt = "—";
+        if(topK){ var mv = Math.max.apply(null, L[topK]), ms = []; L[topK].forEach(function(v, i){ if(v === mv) ms.push(i); }); topTxt = monthSpan(ms) + " " + (EN() ? HZN[topK][1] : HZN[topK][0].split("／")[0]); }
+        h += '<div class="cl-kpi"><div><span>' + T("最熱月","Hottest") + "</span><b>" + mName(hot) + " " + Math.round(m[hot][0]) + "°</b></div>" +
+          "<div><span>" + T("最冷月","Coldest") + "</span><b>" + mName(cold) + " " + Math.round(m[cold][1]) + "°</b></div>" +
+          "<div><span>" + T("最濕月","Wettest") + "</span><b>" + mName(wet) + " " + m[wet][2] + "mm</b></div>" +
+          '<div><span>' + T("主要風險期","Main risk") + '</span><b title="' + esc2(topTxt) + '">' + esc2(topTxt) + "</b></div></div>";
+        /* 每月氣溫區間與雨量 */
+        var lo = Math.min.apply(null, m.map(function(r){ return r[1]; })), hi = Math.max.apply(null, m.map(function(r){ return r[0]; }));
+        lo = Math.floor(lo - 2); hi = Math.ceil(hi + 2);
+        var pmax = Math.max(50, Math.max.apply(null, m.map(function(r){ return r[2]; })));
+        var y = function(t){ return (t - lo) / (hi - lo) * 100; };
+        h += '<div class="cl-lg"><span><i style="background:linear-gradient(90deg,#64A0EB,#F2C14E,#F08A4B)"></i>' + T("每月平均最低～最高氣溫 °C","Avg low–high °C") + '</span><span><i style="background:#A9C8EE"></i>' + T("月雨量 mm","Rain mm") + '</span><span><i style="background:#E5483E;width:6px;height:6px;border-radius:50%"></i>' + T("本月","This month") + "</span></div>";
+        h += '<div class="cl-ch" role="group" aria-label="' + T("選擇月份","Pick a month") + '">' + m.map(function(r, i){
+          var b = y(r[1]), t = y(r[0]);
+          return '<button type="button" class="cl-col' + (i === si ? " on" : "") + (i === now ? " now" : "") + '" data-m="' + i + '" aria-pressed="' + (i === si) + '" aria-label="' + mName(i) + " " + Math.round(r[1]) + "–" + Math.round(r[0]) + "°C, " + r[2] + 'mm">' +
+            '<span class="cl-tz"><em style="bottom:calc(' + t.toFixed(1) + '% + 5px)">' + Math.round(r[0]) + '</em><span class="cl-tb" style="bottom:' + b.toFixed(1) + "%;height:" + Math.max(3, t - b).toFixed(1) + "%;background:linear-gradient(0deg," + tColor(r[1]) + "," + tColor(r[0]) + ')"></span><em class="lo" style="top:calc(' + (100 - b).toFixed(1) + '% + 5px)">' + Math.round(r[1]) + "</em></span>" +
+            '<span class="cl-rz">' + (i === si ? '<em style="bottom:calc(' + Math.max(5, r[2] / pmax * 100).toFixed(1) + '% + 3px)">' + r[2] + "</em>" : "") + '<span class="cl-rb" style="height:' + Math.max(5, r[2] / pmax * 100).toFixed(1) + '%"></span></span>' +
+            '<span class="cl-ml">' + (EN() ? ME[i] : (i + 1)) + '</span><span class="nd"></span></button>';
+        }).join("") + "</div>";
+      } else {
+        var st = busy[code] ? T("讀取近 5 年實測資料中…","Loading 5 years of observations…")
+          : Date.now() < backoff ? T("資料來源目前忙碌，稍後會自動重試；先顯示航務經驗判斷。","Data source busy; will retry. Showing ops experience for now.")
+          : err[code] ? T("氣候資料暫時無法讀取，先顯示航務經驗判斷。","Climate data unavailable; showing ops experience.") + '<button type="button" data-retry>' + T("重試","Retry") + "</button>"
+          : !navigator.onLine ? T("離線中，連線後自動補上氣溫與雨量。","Offline; temperatures and rain load when online.") : T("準備讀取實測資料…","Preparing to load…");
+        h += '<div class="cl-ld">' + st + "</div>";
+        h += '<div class="cl-ch" style="margin-top:10px">' + [0,1,2,3,4,5,6,7,8,9,10,11].map(function(i){
+          return '<button type="button" class="cl-col' + (i === si ? " on" : "") + (i === now ? " now" : "") + '" data-m="' + i + '" aria-pressed="' + (i === si) + '"><span class="cl-ml">' + (EN() ? ME[i] : (i + 1)) + '</span><span class="nd"></span></button>';
+        }).join("") + "</div>";
+      }
+      /* 選定月份說明 */
+      var hzs = []; ORDER.forEach(function(k){ var v = L[k] ? L[k][si] : 0; if(v) hzs.push([k, v]); });
+      hzs.sort(function(a,b){ return b[1] - a[1]; });
+      var hl = headline(L, si, x);
+      h += '<div class="cl-mo"><div class="cl-mh"><b>' + mName(si) + (hl ? T("・"," · ") + hl : "") + "</b>" + (si === now ? "<small>" + T("本月","This month") + "</small>" : "") + "</div>";
+      if(x){
+        var fx = [T("平均 ","Mean ") + x[11].toFixed(1) + "°C（" + Math.round(x[1]) + "～" + Math.round(x[0]) + "°）", T("月雨量 ","Rain ") + x[2] + " mm", T("雨日約 ","Rain days ") + Math.round(x[10]) + T(" 天","")];
+        if(x[12] != null) fx.push(T("風速 ","Wind ") + Math.round(x[12]) + " kt" + (x[14] != null ? T("・盛行","・from ") + dirName(x[14]) + T("風","") : ""));
+        if(x[13] >= .5) fx.push(T("雪量 ","Snow ") + fmtSn(x[13]) + " cm");
+        if(x[5] >= .3) fx.push(T("降雪約 ","Snow days ") + (x[5] >= 1 ? Math.round(x[5]) : "<1") + T(" 天",""));
+        if(x[6] >= 1) fx.push(T("低溫 ≤0°C 約 ","Frost days ") + Math.round(x[6]) + T(" 天",""));
+        if(x[7] >= .5) fx.push(T("≥35°C 約 ","Days ≥35°C ") + Math.round(x[7]) + T(" 天",""));
+        h += '<div class="cl-fx">' + fx.map(function(f){ return "<span>" + f + "</span>"; }).join("") + "</div>";
+        var rk = m.map(function(r, i){ return [r[2], i]; }).sort(function(a,b){ return b[0] - a[0]; }).map(function(a){ return a[1]; }).indexOf(si) + 1;
+        var tx = T("近 5 年此月最高曾達 ","Over the last 5 years this month peaked at ") + Math.round(x[3]) + "°C" + T("、最低 ",", lowest ") + Math.round(x[4]) + "°C" + T("。",". ");
+        tx += rk === 1 ? T("雨量為全年最多。","Wettest month of the year. ") : rk <= 3 ? T("雨量為全年第 " + rk + " 多。","Rain ranks #" + rk + " of the year. ") : rk === 12 ? T("雨量為全年最少。","Driest month of the year. ") : "";
+        if(x[8] >= .3) tx += T("平均每月約 " + (x[8] >= 1 ? Math.round(x[8]) : "1") + " 天日雨量超過 50 mm。","About " + (x[8] >= 1 ? Math.round(x[8]) : "1") + " day(s) with 50 mm+ rain. ");
+        if(x[9] >= 1) tx += T("約 " + Math.round(x[9]) + " 天陣風達 40 kt 以上。","About " + Math.round(x[9]) + " day(s) with gusts 40 kt+.");
+        h += '<p class="cl-tx">' + tx + "</p>";
+      }
+      if(hzs.length){
+        h += '<ul class="cl-hz">' + hzs.map(function(z){
+          return '<li class="l' + z[1] + '"><span class="k">' + HZN[z[0]][2] + " " + (EN() ? HZN[z[0]][1] : HZN[z[0]][0]) + "<i>" + LVN[z[1]][EN() ? 1 : 0] + '</i></span><span class="n">' + (EN() ? OPS[z[0]][1] : OPS[z[0]][0]) + "</span></li>";
+        }).join("") + "</ul>";
+      } else h += '<div class="cl-ok">' + T("本月天氣大致穩定，依一般作業標準即可。","Generally settled; normal procedures apply.") + "</div>";
+      h += "</div>";
+      /* 每月數據表 */
+      if(m){
+        h += '<div class="cl-tbl"><h6>' + T("每月數據","Monthly data") + "<small>" + T("近 5 年平均・風速為每日最大風速的平均・點列看該月","5-yr averages · wind = mean daily max · tap a row") + '</small></h6><table><thead><tr><th>' + T("月","Mo") + "</th><th>" + T("均溫","Mean") + "<small>°C</small></th><th>" + T("高／低","Hi / Lo") + "<small>°C</small></th><th>" + T("風速","Wind") + "<small>kt</small></th><th>" + T("雨量","Rain") + "<small>mm</small></th><th>" + T("雪量","Snow") + "<small>cm</small></th></tr></thead><tbody>" +
+          m.map(function(r, i){
+            return '<tr data-m="' + i + '" class="' + (i === si ? "on" : "") + (i === now ? " now" : "") + '"><td>' + (EN() ? ME[i] : (i + 1) + "月") + '</td><td class="tm" style="--tc:' + tColor(r[11]) + '">' + r[11].toFixed(1) + "</td><td>" + Math.round(r[0]) + '<i class="sl">/</i>' + Math.round(r[1]) + "</td><td>" + (r[12] == null ? "—" : Math.round(r[12]) + (r[14] != null ? "<i>" + dirName(r[14]) + "</i>" : "")) + '</td><td><span class="rb" style="--w:' + Math.round(r[2] / pmaxT * 100) + '"></span>' + r[2] + "</td><td>" + (r[13] >= .5 ? fmtSn(r[13]) : '<i class="z">—</i>') + "</td></tr>";
+          }).join("") + "</tbody></table></div>";
+      }
+      /* 全年天氣趨勢：上方為每月氣溫、雨量、風速、雪量色階，下方為風險等級 */
+      var rows = ORDER.filter(function(k){ return L[k] && L[k].some(function(v){ return v > 0; }); });
+      if(m || rows.length){
+        var M12 = [0,1,2,3,4,5,6,7,8,9,10,11];
+        h += '<div class="cl-cal"><h6>' + T("全年天氣趨勢","Year-round weather trend") + "<small>" + T("滑過看數據・點格子看該月","Hover for data · tap for details") + '</small></h6><div class="cl-gr"><span></span>' +
+          M12.map(function(i){ return '<span class="hd' + (i === si ? " on" : "") + (i === now ? " now" : "") + '" data-m="' + i + '">' + (i + 1) + "</span>"; }).join("");
+        if(m){
+          var wmax = Math.max(1, Math.max.apply(null, m.map(function(r){ return r[12] || 0; }))), smax = Math.max(1, Math.max.apply(null, m.map(function(r){ return r[13] || 0; })));
+          var vrow = function(icon, zh, en, fn){
+            h += '<span class="lb">' + icon + " " + T(zh, en) + "</span>" + m.map(function(r, i){ var o = fn(r); return '<button type="button" class="c v' + (String(o.tx).length >= 3 ? " w3" : "") + (i === si ? " on" : "") + '" data-m="' + i + '" style="' + o.st + '">' + o.tx + "</button>"; }).join("");
+          };
+          var blue = function(a){ return "background:rgba(62,123,219," + a.toFixed(2) + ");color:" + (a > .5 ? "#fff" : "var(--text)"); };
+          vrow("🌡", "均溫", "Temp", function(r){ return {st:"background:" + tColor(r[11]) + ";color:#1B1E24", tx:Math.round(r[11])}; });
+          vrow("🌧", "雨量", "Rain", function(r){ return {st:blue(.08 + .82 * r[2] / pmaxT), tx:r[2]}; });
+          vrow("💨", "風速", "Wind", function(r){ var a = r[12] == null ? 0 : .08 + .8 * r[12] / wmax; return {st:"background:rgba(128,90,213," + a.toFixed(2) + ");color:" + (a > .5 ? "#fff" : "var(--text)"), tx:r[12] == null ? "—" : Math.round(r[12])}; });
+          if(m.some(function(r){ return r[13] >= .5; })) vrow("❄️", "雪量", "Snow", function(r){ return r[13] >= .5 ? {st:"background:rgba(110,175,240," + (.15 + .75 * r[13] / smax).toFixed(2) + ");color:var(--text)", tx:fmtSn(r[13])} : {st:"", tx:""}; });
+        }
+        if(rows.length){
+          h += '<span class="sep">' + T("須注意風險","Risks") + "</span>";
+          rows.forEach(function(k){
+            h += '<span class="lb">' + HZN[k][2] + " " + (EN() ? HZN[k][1] : HZN[k][0].split("／")[0]) + "</span>" + L[k].map(function(v, i){
+              return '<button type="button" class="c' + (v ? " l" + v : "") + (i === si ? " on" : "") + '" data-m="' + i + '" aria-label="' + mName(i) + " " + (EN() ? HZN[k][1] : HZN[k][0]) + " " + (v ? LVN[v][EN() ? 1 : 0] : T("無","none")) + '"></button>';
+            }).join("");
+          });
+        }
+        h += '</div><div class="cl-cl">' + (m ? "<span>" + T("數值列：均溫 °C、雨量 mm、風速 kt、雪量 cm，顏色越深數值越高","Value rows: °C, mm, kt, cm — darker means higher") + "</span>" : "") +
+          (rows.length ? '<span><i style="background:#F6D9A2"></i>' + T("低","Low") + '</span><span><i style="background:#F2A04A"></i>' + T("中","Moderate") + '</span><span><i style="background:#E5483E"></i>' + T("高","High") + "</span><span>" + T("風險依實測統計與航務經驗綜合判斷","Risk combines observed statistics and ops experience") + "</span>" : "") + "</div></div>";
+      }
+      h += '<div class="cl-src">' + T("氣溫雨量：Open-Meteo 歷史再分析（ERA5），近 5 年逐日資料統計；風險等級含各站季節經驗，實際作業請以當日 METAR／TAF 與當站公告為準。","Temps and rain: Open-Meteo historical reanalysis (ERA5), last 5 years. Risk levels include seasonal experience; always follow the day's METAR/TAF and station notices.") +
+        (d ? ' <button type="button" data-refresh>' + T("重新計算","Recalculate") + "</button>" : "") + "</div>";
+      return {h:h, lv:lvNow};
+    };
+    var tipHTML = function(code, i){
+      var d = load(code), L = levels(code, d), r = d && d.m ? d.m[i] : null;
+      var h = "<b>" + mName(i) + (headline(L, i, r) ? T("・"," · ") + headline(L, i, r) : "") + "</b>";
+      if(r){
+        h += "<dl><dt>" + T("氣溫","Temp") + "</dt><dd>" + T("平均 ","Mean ") + r[11].toFixed(1) + "°C<small>" + Math.round(r[1]) + "～" + Math.round(r[0]) + "°</small></dd>" +
+          "<dt>" + T("風速","Wind") + "</dt><dd>" + (r[12] == null ? "—" : Math.round(r[12]) + " kt" + (r[14] != null ? "<small>" + T("盛行","from ") + dirName(r[14]) + T("風","") + "</small>" : "")) + "</dd>" +
+          "<dt>" + T("雨量","Rain") + "</dt><dd>" + r[2] + " mm<small>" + T("雨日約 ","~") + Math.round(r[10]) + T(" 天"," days") + "</small></dd>" +
+          "<dt>" + T("雪量","Snow") + "</dt><dd>" + (r[13] >= .5 ? fmtSn(r[13]) + " cm" + (r[5] >= .3 ? "<small>" + T("降雪約 ","~") + (r[5] >= 1 ? Math.round(r[5]) : "<1") + T(" 天"," days") + "</small>" : "") : T("無","None")) + "</dd></dl>";
+      } else h += '<div class="na">' + T("實測資料讀取中","Loading observations") + "</div>";
+      var hz = []; ORDER.forEach(function(k){ var v = L[k] ? L[k][i] : 0; if(v >= 2) hz.push(HZN[k][2] + (EN() ? HZN[k][1] : HZN[k][0].split("／")[0])); });
+      if(hz.length) h += '<div class="hz">' + T("注意：","Watch: ") + hz.join(T("、",", ")) + "</div>";
+      return h;
+    };
+    var tipShow = function(cc, t){
+      if(typeof current === "undefined" || !current) return;
+      var tip = cc.querySelector(".cl-tip");
+      if(!tip){ tip = document.createElement("div"); tip.className = "cl-tip"; tip.setAttribute("role","tooltip"); cc.appendChild(tip); }
+      tip.innerHTML = tipHTML(current.code, +t.dataset.m); tip.classList.add("show");
+      var cr = cc.getBoundingClientRect(), tr = t.getBoundingClientRect(), w = tip.offsetWidth, hh = tip.offsetHeight;
+      var x = tr.left - cr.left + tr.width / 2 - w / 2; x = Math.max(6, Math.min(cc.clientWidth - w - 6, x));
+      var y = tr.top - cr.top - hh - 8; if(y < 4) y = tr.bottom - cr.top + 8;
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+    };
+    var tipHide = function(cc){ var tip = cc.querySelector(".cl-tip"); if(tip) tip.classList.remove("show"); };
+    var paint = function(cc, code){
+      var r = html(code); cc.className = "clcard" + (r.lv ? " lv" + r.lv : ""); cc.innerHTML = r.h;
+    };
+    function repaint(code){
+      var cc = document.querySelector("#live .clcard");
+      if(cc && mode === "clim" && typeof current !== "undefined" && current && current.code === code) paint(cc, code);
+    }
+    var apply = function(box){
+      var seg = box.querySelector(".wxseg"), wx = box.querySelector(".wxcard"), cc = box.querySelector(".clcard");
+      if(!seg || !wx || !cc) return;
+      [].forEach.call(seg.children, function(b){ b.setAttribute("aria-selected", b.dataset.v === mode ? "true" : "false"); });
+      wx.classList.toggle("hidden", mode === "clim"); cc.classList.toggle("hidden", mode !== "clim");
+      if(mode === "clim"){
+        var code = current.code; paint(cc, code);
+        if(!load(code) && !busy[code] && navigator.onLine && Date.now() >= backoff && !(err[code] && Date.now() - err[code] < 60000)) fetchC(code).catch(function(){});
+      }
+    };
+    var mount = function(box, wx){
+      var seg = box.querySelector(".wxseg");
+      if(!seg){
+        seg = document.createElement("div"); seg.className = "wxseg"; seg.setAttribute("role","tablist"); seg.setAttribute("data-noi18n","");
+        wx.before(seg);
+      }
+      seg.setAttribute("aria-label", T("場站天氣","Station weather"));
+      seg.innerHTML = '<button type="button" role="tab" data-v="live">' + T("即時 METAR／TAF","Live METAR/TAF") + '</button><button type="button" role="tab" data-v="clim">' + T("全年氣候","Climate") + "</button>";
+      [].forEach.call(seg.children, function(b){ b.onclick = function(){
+        if(mode === b.dataset.v) return; mode = b.dataset.v;
+        try{ localStorage.setItem("jx-wx-tab", mode); }catch(e){}
+        apply(box);
+      }; });
+      var cc = box.querySelector(".clcard");
+      if(!cc){
+        cc = document.createElement("div"); cc.className = "clcard"; cc.setAttribute("data-noi18n",""); wx.after(cc);
+        cc.addEventListener("click", function(e){
+          var t = e.target.closest("[data-m],[data-retry],[data-refresh]"); if(!t || typeof current === "undefined" || !current) return;
+          var code = current.code;
+          if(t.hasAttribute("data-m")){
+            var mm = t.dataset.m, kind = t.closest(".cl-gr") ? ".cl-gr" : t.closest(".cl-ch") ? ".cl-ch" : null;
+            sel[code] = +mm; paint(cc, code);
+            if(kind && e.pointerType === "mouse"){ var n = cc.querySelector(kind + ' [data-m="' + mm + '"]'); if(n) tipShow(cc, n); }
+            return;
+          }
+          if(t.hasAttribute("data-refresh")){ try{ localStorage.removeItem(LSK + code); }catch(x){} delete D[code]; }
+          delete err[code]; backoff = 0; fetchC(code).catch(function(){}); paint(cc, code);
+        });
+        /* 滑鼠經過月份（趨勢格、月份標頭、氣溫雨量圖、數據表）就顯示該月數據 */
+        cc.addEventListener("pointerover", function(e){
+          if(e.pointerType && e.pointerType !== "mouse") return;
+          var t = e.target.closest(".cl-gr [data-m],.cl-ch [data-m],.cl-tbl tr[data-m]");
+          if(t) tipShow(cc, t); else tipHide(cc);
+        });
+        cc.addEventListener("pointerleave", function(){ tipHide(cc); });
+        cc.addEventListener("focusin", function(e){ var t = e.target.closest && e.target.closest(".cl-gr [data-m],.cl-ch [data-m]"); if(t && t.matches(":focus-visible")) tipShow(cc, t); });
+        cc.addEventListener("focusout", function(){ tipHide(cc); });
+      }
+      apply(box);
+    };
+    return {mount:mount};
+  })();
+
   function wxInject(){
     var box = $("live"); if(!box || typeof current === "undefined" || !current) return;
     var head = box.querySelector(".livehead"); if(!head) return;
     var code = current.code, el = box.querySelector(".wxcard");
     if(!el){ el = document.createElement("div"); el.setAttribute("data-noi18n",""); head.after(el); }
     var r = wxHTML(code); el.className = "wxcard" + r.cls; el.innerHTML = r.h; ttTick();
+    try{ CL.mount(box, el); }catch(e){}
     loadWx(code);
   }
 
