@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.09e">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.09f">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -812,6 +812,25 @@ header.top .stat{display:none !important}
   header.top{padding-bottom:6px}
 }
 @media print{ .tabbar,.cdbanner,.uptoast{display:none !important} }
+/* v2026.12.09f：聯絡電話頁收摺區塊 */
+.cfold{margin:0 0 12px}
+#p-contact .calcnote+.cfold{margin-top:4px}
+.cfold>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+  min-height:48px;padding:10px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04);transition:background .2s,border-color .2s}
+.cfold>summary::-webkit-details-marker{display:none}
+.cfold>summary:hover{border-color:var(--line2)}
+.cfold>summary .ct{font-size:15px;font-weight:800;letter-spacing:.03em;color:var(--text)}
+.cfold>summary .cc{font-size:12px;font-weight:700;color:var(--muted);padding:2px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+.cfold>summary .cv{margin-left:auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);transition:transform .3s cubic-bezier(.3,1.2,.5,1)}
+.cfold>summary .cv::before{content:"";width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+.cfold[open]>summary .cv{transform:rotate(180deg)}
+.cfold[open]>summary{border-color:var(--line2)}
+.cfold>.contactgrid{margin-top:12px}
+.cfold[open]>.contactgrid{animation:cfIn .28s ease both}
+@keyframes cfIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .cfold[open]>.contactgrid{animation:none} .cfold>summary .cv{transition:none} }
+@media print{ .cfold>.contactgrid{display:grid !important} }
+
 /* v2026.12.09e：聯絡電話頁 */
 .cgrp{margin:22px 2px 10px;font-size:14px;font-weight:800;letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:10px}
 .cgrp::after{content:"";flex:1;height:1px;background:var(--line2)}
@@ -1367,7 +1386,7 @@ html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.09e：「備降聯絡」改名「聯絡電話」（底部頁籤「聯絡」），新增 JX 內部單位聯絡表（TAP／OCC／FOD／CCD，分機可直接點撥）｜2026.12.09d：依「APP編輯各站操作限制表」更新各站資料（移除無資料的 DFW、IAD，共 40 站；NGO 免稅品狀態全形 Ｖ 修正）｜2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.09e</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.09f：聯絡電話頁 JX 內部單位移到最上方，內部單位與台灣區備降站改為可收摺（記住開合狀態）｜2026.12.09e：「備降聯絡」改名「聯絡電話」（底部頁籤「聯絡」），新增 JX 內部單位聯絡表（TAP／OCC／FOD／CCD，分機可直接點撥）｜2026.12.09d：依「APP編輯各站操作限制表」更新各站資料（移除無資料的 DFW、IAD，共 40 站；NGO 免稅品狀態全形 Ｖ 修正）｜2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.09f</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -1416,11 +1435,15 @@ html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 
 
 <!-- ===== 聯絡電話（台灣區備降站＋JX 內部單位） ===== -->
 <section id="p-contact" role="tabpanel" aria-labelledby="t-contact" class="hidden">
-  <p class="calcnote">台灣區備降站與 JX 內部單位聯絡窗口。號碼與信箱可直接點擊撥出或寄信。</p>
-  <h3 class="cgrp">台灣區備降站</h3>
-  <div class="contactgrid" id="contacts"></div>
-  <h3 class="cgrp">JX 內部單位</h3>
-  <div class="contactgrid" id="contactsIn"></div>
+  <p class="calcnote">JX 內部單位與台灣區備降站聯絡窗口。號碼與信箱可直接點擊撥出或寄信。</p>
+  <details class="cfold" id="cfIn" open>
+    <summary><span class="ct">JX 內部單位</span><span class="cc" id="cfInN" data-noi18n></span><span class="cv" aria-hidden="true"></span></summary>
+    <div class="contactgrid" id="contactsIn"></div>
+  </details>
+  <details class="cfold" id="cfAlt" open>
+    <summary><span class="ct">台灣區備降站</span><span class="cc" id="cfAltN" data-noi18n></span><span class="cv" aria-hidden="true"></span></summary>
+    <div class="contactgrid" id="contacts"></div>
+  </details>
 </section>
 
 <!-- ===== 到離試算 ===== -->
@@ -4124,6 +4147,15 @@ document.getElementById("contacts").innerHTML = DATA.contacts.map(c=>{
         return '<div class="inrow"><span class="iu">' + esc(r.unit) + '</span><span class="ia">' + esc(r.area) + '</span><span class="ix">' + nums(r.area, r.tel) + "</span></div>";
       }).join("") + "</div>";
   }).join("");
+  /* v2026.12.09f：兩段可收摺，記住各自開合狀態 */
+  var setN = function(id, n){ var el = document.getElementById(id); if(el) el.textContent = n; };
+  setN("cfInN", DATA.internal.length);
+  setN("cfAltN", DATA.contacts.length);
+  ["cfIn","cfAlt"].forEach(function(id){
+    var d = document.getElementById(id); if(!d) return;
+    try{ var v = localStorage.getItem("jx-" + id); if(v === "0") d.open = false; }catch(e){}
+    d.addEventListener("toggle", function(){ try{ localStorage.setItem("jx-" + id, d.open ? "1" : "0"); }catch(e){} });
+  });
 })();
 
 /* ---- 到離試算 ---- */
@@ -6519,8 +6551,8 @@ const I18N = (()=>{
       "Source: station operating restrictions sheet (station database). The station's latest notice prevails; confirm with the station before operating.",
     "約每 3 小時更新一次；停在本頁時每 5 分鐘自動檢查，也可按「重新讀取」。":
       "Updated about every 3 hours; checked every 5 min while this page is open, or press \"Reload\".",
-    "台灣區備降站與 JX 內部單位聯絡窗口。號碼與信箱可直接點擊撥出或寄信。":
-      "Taiwan alternate airports and JX internal units. Tap a number or email to call or write.",
+    "JX 內部單位與台灣區備降站聯絡窗口。號碼與信箱可直接點擊撥出或寄信。":
+      "JX internal units and Taiwan alternate airports. Tap a number or email to call or write.",
     "空位清單暫時讀不到這班，航線依上次紀錄帶出，人數請手動輸入":
       "Seat list temporarily unavailable for this flight; route filled from the last record, please enter pax manually",
     "組員特殊作業（無簽證入境／回程 On GD 值勤）": "Crew special ops (visa-free entry / return on GD duty)",
