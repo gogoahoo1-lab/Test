@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.09b">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.09c">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -812,6 +812,27 @@ header.top .stat{display:none !important}
   header.top{padding-bottom:6px}
 }
 @media print{ .tabbar,.cdbanner,.uptoast{display:none !important} }
+/* v2026.12.09c：異常速報航班下拉（精確比對） */
+.srform .srfltf{position:relative}
+.srfbox{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;max-height:min(320px,46dvh);overflow:auto;-webkit-overflow-scrolling:touch;
+  padding:6px;border-radius:14px;background:rgba(255,255,255,.98);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:0 0 0 .5px rgba(100,108,128,.25),0 16px 34px -12px rgba(40,45,60,.38)}
+.srfbox[hidden]{display:none}
+.srfbox .hd{font-size:11px;font-weight:700;color:var(--muted);padding:4px 8px 6px;letter-spacing:.02em}
+.srfbox button{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:2px 8px;width:100%;appearance:none;border:0;background:transparent;font:inherit;color:var(--text);
+  text-align:left;padding:9px 10px;border-radius:10px;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+.srfbox button+button{margin-top:1px}
+.srfbox button b{font-size:14.5px;font-weight:800}
+.srfbox button .d{font-size:12.5px;color:var(--muted);text-align:right}
+.srfbox button .r{font-size:12.5px;font-weight:600;color:var(--sub,var(--text))}
+.srfbox button .t{font-size:12.5px;font-weight:700;text-align:right}
+.srfbox button:hover,.srfbox button.on{background:rgba(74,121,240,.09)}
+.srfbox button.cur{background:rgba(74,121,240,.14);box-shadow:inset 3px 0 0 #4A79F0}
+.srfbox .nf{padding:12px 10px;font-size:13px;color:var(--muted)}
+html[data-mode="dark"] .srfbox{background:rgba(34,30,25,.98);box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 16px 34px -12px rgba(0,0,0,.7)}
+html[data-mode="dark"] .srfbox button:hover,html[data-mode="dark"] .srfbox button.on{background:rgba(226,196,138,.12)}
+html[data-mode="dark"] .srfbox button.cur{background:rgba(226,196,138,.18);box-shadow:inset 3px 0 0 #E2C48A}
+
 /* v2026.12.09a：iPhone 安全區（瀏海／動態島／Home 條）與點擊區修正 */
 header.top{padding-top:calc(26px + env(safe-area-inset-top,0px))}
 .wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
@@ -1331,7 +1352,7 @@ html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.09b</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.09c</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -1443,7 +1464,7 @@ html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 
     <div id="srStatus"></div>
     <div class="srform">
       <div class="f stn"><label for="srStn">事發場站（出發站）</label><input id="srStn" list="codes" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="NRT"></div>
-      <div class="f"><label for="srFlt">航班</label><input id="srFlt" list="srFlts" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="JX800"></div>
+      <div class="f srfltf"><label for="srFlt">航班</label><input id="srFlt" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="srFltBox" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="JX800"><div class="srfbox" id="srFltBox" role="listbox" hidden></div></div>
       <div class="f stn"><label for="srDst">旅客目的地</label><input id="srDst" list="codes" maxlength="4" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="自動"></div>
       <div class="f"><label for="srPax">受影響人數</label><input id="srPax" inputmode="numeric" autocomplete="off" placeholder="自動帶入"></div>
       <div class="f"><label for="srWin">替代航班範圍</label>
@@ -6101,6 +6122,24 @@ const SR = (()=>{
   const sec = (t,b,hl)=>`<section class="srsec${hl?" hl":""}"><h5>${t}</h5>${b}</section>`;
   const cfRow = o=>`<div class="cf cf-${o.k}"><span class="who">${E(o.who)}</span><span class="win">${E(o.win)}</span><span class="verdict">${E(o.v)}</span></div>`;
 
+  /* 航班下拉清單：只列出班號完全相符的航班（32＝032＝JX32＝JX0032；不再列出 JX332、JX320 等包含 32 的班號） */
+  let fltList = [];
+  const fltKey = q=>{ q=String(q||"").trim().toUpperCase().split(/\s+/)[0]; if(!q) return ""; if(/^\d/.test(q)) q="JX"+q; return /^[A-Z0-9]{2}\d{1,4}[A-Z]?$/.test(q) ? fn(q) : null; };
+  function fltBox(){
+    const box=$("srFltBox"), inp=$("srFlt"); if(!box||!dlg.open) return;
+    const q=inp.value.trim(), k=fltKey(q);
+    let list = !q ? fltList : k ? fltList.filter(x=>x.k===k) : [];
+    let h;
+    if(list.length) h = list.slice(0,40).map(x=>`<button type="button" role="option" data-f="${E(x.flt+" "+x.md)}"${q&&inp.value.trim().toUpperCase()===(x.flt+" "+x.md)?' class="cur"':""}><b>${E(x.flt)}</b><span class="d">${E(x.md)}</span><span class="r">${E(x.from)}→${E(x.to)}</span><span class="t">${E(x.hm)}</span></button>`).join("");
+    else if(!fltList.length) h = '<div class="nf">空位清單載入後才有航班可選</div>';
+    else if(k) h = `<div class="nf">近 3 天沒有 ${E(k)} 的航班</div>`;
+    else h = '<div class="nf">請輸入班號，例如 32、JX800</div>';
+    box.innerHTML = (q && k ? `<div class="hd">${E(k)} 的航班（近 3 天）</div>` : "") + h;
+    box.hidden = false; inp.setAttribute("aria-expanded","true");
+  }
+  function fltBoxHide(){ const box=$("srFltBox"); if(box){ box.hidden=true; $("srFlt").setAttribute("aria-expanded","false"); } }
+  function fltPick(v){ const inp=$("srFlt"); inp.value=v; fltChanged=true; fltBoxHide(); render(); inp.blur(); }
+
   /* 找航班：可輸入 JX800、800、或「JX800 10/13」；同班號取最接近現在的那一天 */
   function find(q){
     q = String(q||"").trim().toUpperCase(); if(!q) return null;
@@ -6171,8 +6210,9 @@ const SR = (()=>{
 
     /* 航班清單（輸入提示） */
     if(S.t!==dlT){ dlT=S.t;
-      $("srFlts").innerHTML = rows.filter(r=>tsOf(r)>now-86400000&&tsOf(r)<now+2*86400000).sort((a,b)=>tsOf(a)-tsOf(b))
-        .map(r=>{const t=tpe(tsOf(r)); return `<option value="${E(r.flt+" "+t.md)}">${E(r.from+"→"+r.to+" "+t.hm)}</option>`;}).join(""); }
+      fltList = rows.filter(r=>tsOf(r)>now-86400000&&tsOf(r)<now+2*86400000).sort((a,b)=>tsOf(a)-tsOf(b))
+        .map(r=>{const t=tpe(tsOf(r)); return {flt:r.flt, k:fn(r.flt), md:t.md, hm:t.hm, from:r.from, to:r.to};});
+      if(document.activeElement===$("srFlt")) fltBox(); }
 
     /* 本站前後航班快選 */
     /* 快選列已取消，改由航班欄位輸入（仍有自動完成清單） */
@@ -6323,7 +6363,7 @@ const SR = (()=>{
         if(!BASE.includes(stn)) groups.push({t:`${stn} → 台灣　本站回台（其他航點）`, rows:pool.filter(r=>r.from===stn&&BASE.includes(r.to)&&r.to!==dst), count:BASE.includes(dst)});
       } else groups.push({t:`${stn} 出發的所有航班`, rows:pool.filter(r=>r.from===stn), count:true});
       const sum=[0,0,0,0];
-      groups.forEach(g=>{ g.rows.sort((a,b)=>tsOf(a)-tsOf(b)); if(g.count) g.rows.forEach(r=>[0,1,2,3].forEach(i=>sum[i]+=posv(r.rem[i]))); });
+      groups.forEach(g=>{ g.rows.sort((a,b)=>tsOf(a)-tsOf(b)); if(g.count) g.rows.forEach(r=>[0,1,2,3].forEach(i=>sum[i]+=posv((r.rem||[])[i]))); });
       const cgs = groups.filter(g=>g.count), multi = cgs.filter(g=>g.rows.length).length > 1 || (cgs.length > 1 && !cgs[0].rows.length);
       const cnt = { t: multi ? `${stn} 回台（全部台灣航點）` : cgs[0].t, rows: [].concat(...cgs.map(g=>g.rows)) }, cntName = cnt.t.replace(/\s+/g," ");
       /* 替代航班空位合計（直接列出各艙等還有幾席） */
@@ -6396,7 +6436,20 @@ const SR = (()=>{
   dlg.addEventListener("click", e=>{ if(e.target===dlg) close(); });
   $("srStn").addEventListener("input", e=>{ if(e.isComposing) return; stnTouched=!!e.target.value.trim(); render(); });
   $("srStn").addEventListener("compositionend", e=>{ setTimeout(()=>{ stnTouched=!!$("srStn").value.trim(); render(); }, 0); });
-  $("srFlt").addEventListener("input", ()=>{ fltChanged=true; render(); });
+  $("srFlt").addEventListener("input", ()=>{ fltChanged=true; fltBox(); render(); });
+  $("srFlt").addEventListener("focus", ()=>fltBox());
+  $("srFlt").addEventListener("click", ()=>fltBox());
+  $("srFlt").addEventListener("blur", ()=>setTimeout(fltBoxHide, 150));
+  $("srFlt").addEventListener("keydown", e=>{
+    const box=$("srFltBox"); if(box.hidden) return;
+    const it=[...box.querySelectorAll("[data-f]")]; if(!it.length) return;
+    let i=it.findIndex(x=>x.classList.contains("on"));
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){ e.preventDefault(); i = e.key==="ArrowDown" ? (i+1)%it.length : (i<=0?it.length-1:i-1);
+      it.forEach((x,j)=>x.classList.toggle("on",j===i)); it[i].scrollIntoView({block:"nearest"}); }
+    else if(e.key==="Enter"&&i>=0){ e.preventDefault(); fltPick(it[i].dataset.f); }
+    else if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); fltBoxHide(); }
+  });
+  $("srFltBox").addEventListener("pointerdown", e=>{ const b=e.target.closest("[data-f]"); if(!b) return; e.preventDefault(); fltPick(b.dataset.f); });
   $("srDst").addEventListener("input", e=>{ if(e.isComposing) return; dstTouched=!!e.target.value.trim(); render(); });
   $("srDst").addEventListener("compositionend", e=>{ setTimeout(()=>{ dstTouched=!!$("srDst").value.trim(); render(); }, 0); });
   ["srStn","srDst","srFlt"].forEach(id=>$(id).addEventListener("blur", e=>{ const u=e.target.value.toUpperCase().trim(); if(e.target.value!==u) e.target.value=u; }));
