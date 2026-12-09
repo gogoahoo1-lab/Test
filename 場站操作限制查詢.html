@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.04f">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.09b">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -812,6 +812,23 @@ header.top .stat{display:none !important}
   header.top{padding-bottom:6px}
 }
 @media print{ .tabbar,.cdbanner,.uptoast{display:none !important} }
+/* v2026.12.09a：iPhone 安全區（瀏海／動態島／Home 條）與點擊區修正 */
+header.top{padding-top:calc(26px + env(safe-area-inset-top,0px))}
+.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.topr{position:relative;z-index:71}
+.langsw button{min-height:34px;padding-left:14px;padding-right:14px}
+.livehead .rf{padding:8px 4px;margin:-8px -4px -8px auto;min-height:32px}
+.wxcard a{display:inline-block;padding:6px 2px;margin:-6px -2px}
+@media (max-width:760px){
+  .tabbar{left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px))}
+  .srfab{right:max(16px,env(safe-area-inset-right,0px)) !important}
+  dialog.sr{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);box-sizing:border-box}
+  /* 宵禁倒數橫幅：停在頁首時移到切換鈕列下方，避免蓋住中英文與深色切換 */
+  html.at-top .cdbanner{top:calc(58px + env(safe-area-inset-top,0px))}
+}
+.mark .jx{flex:none}
+.cdbanner{left:max(12px,env(safe-area-inset-left,0px));transition:transform .4s cubic-bezier(.3,1.2,.5,1),opacity .25s,top .3s ease}
+
 /* C1 離線標示與新版提示 */
 .offbadge{display:none;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:#9A5A08;background:rgba(184,110,10,.12);padding:3px 9px;border-radius:999px;white-space:nowrap}
 .offbadge i{width:6px;height:6px;border-radius:50%;background:#C98A2C}
@@ -1314,7 +1331,7 @@ html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.04f</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.09b</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -5893,7 +5910,9 @@ renderList(); renderDetail(); window.scrollTo({top:0});
   }
   function statusHtml(){
     return '<div class="dstat"><span class="dh">資料更新</span>' +
-      stChip("到離資料", R.t && !R.cached ? R.t : 0, 45, 120, "值班台最後一次上傳到離資料（TDX）的時間") +
+      stChip("到離資料", R.cached ? 0 : (R.tdxT || (R.hasFlights ? R.t : 0)),
+        Math.max(45, (R.tdxIv || 300000)/60000*1.5 + 20), Math.max(120, (R.tdxIv || 300000)/60000*3 + 30),
+        "值班台最後一次成功抓到 TDX 到離資料的時間（不是上傳時間）") +
       stChip("空位清單", S.t, 210, 300, "OpsLink 空位清單的更新時間（每 3 小時自動查詢）") +
       stChip("AIRS", !R.cached ? AIRS_T : 0, 30, 60, "AIRS iWatch 實際／預估時間的更新時間") +
       stChip("本頁讀取", R.okAt, 10, 30, "這個頁面最後一次成功從中繼站讀取資料的時間") +
@@ -5936,6 +5955,9 @@ renderList(); renderDetail(); window.scrollTo({top:0});
         if(r.status === 403){ R.need = true; R.err = code() ? "查看碼不正確" : ""; return null; }
         if(!r.ok) throw new Error(j.error || ("HTTP " + r.status));
         R.t = +(r.headers.get("X-Relay-T") || 0) || Date.now();
+        // 到離資料的實際時間：值班台 TDX 最後一次成功抓取（舊版看板沒有這個欄位時才退回上傳時間）
+        R.tdxT = +(j && j.tdxT) || 0; R.tdxIv = +(j && j.tdxIv) || 0;
+        R.hasFlights = !!(j && ((j.rows && j.rows.length) || (j.flights && j.flights.length)));
         return j;
       });
     }).then(function(j){
@@ -8061,5 +8083,13 @@ I18N.init();
 })();
 </script>
 
+
+<script>
+/* v2026.12.09a：記錄是否停在頁首（宵禁倒數橫幅避開切換鈕） */
+(function(){
+  var root = document.documentElement, f = function(){ root.classList.toggle("at-top", (window.scrollY || root.scrollTop || 0) < 70); };
+  f(); window.addEventListener("scroll", f, {passive:true}); window.addEventListener("resize", f);
+})();
+</script>
 </body>
 </html>
