@@ -801,6 +801,7 @@ nav button[aria-selected="true"] .navbadge{background:#fff;color:var(--acc)}
 .hlv.l1{background:#f1f0eb;color:#3a3a3a}
 .dg{border-radius:2px}
 #relayBanner{background:#f4f2ec!important;border:0!important;border-left:3px solid var(--acc)!important;border-radius:0!important;margin:12px 20px 0!important}
+.gs-tbl td.gs-unk,.gsday.gs-unk{color:#b9b5aa;font-weight:600}
 .gs-obs{display:inline-block;margin-left:6px;padding:0 6px;border-radius:2px;background:#f1f0eb;color:#5c5845;font:600 10.5px "Noto Sans TC",sans-serif;vertical-align:1px}
 /* 資料更新列 */
 .upd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:18px 0 18px}
@@ -861,7 +862,7 @@ nav button[aria-selected="true"] .navbadge{background:#fff;color:var(--acc)}
   <div class="hbar">
     <div>
       <h1>即時航班<span>看板</span></h1>
-      <p class="sub">串接 TDX 即時航班，檢視各場站到離場、航空公司與班表結構　<span id="buildTag" style="opacity:.7">版本 2026-11-02d</span></p>
+      <p class="sub">串接 TDX 即時航班，檢視各場站到離場、航空公司與班表結構　<span id="buildTag" style="opacity:.7">版本 2026-12-09b</span></p>
     </div>
     <div class="stamp">
       <div class="sw-clock"><b id="swClock">--:--</b><i>TPE 當地時間</i></div>
@@ -6286,14 +6287,6 @@ function twCollect(list, estList){
 /* 台灣附近出現航線不明的 JX 航班（多為臨時調機），而且 OpsLink 清單裡沒有這班：自動在背景補查一次 OpsLink
    ─ 最多每 30 分鐘一次（多個看板分頁共用計時）；需要登入時只記錄，不跳出分頁打擾 */
 var TWAL = { t:0, flts:"" };
-/* OpsLink 登入失敗保護：只要上次查詢失敗、而且之後沒有成功過，就鎖住所有「自動」查詢，絕不自動重試登入
-   ─ 避免被公司系統判定為暴力登入或惡意攻擊；鎖住時也會關掉擴充功能的每 3 小時排程
-   ─ 解除方式：自己在瀏覽器登入 OpsLink 成功後，按「立即更新」手動查一次（成功就自動解鎖），再把自動開關勾回 */
-var OPS_FAIL_RE = /登入|登录|login|log in|sign.?in|密碼|password|帳號|驗證|auth|unauthori[sz]ed|forbidden|401|403|session|憑證|鎖定|locked|captcha|mfa|otp/i;
-function opsLock(){ try{ return JSON.parse(localStorage.getItem("opsAuthLock") || "null"); }catch(e){ return null; } }
-function opsLockSet(o){ try{ if(o) localStorage.setItem("opsAuthLock", JSON.stringify(o)); else localStorage.removeItem("opsAuthLock"); }catch(e){} }
-/* 依擴充功能回報的狀態判斷：最後一次是「登入相關」失敗、而且之後沒有成功過 → 視為登入失敗中（其他錯誤如逾時、找不到選單不會停掉自動查詢） */
-function opsFailing(st){ st = st || {}; return !!st.lastErr && OPS_FAIL_RE.test(st.lastErr) && (st.lastRun || 0) >= (st.lastOk || 0); }
 function twAutoLegs(unk){
   if(LITE || !holdBridge() || !$("seatAuto") || !$("seatAuto").checked || SEAT.manual) return;
   var miss = (unk || []).filter(function(u){
@@ -6303,20 +6296,11 @@ function twAutoLegs(unk){
   if(!miss.length) return;
   var last = 0; try{ last = +(localStorage.getItem("twAutoLegsT") || 0); }catch(e){}
   if(Date.now() - last < 30*60000) return;
-  if(opsLock()){ TWAL.flts = miss.join("、"); TWAL.msg = "OpsLink 上次登入失敗，已停止自動補查（不會自動重試登入）"; return; }
   try{ localStorage.setItem("twAutoLegsT", String(Date.now())); }catch(e){}
   TWAL.t = Date.now(); TWAL.flts = miss.join("、");
-  bgCmd("autoLegsStatus").then(function(s){
-    if(s && (s.running || opsFailing(s.stat))){
-      if(s && !s.running) opsLockSet({ t:Date.now(), err:String((s.stat || {}).lastErr || "") });
-      TWAL.msg = s && s.running ? "OpsLink 正在查詢中，略過自動補查" : "OpsLink 上次登入失敗，已停止自動補查（不會自動重試登入）";
-      return;
-    }
-    return bgCmd("autoLegsRun", { quiet:true }).then(function(r){
-    if(r && r.ok === false){ TWAL.msg = "自動補查未執行：" + (r.error || ""); if(OPS_FAIL_RE.test(r.error || "")) opsLockSet({ t:Date.now(), err:String(r.error) }); return; }
-    TWAL.msg = "已自動在背景補查 OpsLink（" + fixHm(TWAL.t) + "）";
-    });
-  }).catch(function(e){ TWAL.msg = "自動補查失敗：" + (e && e.message || ""); });
+  bgCmd("autoLegsRun", { quiet:true }).then(function(r){
+    TWAL.msg = r && r.ok === false ? "自動補查未執行：" + (r.error || "") : "已自動在背景補查 OpsLink（" + fixHm(TWAL.t) + "）";
+  }, function(e){ TWAL.msg = "自動補查失敗：" + (e && e.message || ""); });
 }
 function twTimeLine(tm){
   if(!tm || (!tm.std && !tm.sta)) return '<div class="tw-l3"><span class="tw-na">STD／STA 暫無資料</span></div>';
@@ -6978,23 +6962,12 @@ function seatInit(){
         if(st.lastOk) m += "｜上次成功 " + alWhen(st.lastOk) + (st.lastRows && !st.lastErr ? "（" + st.lastRows + " 班）" : "");
         if(st.lastErr) m += "｜⚠ " + st.lastErr + "（" + alWhen(st.lastRun) + "）" + (r.hint ? "｜" + r.hint : "");
       }
-      var lk = opsLock();
-      if(!r.running && opsFailing(st)){
-        if(!lk || r.on){
-          opsLockSet({ t:Date.now(), err:String(st.lastErr || "") });
-          if(r.on) bgCmd("ctlSet", { opslink:false }).then(function(c){ try{ ctlPaint(c); }catch(e){} }, function(){});   // 關掉每 3 小時自動查詢
-        }
-        m += "｜🔒 已停止自動查詢，不會自動重試登入；請先自行登入 OpsLink，再按「立即更新」手動查一次，成功後再勾回自動開關";
-      } else if(lk && !r.running && st.lastOk && st.lastOk > (lk.t || 0)){
-        opsLockSet(null);   // 之後有成功過：解鎖
-      }
       $("autoLegsMsg").textContent = m;
       $("btnAutoLegs").disabled = !!r.running;
     }, function(e){ $("autoLegsMsg").textContent = holdBridge() ? "⚠ " + alErr(e) : ""; });
   }
   $("btnAutoLegs").addEventListener("click", function(){
     if(!holdBridge()){ $("autoLegsMsg").textContent = "需要安裝 ADS-B 橋接擴充功能 v2.8"; return; }
-    if(opsLock() && !confirm("OpsLink 上次登入失敗。\n請先在瀏覽器自行登入 OpsLink 成功，再按確定手動查一次。\n（只會查這一次，不會自動重試）")) return;
     SEAT.manual = false; $("seatAuto").checked = true; try{ localStorage.setItem("seatAuto", "1"); }catch(e){}
     bgCmd("autoLegsRun").then(function(r){
       if(r && r.ok === false){ $("autoLegsMsg").textContent = "⚠ " + (r.error || "無法開始"); return; }
@@ -7018,7 +6991,7 @@ function seatInit(){
   }
   function ctlErr(e){ var m = alErr(e); $("ctlMsg").textContent = /未知指令|沒有回應/.test(m) ? "需要 ADS-B 橋接 v2.14 以上才能使用開關" : "⚠ " + m; }
   function ctlLoad(){ if(!holdBridge() || document.hidden) return; bgCmd("ctlStatus").then(ctlPaint, ctlErr); }
-  $("ctlOps").addEventListener("change", function(){ if(this.checked) opsLockSet(null); bgCmd("ctlSet", { opslink: this.checked }).then(function(r){ ctlPaint(r); alStatus(); }, ctlErr); });
+  $("ctlOps").addEventListener("change", function(){ bgCmd("ctlSet", { opslink: this.checked }).then(function(r){ ctlPaint(r); alStatus(); }, ctlErr); });
   $("ctlAirs").addEventListener("change", function(){ bgCmd("ctlSet", { airs: this.checked }).then(ctlPaint, ctlErr); });
   $("ctlShare").addEventListener("change", function(){
     var v = this.checked, rc = relayCfg();
@@ -7087,25 +7060,36 @@ function relayTick(force){
   if(!c.url || !c.key){ RELAY.msg = "請填 Worker 網址與上傳密碼"; relayPaint(); return; }
   var now = Date.now(), jobs = [];
   var liveOk = HOLD.lastOk && now - HOLD.lastOk < 10*60000;
-  if(liveOk && (force || now - RELAY.lastLive >= c.every*1000 - 2000)) jobs.push("live");
   var sig = DB.flights.length + "|" + ((DB.batches[DB.batches.length - 1] || {}).at || (DB.batches[DB.batches.length - 1] || {}).t || "") +
     "|" + (c.seat ? (SEAT.feedT || 0) + ":" + ($("seatRaw") ? $("seatRaw").value.length : 0) : "-") + "|" + (c.seat ? AIRS.t || 0 : "-");
   var sp = sig.split("|"), op = String(RELAY.dbSig || "").split("|");
-  var seatChanged = c.seat && (sp[2] !== op[2] || sp[3] !== op[3]);   // 空位清單或 AIRS 時間有更新：5 分鐘內就上傳
-  if(DB.flights.length && (force || (sig !== RELAY.dbSig && (now - RELAY.lastDb >= 15*60000 || (seatChanged && now - RELAY.lastDb >= 5*60000))) || now - RELAY.lastDb >= 3*3600000)) jobs.push("db");   // 空位清單一更新就（最快 5 分鐘內）上傳
+  var seatChanged = c.seat && (sp[2] !== op[2] || sp[3] !== op[3]);   // 空位清單或 AIRS 時間有更新
+  // 到離資料空了（例如 TDX 很久沒更新、舊資料超過保留天數被清掉）也要照樣上傳空位清單／AIRS，不能整包停掉
+  var hasSeat = c.seat && (($("seatRaw") && $("seatRaw").value.trim()) || (AIRS.rows && AIRS.rows.length));
+  var hasDb = flightsToKeep().length || hasSeat;
+  // 空位清單（含 AIRS）一更新：最快 1 分鐘內上傳；只有到離資料變動：15 分鐘一次；沒變動也每 3 小時補傳一次
+  if(hasDb && (force || (sig !== RELAY.dbSig && (now - RELAY.lastDb >= 15*60000 || (seatChanged && now - RELAY.lastDb >= 60000))) || now - RELAY.lastDb >= 3*3600000)) jobs.push("db");
+  // 空位優先：先傳到離＋空位，再傳地圖（地圖上傳失敗不會擋到空位）
+  if(liveOk && (force || now - RELAY.lastLive >= c.every*1000 - 2000)) jobs.push("live");
   if(!jobs.length){ if(force && !liveOk) RELAY.msg = "地圖還沒有資料：請先在航班地圖按「開始監看」"; relayPaint(); return; }
   RELAY.busy = true;
+  var msgs = [];
   jobs.reduce(function(p, kind){
     return p.then(function(){
       var obj = kind === "live" ? relayLiveSnap(c) : relayDbSnap(c);
       return relayPush(c, kind, obj).then(function(j){
         if(kind === "live") RELAY.lastLive = Date.now(); else { RELAY.lastDb = Date.now(); RELAY.dbSig = sig; }
-        RELAY.msg = "✓ 已上傳 " + fixHm(Date.now()) + "（" + (kind === "live" ? "地圖 " : "到離資料 ") + Math.round((j.size || 0)/1024) + " KB）";
+        msgs.push("✓ " + (kind === "live" ? "地圖" : (hasSeat ? "空位＋到離資料" : "到離資料")) + " " + fixHm(Date.now()) + "（" + Math.round((j.size || 0)/1024) + " KB）");
+      }, function(e){
+        // 每一項各自處理失敗，下一項照樣上傳；失敗的等下一個間隔再試，避免狂打
+        msgs.push("⚠ " + (kind === "live" ? "地圖" : "空位＋到離資料") + "上傳失敗：" + e.message);
+        if(!force){ if(kind === "live") RELAY.lastLive = Date.now(); else RELAY.lastDb = Date.now() - 14*60000; }   // 空位失敗：約 1 分鐘後再試
       });
     });
-  }, Promise.resolve()).catch(function(e){
-    RELAY.msg = "⚠ 上傳失敗：" + e.message; if(!force){ RELAY.lastLive = Date.now(); }   // 失敗也等下一個間隔再試，避免狂打
-  }).then(function(){ RELAY.busy = false; relayPaint(); });
+  }, Promise.resolve()).then(function(){
+    RELAY.msg = "已上傳：" + msgs.join("　") + (jobs.indexOf("db") >= 0 && !flightsToKeep().length ? "　⚠ 到離資料是空的：請檢查「TDX 連線」是否還在自動更新" : "");
+    RELAY.busy = false; relayPaint();
+  });
 }
 function relayLink(c){
   var base = location.href.split("#")[0].replace(/[^\/]*$/, "") + "flight-share.html";
@@ -7261,8 +7245,8 @@ function relayViewInit(){
   RELAY.reload = function(){ live(); db(); };
   relayViewPaint(); live(); db();
   setInterval(function(){ if(!document.hidden) live(); }, 60000);
-  setInterval(function(){ if(!document.hidden) db(); }, 5*60000);
-  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ live(); } });
+  setInterval(function(){ if(!document.hidden) db(); }, 2*60000);   // 空位清單要即時：2 分鐘檢查一次（沒有新資料時中繼只回 204，很省）
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden){ live(); db(); } });   // 切回分頁時立刻補抓
   setInterval(relayViewPaint, 30000);
   return true;
 }
@@ -7303,7 +7287,7 @@ function updItems(){
   var hasSeat = SEAT.rows && SEAT.rows.length;
   // [名稱, 時間, 偏舊（分）, 過久（分）]
   if(RELAY.view) return [
-    ["到離資料", RELAY.tdxT || RELAY.dbT, Math.max(20, (RELAY.tdxIv || 300000)/60000*1.5 + 20), Math.max(60, (RELAY.tdxIv || 300000)/60000*3 + 30)],
+    ["到離資料", RELAY.tdxT || (DB.flights.length ? RELAY.dbT : 0), Math.max(20, (RELAY.tdxIv || 300000)/60000*1.5 + 20), Math.max(60, (RELAY.tdxIv || 300000)/60000*3 + 30)],
     ["航班地圖", RELAY.liveT, 5, 15],
     hasSeat ? ["空位清單", RELAY.seatT, 240, 480] : null,
     AIRS.t ? ["AIRS", AIRS.t, 15, 60] : null,
@@ -8021,16 +8005,38 @@ function gsObsStations(){
   return Object.keys(cand).filter(function(S){ return !gsHasStn(S); });
 }
 function gsObsGroups(S){
-  var al = GS.airline, cov = {}, G = {};
+  var al = GS.airline, cov = {}, G = {}, src = { fidsD:0, fidsA:0, seat:0 }, fidsDays = {}, seatDays = {};
+  function add(dir, fn, sched, peer, date, term){
+    var k = dir + "|" + fn + "|" + sched + "|" + peer;
+    var g = G[k] || (G[k] = { dir:dir, flightNo:fn, sched:sched, peer:peer, terminal:term || "", days:{} });
+    g.days[date] = 1;
+  }
+  // ① 機場即時資料（TDX FIDS，看板保留的天數）
   ((DB && DB.flights) || []).forEach(function(f){
     if(f.station !== S || !f.date) return;
-    cov[f.date] = 1;                                   // 這天有抓到這個場站的資料
+    cov["D|" + f.date] = cov["A|" + f.date] = 1; fidsDays[f.date] = 1;   // 這天有抓到這個場站的資料（到離兩個方向一起抓）
     if((f.airline || "") !== al || !f.flightNo || !f.sched || f.cancelled || !f.peer) return;
-    var k = f.dir + "|" + f.flightNo + "|" + f.sched + "|" + f.peer;
-    var g = G[k] || (G[k] = { dir:f.dir, flightNo:f.flightNo, sched:f.sched, peer:f.peer, terminal:f.terminal || "", days:{} });
-    g.days[f.date] = 1;
+    src[f.dir === "A" ? "fidsA" : "fidsD"]++;
+    add(f.dir, f.flightNo, f.sched, f.peer, f.date, f.terminal);
   });
-  return { cov:cov, nCov:Object.keys(cov).length, groups:Object.keys(G).map(function(k){ return G[k]; }) };
+  // ② 空位查詢的系統清單（OpsLink，通常含未來幾天；只有完整版有）
+  ((typeof SEAT !== "undefined" && SEAT.rows) || []).forEach(function(r){
+    var fn = String(r.flt || "").toUpperCase();
+    if(fn.indexOf(al) !== 0 || (r.from !== S && r.to !== S)) return;
+    var dep = r.from === S, ms = dep ? r.std : r.sta; if(!ms) return;
+    var d = twKey(ms); cov[(dep ? "D|" : "A|") + d] = 1; seatDays[d] = 1; src.seat++;   // 系統清單可能只有單一方向：只算該方向有資料
+    add(dep ? "D" : "A", fn, twParts(ms).hm, dep ? r.to : r.from, d, "");
+  });
+  // 同一班（同方向、班號、航點）時間差 15 分鐘以內視為同一班（兩個來源時間寫法可能差幾分鐘）
+  var list = Object.keys(G).map(function(k){ return G[k]; }).sort(function(a, b){ return Object.keys(b.days).length - Object.keys(a.days).length; });
+  var merged = [];
+  list.forEach(function(g){
+    var m = merged.filter(function(x){ return x.dir === g.dir && x.flightNo === g.flightNo && x.peer === g.peer && Math.abs(toMin(x.sched) - toMin(g.sched)) <= 15; })[0];
+    if(m){ Object.keys(g.days).forEach(function(d){ m.days[d] = 1; }); } else merged.push(g);
+  });
+  var cd = Object.keys(cov).map(function(k){ return k.slice(2); }).filter(function(d, i, a){ return a.indexOf(d) === i; }).sort();
+  return { cov:cov, nCov:Object.keys(fidsDays).length, from:cd[0] || "", to:cd[cd.length - 1] || "", src:src,
+    fidsDays:Object.keys(fidsDays).sort(), seatDays:Object.keys(seatDays).sort(), groups:merged };
 }
 function gsSides(dep, arr, sel){
   var out = [];
@@ -8119,8 +8125,8 @@ function gsExpand(){
       if(selPeer.length && selPeer.indexOf(o.peer) < 0) return;
       var obsDow = {}; Object.keys(o.days).forEach(function(d){ obsDow[dowOf(d)] = 1; });
       var on = dates.map(function(dt){
-        if(O.cov[dt.iso]) return !!o.days[dt.iso];            // 有資料的日子：照實際
-        return O.nCov >= 7 ? !!obsDow[dt.dow] : false;        // 沒資料的日子：觀測滿一週才依星期推估
+        if(O.cov[o.dir + "|" + dt.iso]) return !!o.days[dt.iso];   // 這個方向有資料的日子：照實際
+        return O.nCov >= 7 ? !!obsDow[dt.dow] : null;         // 沒資料的日子：觀測滿一週才依星期推估，不然標「？」（不知道）
       });
       if(on.indexOf(true) < 0) return;
       order.push({ station:S, flightNo:o.flightNo, dep: o.dir === "D" ? S : o.peer, arr: o.dir === "D" ? o.peer : S, dir:o.dir, peer:o.peer,
@@ -8210,8 +8216,12 @@ function gsDiag(rows, dates, mode){
     var nm = S + (aptName(S) ? " " + aptName(S) : "");
     var obsN = rows.filter(function(g){ return g.station === S && g.obs; });
     if(obsN.length){
+      var O2 = gsObsGroups(S), fmt = function(a){ return a.length ? a[0].slice(5).replace("-", "/") + (a.length > 1 ? "～" + a[a.length - 1].slice(5).replace("-", "/") : "") + "（" + a.length + " 天）" : "無"; };
       out.push("<b>" + esc(nm) + "</b>：TDX 定期班表沒有 " + esc(al) + " 在這個場站的班次（TDX 國際線班表主要來自桃園機場時刻表）。表內 " + S + " 的 " + obsN.length +
-        " 支航班號改依<b>機場即時資料近 " + obsN[0].nCov + " 天</b>的實際班次推估，標示「即時推估」" + (obsN[0].nCov < 7 ? "；目前資料不滿一週，只標出有抓到資料的日子，保留天數越長推估越完整" : "") + "。臨時異動以公司系統為準。" +
+        " 支航班號改依實際班次推估，標示「即時推估」。<br>推估依據：機場即時資料 " + fmt(O2.fidsDays) + "，" + esc(al) + " 出發 " + O2.src.fidsD + " 筆、抵達 " + O2.src.fidsA + " 筆" +
+        (O2.src.seat ? "；空位查詢系統清單 " + fmt(O2.seatDays) + "，" + O2.src.seat + " 筆" : "") + "。" +
+        (O2.nCov < 7 ? "<br>目前資料不滿一週，沒有資料的日子標「？」（不是沒飛）。看板每天自動抓 RMQ，資料累積滿 7 天後就會依星期推估完整 7 天；" + (LITE ? "" : "空位查詢的系統清單若有未來幾天，也會一起補上。") : "") +
+        "臨時異動以公司系統為準。" +
         (mode === "station" ? "<br>（「依外站時刻」需要外站當地時間，機場即時資料沒有，所以這些推估班次只列在「定期班表」的逐班表格。）" : ""));
       return;
     }
@@ -8375,9 +8385,10 @@ function gsRender(){
       '<td class="mono">' + esc(g.arrTime || "—") + "</td>" +
       "<td>" + esc(g.terminal || "—") + "</td>" +
       g.on.map(function(v, di){
-        return '<td class="gsday ' + (v ? "gs-on" : "gs-off") + '" data-l="' + gsDayLbl(dates[di]) + '">' + (v ? "●" : "·") + "</td>";
+        return v === null ? '<td class="gsday gs-unk" data-l="' + gsDayLbl(dates[di]) + '" title="這天還沒有資料，無法判斷有沒有飛">？</td>' :
+          '<td class="gsday ' + (v ? "gs-on" : "gs-off") + '" data-l="' + gsDayLbl(dates[di]) + '">' + (v ? "●" : "·") + "</td>";
       }).join("") +
-      '<td class="mono">' + g.total + "</td></tr>";
+      '<td class="mono">' + g.total + (g.on.indexOf(null) >= 0 ? '<span class="note">＋？</span>' : "") + "</td></tr>";
   }).join("");
 
   body.innerHTML = diag + '<div class="tbox" style="margin-top:12px"><table class="gs-tbl gs-flt">' + head + "<tbody>" + tb + "</tbody></table></div>" +
