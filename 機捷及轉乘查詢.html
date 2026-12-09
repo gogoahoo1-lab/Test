@@ -780,6 +780,179 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 }
 .s-free{background:rgba(255,255,255,.07);color:var(--text2)}
 .s-full{background:rgba(224,90,90,.10)}
+/* ===================== 公車動態 ===================== */
+:root{--bus:#3FD0A6;--bus-g:rgba(63,208,166,.13);--ic:#F2C46B}
+body:not(.tab-bus) #busCont{display:none!important}
+body.tab-bus .fav-bar,body.tab-bus .sel-area,body.tab-bus .actions,body.tab-bus #resCont{display:none!important}
+.busc{padding:6px 20px 12px}
+.tab-item{position:relative}
+.tab-badge{position:absolute;top:0;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--copper);color:#1A0F08;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+/* 搜尋 */
+.bs-search{display:flex;align-items:center;gap:10px;height:54px;padding:0 10px 0 18px;border-radius:27px;background:var(--card);border:1px solid var(--border);color:var(--text2);transition:border-color .2s,box-shadow .2s}
+.bs-search:focus-within{border-color:var(--bus);box-shadow:0 0 0 4px var(--bus-g)}
+.bs-search input{flex:1;min-width:0;height:100%;background:none;border:none;outline:none;color:var(--text);font-family:inherit;font-size:17px;font-weight:700;-webkit-appearance:none}
+.bs-search input::placeholder{color:var(--text3);font-weight:500}
+.bs-search input::-webkit-search-cancel-button{display:none}
+.bs-clr{display:none;width:34px;height:34px;border-radius:50%;border:none;background:var(--card2);color:var(--text2);font-size:13px;cursor:pointer}
+.bs-res{margin-top:8px;border-radius:18px;background:var(--card);border:1px solid var(--border);overflow:hidden;max-height:58vh;overflow-y:auto}
+.bs-res:empty{display:none}
+.bs-ri{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--border);cursor:pointer}
+.bs-ri:first-child{border-top:none}
+.bs-ri:hover{background:var(--bus-g)}
+.bs-od{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-size:15px;color:var(--text2);white-space:nowrap;overflow:hidden}
+.bs-od b{font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis}
+.bs-od span{color:var(--text3);flex-shrink:0}
+.bs-city{font-size:12px;font-weight:700;color:var(--text3);flex-shrink:0}
+.bs-none{padding:18px;text-align:center;font-size:15px;color:var(--text2)}
+.bs-chips{display:flex;gap:8px;margin:12px 0 6px;flex-wrap:wrap}
+.bs-chip{display:flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:22px;background:var(--card);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bs-chip i{width:9px;height:9px;border-radius:50%;background:var(--mrt)}
+.bs-chip .chev{color:var(--text3)}
+.bs-chip svg{color:var(--bus)}
+.bs-chip.on{border-color:var(--bus);background:var(--bus-g)}
+/* 路線徽章、到站時間、鈴鐺 */
+.rb{display:inline-flex;align-items:center;justify-content:center;min-width:58px;height:34px;padding:0 10px;border-radius:10px;background:var(--bus);color:#04231A;font-size:16px;font-weight:800;letter-spacing:.2px;white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
+.rb.ic{background:var(--ic);color:#2A1E05}
+.rb.big{min-width:80px;height:52px;font-size:26px;border-radius:14px;padding:0 14px}
+.eta{min-width:66px;text-align:right;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;line-height:1;flex-shrink:0}
+.eta small{font-size:13px;font-weight:700;margin-left:2px;color:var(--text2)}
+.eta.soon{color:var(--ic)}
+.eta.now{color:var(--bus);font-size:16px}
+.eta.now::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--bus);margin-right:6px;vertical-align:2px;animation:busBlink 1.2s ease-in-out infinite}
+.eta.off{font-size:14px;font-weight:700;color:var(--text3)}
+.eta.off small{color:var(--text3)}
+@keyframes busBlink{50%{opacity:.25}}
+.bell{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--text3);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:all .2s}
+.bell:hover{color:var(--copper);border-color:var(--copper)}
+.bell.on{background:var(--copper);border-color:var(--copper);color:#1A0F08}
+/* 載入、訊息 */
+.bus-load{display:flex;align-items:center;justify-content:center;gap:10px;padding:40px 0;font-size:15px;color:var(--text2)}
+.bus-load i{width:16px;height:16px;border-radius:50%;border:2px solid var(--border);border-top-color:var(--bus);animation:xspin .8s linear infinite}
+.bus-msg{margin-top:14px;padding:22px 20px;border-radius:var(--r);background:var(--card);border:1px solid var(--border);font-size:15px;line-height:1.7;color:var(--text2);text-align:center}
+.bus-msg button{display:block;margin:14px auto 0;height:42px;padding:0 22px;border:none;border-radius:21px;background:var(--bus);color:#04231A;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+/* 附近公車 */
+.bn-hd{margin:16px 2px 12px}
+.bn-ti{font-size:23px;font-weight:800;letter-spacing:.3px}
+.bn-sub{font-size:14px;color:var(--text2);margin-top:5px;line-height:1.5;font-weight:500}
+.bn-off{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 2px 6px}
+.bn-off>span{font-size:15px;font-weight:800;color:var(--text)}
+.bn-note{font-size:12px;color:var(--text3);margin:0 2px 14px;line-height:1.6}
+.bs-seg{display:flex;background:var(--card);border:1px solid var(--border);border-radius:21px;padding:3px;flex-wrap:nowrap}
+.bs-seg button{height:36px;padding:0 13px;border:none;border-radius:18px;background:transparent;color:var(--text2);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;white-space:nowrap}
+.bs-seg button.act{background:var(--bus);color:#04231A}
+.bs-seg.sm button{height:32px;font-size:13px;padding:0 11px}
+.bsg{background:var(--card);border:1px solid var(--border);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.bsg-hd{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 16px 10px}
+.bsg-n{font-size:18px;font-weight:800}
+.bsg-d{font-size:13px;color:var(--text2);font-weight:700;white-space:nowrap}
+.bsr{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-top:1px solid var(--border);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bsr:hover{background:var(--bus-g)}
+.bsr-m{flex:1;min-width:0}
+.bsr-d{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bsr-x{font-size:13px;color:var(--text2);margin-top:4px;font-weight:600;line-height:1.45}
+.bsr-x b,.bx-back b{font-weight:800;margin-left:2px}
+.bsr-x .late{color:var(--err);font-weight:700}
+.w-ok{color:var(--ok)}.w-mid{color:var(--ic)}.w-long{color:var(--err)}
+/* 路線頁 */
+.br-back{background:none;border:none;color:var(--bus);font-family:inherit;font-size:16px;font-weight:800;padding:12px 0 6px;cursor:pointer}
+.br-hd{display:flex;align-items:center;gap:14px;margin:4px 0 14px}
+.br-ti{min-width:0}
+.br-nm{font-size:23px;font-weight:800;line-height:1.25}
+.br-sub{font-size:14px;color:var(--text2);margin-top:4px;font-weight:500}
+.br-ctl{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.br-ctl .bs-seg{max-width:100%;overflow-x:auto}
+.br-live{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--text2)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--bus);animation:liveRing 2s infinite}
+@keyframes liveRing{0%{box-shadow:0 0 0 0 rgba(63,208,166,.55)}80%,100%{box-shadow:0 0 0 8px rgba(63,208,166,0)}}
+#busMap{height:300px;border-radius:var(--r);border:1px solid var(--border);overflow:hidden;background:#141416;position:relative;z-index:0}
+.map-err{height:100%;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:14px}
+.leaflet-container{background:#141416!important;font-family:inherit!important}
+.leaflet-control-attribution{background:rgba(12,12,14,.7)!important;color:var(--text3)!important;font-size:9px!important}
+.leaflet-control-attribution a{color:var(--text2)!important}
+.leaflet-bar a{background:var(--card)!important;color:var(--text)!important;border-color:var(--border)!important}
+.leaflet-tooltip{background:var(--card2);color:var(--text);border:1px solid var(--border);font-weight:700;box-shadow:none}
+.leaflet-tooltip-top:before{border-top-color:var(--card2)}
+.bm{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:4px;padding:4px 9px 4px 5px;border-radius:15px;background:var(--bus);color:#04231A;font:800 11px/1 'Noto Sans TC',sans-serif;white-space:nowrap;box-shadow:0 0 0 3px rgba(63,208,166,.25),0 4px 14px rgba(0,0,0,.55)}
+.bm svg{width:15px;height:15px}
+.mm{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;padding:4px 9px;border-radius:12px;background:var(--mrt);color:#170F2C;font:800 11px/1 'Noto Sans TC',sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.mm span{font-weight:700}
+/* 銜接機捷 */
+.bx{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px 6px;margin-top:12px}
+.bx-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.bx-ti{font-size:18px;font-weight:800}
+.bx-p{padding:10px 0 12px;border-top:1px solid var(--border)}
+.bx-p:first-of-type{border-top:none}
+.bx-rt{font-size:14px;color:var(--text2);line-height:1.7;font-weight:600;margin-bottom:6px}
+.bx-rt b{color:var(--text);font-weight:800}
+.bx-dir{margin-left:6px;font-size:12px;color:var(--text3)}
+.bx-r{display:flex;align-items:center;gap:10px;padding:6px 0;font-variant-numeric:tabular-nums}
+.bx-t,.bx-m{font-size:19px;font-weight:800}
+.bx-t small,.bx-m small{font-size:12px;font-weight:700;color:var(--text2);margin-left:2px}
+.bx-m{color:var(--mrt)}
+.bx-a{color:var(--text3);font-weight:700}
+.wchip{margin-left:auto;font-size:14px;font-weight:800;padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.05);white-space:nowrap}
+.bx-none{font-size:13px;color:var(--text3);padding:4px 0}
+.bx-back{font-size:13px;color:var(--text2);margin-top:6px;line-height:1.6;font-weight:600}
+.mtag{display:inline-flex;align-items:center;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:rgba(165,139,227,.16);color:var(--mrt);white-space:nowrap}
+.btag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:2px 8px;border-radius:6px;background:var(--bus-g);color:var(--bus);white-space:nowrap}
+.btag svg{width:13px;height:13px}
+/* 站序 */
+.bl{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:6px 0;margin-top:12px}
+.bl-s{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 46px;min-height:60px}
+.bl-s::before{content:'';position:absolute;left:22px;top:0;bottom:0;width:4px;background:var(--bus);opacity:.35}
+.bl-s:first-child::before{top:50%}.bl-s:last-child::before{bottom:50%}
+.bl-dot{position:absolute;left:15px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;border:3px solid var(--bus);background:var(--card);z-index:1}
+.bl-s.has .bl-dot{background:var(--bus);box-shadow:0 0 0 6px var(--bus-g)}
+.bl-s.focus{background:var(--copper-g2)}
+.bl-s.focus .bl-dot{border-color:var(--copper)}
+.bl-s.focus .bl-n{color:var(--copper-l)}
+.bl-m{flex:1;min-width:0}
+.bl-n{font-size:16px;font-weight:700;line-height:1.35}
+.bl-q{display:inline-block;min-width:24px;font-size:12px;font-weight:700;color:var(--text3);font-variant-numeric:tabular-nums}
+.bl-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+/* 提醒列與設定 */
+.ba{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 14px;border-radius:16px;background:var(--copper-g2);border:1px solid rgba(212,149,107,.35);margin:8px 0}
+.ba-ic{color:var(--copper);display:flex}
+.ba-m{flex:1;min-width:0;cursor:pointer}
+.ba-t{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ba-s{font-size:12px;color:var(--text2);font-weight:600;margin-top:2px}
+.ba-eta{font-size:20px;font-weight:800;color:var(--copper-l);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ba-eta small{font-size:12px;margin-left:1px}
+.ba-x{width:32px;height:32px;border-radius:50%;border:none;background:transparent;color:var(--text3);cursor:pointer;font-size:13px}
+.ba-body{padding:0 20px 8px}
+.ba-rt{display:flex;align-items:center;gap:12px;padding:6px 0 14px;border-bottom:1px solid var(--border)}
+.ba-d{font-size:17px;font-weight:800}
+.ba-st{font-size:13px;color:var(--text2);margin-top:2px}
+.ba-q{font-size:15px;font-weight:700;margin:16px 0 10px}
+.ba-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ba-opts button{height:66px;border-radius:14px;border:1px solid var(--border);background:var(--card2);color:var(--text2);font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ba-opts button b{font-size:24px;color:var(--text);font-weight:800;line-height:1}
+.ba-opts button.act,.ba-opts button:hover{border-color:var(--copper);background:var(--copper-g)}
+.ba-opts button.act b{color:var(--copper-l)}
+.ba-cancel{display:block;width:100%;height:46px;margin-top:12px;border-radius:23px;border:1px solid var(--border);background:transparent;color:var(--err);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.ba-note{font-size:12px;color:var(--text3);line-height:1.7;margin:14px 0 6px}
+/* 到站警示 */
+.bus-alarm{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translate(-50%,-180%);width:calc(100% - 24px);max-width:440px;z-index:400;display:flex;align-items:center;gap:12px;padding:14px 12px 14px 14px;border-radius:22px;background:linear-gradient(135deg,#123F33,#0D241E);border:1px solid var(--bus);box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .5s cubic-bezier(.2,.9,.3,1.15)}
+.bus-alarm.show{transform:translate(-50%,0)}
+.bal-ic{width:46px;height:46px;border-radius:14px;background:var(--bus);color:#04231A;display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:busBounce 1s ease-in-out 3}
+.bal-ic svg{width:26px;height:26px}
+.bal-m{flex:1;min-width:0}
+.bal-t{font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bal-s{font-size:14px;color:var(--bus);font-weight:700;margin-top:3px}
+.bal-ok{height:40px;padding:0 16px;border-radius:20px;border:none;background:var(--bus);color:#04231A;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer;flex-shrink:0}
+@keyframes busBounce{30%{transform:translateY(-4px)}60%{transform:translateY(1px)}}
+@media (prefers-reduced-motion:reduce){.eta.now::before,.live-dot,.bal-ic{animation:none}.bus-alarm{transition:none}}
+@media (min-width:768px){
+  .busc{max-width:820px;margin:0 auto;padding:10px 28px 12px}
+}
+@media (min-width:900px){
+  .br-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+  .br-mapw{position:sticky;top:16px}
+  #busMap{height:calc(100vh - 200px);min-height:440px}
+  .br-side .bx:first-child,.br-side>#brXfer:empty+.bl{margin-top:0}
+  .busc{max-width:1100px}
+}
+.in-route .bs-chips,.in-route #busAlertsBar:empty{display:none}
 </style>
 </head>
 <body class="tab-home">
@@ -842,6 +1015,7 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 
   <div class="xfer" id="xferCont"></div>
   <div id="resCont"></div>
+  <div class="busc" id="busCont"></div>
 </div>
 
 <div class="tab-bar" id="tabBar">
@@ -850,6 +1024,9 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
   </div>
   <div class="tab-item" onclick="tabAction('xfer')" data-tab="xfer">
     <span class="tab-ic">🚄</span><span class="tab-lb">轉乘</span>
+  </div>
+  <div class="tab-item" onclick="tabAction('bus')" data-tab="bus">
+    <span class="tab-ic">🚌</span><span class="tab-lb">公車</span><span class="tab-badge" id="busBadge" style="display:none">0</span>
   </div>
   <div class="tab-item" onclick="tabAction('sync')" data-tab="sync">
     <span class="tab-ic">↻</span><span class="tab-lb">同步</span>
@@ -906,6 +1083,14 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
     <div class="bk-body" id="bkBody"></div>
   </div>
 </div>
+<div class="modal-ov" id="baOv" onclick="closeBusAlert(event)">
+  <div class="modal wh-modal" role="dialog" aria-label="到站提醒" onclick="event.stopPropagation()">
+    <div class="wh-grab"></div>
+    <div class="modal-hd"><h2 id="baTitle">到站提醒</h2><button class="modal-cl" onclick="closeBusAlert()" aria-label="關閉">✕</button></div>
+    <div class="ba-body" id="baBody"></div>
+  </div>
+</div>
+<div class="bus-alarm" id="busAlarm" role="alert" aria-live="assertive"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -986,7 +1171,7 @@ let tdxNext=0;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function tdxGate(){
   const now=Date.now(),t=Math.max(now,tdxNext);
-  tdxNext=t+400;
+  tdxNext=t+250;
   if(t>now) await sleep(t-now);
 }
 async function tdxFetch(url,attempt=0){
@@ -1207,11 +1392,11 @@ function toggleFav(){if(selO===null||selD===null)return;const o=STATIONS[selO],d
 function upFav(){const b=document.getElementById('favBtn');if(selO===null||selD===null){b.className='btn-fav';b.innerHTML='☆';return}const k=`${STATIONS[selO].c}-${STATIONS[selD].c}`;const is=favs.some(f=>`${f.oC}-${f.dC}`===k);b.className=is?'btn-fav is-fav':'btn-fav';b.innerHTML=is?'★':'☆'}
 
 // Picker
-function openPicker(m){pm=m;document.getElementById('mTitle').textContent=m==='home'?'轉乘用的機捷站':m==='origin'?'選擇出發站':'選擇到達站';document.getElementById('mSearch').value='';renderSL('');document.getElementById('mOv').classList.add('show');setTimeout(()=>document.getElementById('mSearch').focus(),300)}
+function openPicker(m){pm=m;document.getElementById('mTitle').textContent=m==='bus'?'查詢哪一站附近的公車':m==='home'?'轉乘用的機捷站':m==='origin'?'選擇出發站':'選擇到達站';document.getElementById('mSearch').value='';renderSL('');document.getElementById('mOv').classList.add('show');setTimeout(()=>document.getElementById('mSearch').focus(),300)}
 function closePicker(e){if(e&&e.target!==document.getElementById('mOv'))return;document.getElementById('mOv').classList.remove('show')}
 function filterS(){renderSL(document.getElementById('mSearch').value.trim())}
-function renderSL(q){const l=document.getElementById('sList'),di=pm==='home'?null:pm==='origin'?selD:selO,si=pm==='home'?STATIONS.findIndex(x=>x.c===getHome()):pm==='origin'?selO:selD,ql=q.toLowerCase();let h='';STATIONS.forEach((s,i)=>{if(ql&&!s.n.includes(ql)&&!s.c.toLowerCase().includes(ql))return;h+=`<div class="stn-item${i===si?' sel':''}${i===di?' dis':''}" onclick="${i===di?'':`pickS(${i})`}"><div class="stn-code${s.ex?'':' co'}">${s.c}</div><div class="stn-info"><div class="nm">${s.n}</div><div class="tgs">${s.ex?'<span class="tg ex">直達車</span>':''}<span class="tg cm">普通車</span></div></div>${i===si?'<div class="stn-chk">✓</div>':''}</div>`});l.innerHTML=h}
-function pickS(i){if(pm==='home'){setHome(STATIONS[i].c);document.getElementById('mOv').classList.remove('show');runTransfer();return}if(pm==='origin')selO=i;else selD=i;document.getElementById('mOv').classList.remove('show');upUI()}
+function renderSL(q){const l=document.getElementById('sList'),di=pm==='home'||pm==='bus'?null:pm==='origin'?selD:selO,si=pm==='bus'?STATIONS.findIndex(x=>x.c===bus.st):pm==='home'?STATIONS.findIndex(x=>x.c===getHome()):pm==='origin'?selO:selD,ql=q.toLowerCase();let h='';STATIONS.forEach((s,i)=>{if(ql&&!s.n.includes(ql)&&!s.c.toLowerCase().includes(ql))return;h+=`<div class="stn-item${i===si?' sel':''}${i===di?' dis':''}" onclick="${i===di?'':`pickS(${i})`}"><div class="stn-code${s.ex?'':' co'}">${s.c}</div><div class="stn-info"><div class="nm">${s.n}</div><div class="tgs">${s.ex?'<span class="tg ex">直達車</span>':''}<span class="tg cm">普通車</span></div></div>${i===si?'<div class="stn-chk">✓</div>':''}</div>`});l.innerHTML=h}
+function pickS(i){if(pm==='bus'){document.getElementById('mOv').classList.remove('show');busPickStation(STATIONS[i].c);return}if(pm==='home'){setHome(STATIONS[i].c);document.getElementById('mOv').classList.remove('show');runTransfer();return}if(pm==='origin')selO=i;else selD=i;document.getElementById('mOv').classList.remove('show');upUI()}
 function doSwap(){[selO,selD]=[selD,selO];upUI();if(selO!==null&&selD!==null&&document.querySelector('#resCont .results-area'))search()}
 function upUI(){document.getElementById('goBtn').disabled=(selO===null||selD===null);const od=document.getElementById('oDisp'),dd=document.getElementById('dDisp');if(selO!==null){od.textContent=`${STATIONS[selO].c} ${STATIONS[selO].n}`;od.classList.remove('ph')}else{od.textContent='選擇出發站';od.classList.add('ph')}if(selD!==null){dd.textContent=`${STATIONS[selD].c} ${STATIONS[selD].n}`;dd.classList.remove('ph')}else{dd.textContent='選擇到達站';dd.classList.add('ph')}upFav()}
 
@@ -1561,12 +1746,17 @@ function tabAction(action){
   const clicked=document.querySelector(`.tab-item[data-tab="${action}"]`);
   if(clicked) clicked.classList.add('active');
 
-  if(action==='home'||action==='xfer'||action==='settings') setPageTab(action);
-  if(action==='xfer'||action==='settings'){   // 離開時刻頁：停止列車追蹤
+  if(action==='home'||action==='xfer'||action==='settings'||action==='bus') setPageTab(action);
+  if(action!=='bus'&&action!=='sync') busLeave();
+  if(action==='xfer'||action==='settings'||action==='bus'){   // 離開時刻頁：停止列車追蹤
     if(trackerInterval){clearInterval(trackerInterval);trackerInterval=null}
     if(miniInterval){clearInterval(miniInterval);miniInterval=null}
   }
   switch(action){
+    case 'bus':
+      busEnter();
+      break;
+
     case 'xfer':
       currentTab='xfer';
       if(!document.getElementById('xferCont').innerHTML.trim()) renderXferIntro();
@@ -1888,7 +2078,7 @@ let xBase=0;   // 目前結果所查詢的日期（相對今天）
 function hmx(m){return hm(m)+(m>=(xBase+1)*1440?'<sup>翌</sup>':'')}
 
 const xInflight={};
-const persistable=u=>/DailyTimetable\/OD|DailyTrainTimetable\/OD|\/TRA\/Station\?/.test(u);
+const persistable=u=>/DailyTimetable\/OD|DailyTrainTimetable\/OD|\/TRA\/Station\?|\/Bus\/Route\/City\/[A-Za-z]+\?\$select|\/Bus\/StopOfRoute\/|\/Bus\/Shape\/|\/Metro\/Station\/TYMC/.test(u);
 async function cfetch(url,ttl){
   const c=xCache[url];
   if(c&&Date.now()-c.t<ttl) return c.d;
@@ -2235,9 +2425,9 @@ function updateHomeBtn(){
   ['full','mh','rail'].forEach(k=>{const b=document.getElementById('md'+k);b.classList.toggle('act',k===md);b.setAttribute('aria-checked',k===md)});
 }
 function setPageTab(t){
-  document.body.classList.remove('tab-home','tab-xfer','tab-settings');
+  document.body.classList.remove('tab-home','tab-xfer','tab-settings','tab-bus');
   document.body.classList.add('tab-'+t);
-  const hn=document.querySelector('.hero-name');if(hn) hn.textContent=t==='xfer'?'轉乘時刻':'機捷時刻';
+  const hn=document.querySelector('.hero-name');if(hn) hn.textContent=t==='xfer'?'轉乘時刻':t==='bus'?'公車動態':'機捷時刻';
 }
 function renderXferIntro(){
   const c=loadCreds(),ok=c.id&&c.secret;
@@ -2559,6 +2749,575 @@ function tickXfer(){
   });
 }
 
+// ===================================================================
+// 公車動態：路線查詢、地圖即時位置、與機捷銜接、到站提醒（TDX Bus）
+// ===================================================================
+const BUS_BASE='https://tdx.transportdata.tw/api/basic/v2/Bus';
+const BUS_ADV='https://tdx.transportdata.tw/api/advanced/v2/Bus';
+const BUS_CITY='Taoyuan';
+const BUS_R=450;     // 機捷站／所在位置周邊找站牌的半徑（公尺）
+const BUS_LINK=600;  // 公車站牌離機捷站多近，算可以轉乘（公尺）
+const MRT_TOWARD={A1:'往台北',A22:'往中壢'};
+const bus={view:'nearby',st:null,geo:null,near:null,route:null,dir:0,focus:null,mrtDir:'A1',off:0,routes:null,map:null,layers:null,data:null,q:''};
+const busRouteIdx={};
+let busViewTimer=null,busReq=0,busSearchTimer=null,busAlerts=[],busAlertTimer=null,busAudio=null;
+
+const SVG_BELL='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg>';
+const SVG_BUS='<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M5 4.5C5 3.1 7.9 2 12 2s7 1.1 7 2.5V16a2 2 0 0 1-1 1.7V20a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1.5H9V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-2.3A2 2 0 0 1 5 16V4.5Zm2 2V11h10V6.5H7Zm1.5 7.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Zm7 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/></svg>';
+const SVG_SEARCH='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+const SVG_PIN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+// ---- 小工具 ----
+const busPath=c=>c==='InterCity'?'InterCity':`City/${c}`;
+function geoDist(a,b,c,d){const R=6371000,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);const s=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(s))}
+const walkMin=m=>Math.max(2,Math.round(m*1.3/75)+1);   // 路線繞行 ×1.3、每分鐘 75 公尺，再加 1 分鐘進出站
+const fmtDist=m=>m<1000?`${Math.round(m/10)*10} 公尺`:`${(m/1000).toFixed(1)} 公里`;
+function isoToMin(s){if(!s)return null;const d=new Date(s);if(isNaN(d))return null;const t=new Date();t.setHours(0,0,0,0);return (d-t)/60000}
+const busDest=(r,dir)=>r?(dir===1?r.from:r.to)||'':'';
+const busRouteOf=(e)=>busRouteIdx[e.RouteUID];
+function waitCls(w){return w<=5?'w-ok':w<=12?'w-mid':'w-long'}
+
+// ---- 資料：路線 ----
+const busMapRoute=city=>x=>({uid:x.RouteUID,name:x.RouteName?.Zh_tw||x.RouteName?.En||'',city,from:x.DepartureStopNameZh||'',to:x.DestinationStopNameZh||''});
+function busRemember(list){list.forEach(r=>{if(r.uid)busRouteIdx[r.uid]=r});return list}
+async function busRoutes(){
+  if(bus.routes) return bus.routes;
+  const d=await cfetch(`${BUS_BASE}/Route/City/${BUS_CITY}?$select=RouteUID,RouteName,DepartureStopNameZh,DestinationStopNameZh&$format=JSON`,864e5);
+  bus.routes=busRemember((Array.isArray(d)?d:[]).map(busMapRoute(BUS_CITY)));
+  return bus.routes;
+}
+async function busFindRoutes(q){
+  q=q.trim();if(!q) return [];
+  const ql=q.toLowerCase();
+  let list=[];
+  try{list=(await busRoutes()).filter(r=>r.name.toLowerCase().includes(ql)||r.from.includes(q)||r.to.includes(q))}catch(e){}
+  if(/^[0-9A-Za-z]{2,}$/.test(q)){   // 公路客運（國道、跨縣市）
+    try{
+      const f=encodeURIComponent(`contains(RouteName/Zh_tw,'${q}')`);
+      const d=await cfetch(`${BUS_BASE}/Route/InterCity?$select=RouteUID,RouteName,DepartureStopNameZh,DestinationStopNameZh&$filter=${f}&$top=40&$format=JSON`,864e5);
+      list=list.concat(busRemember((Array.isArray(d)?d:[]).map(busMapRoute('InterCity'))));
+    }catch(e){}
+  }
+  const rk=r=>{const n=r.name.toLowerCase();return n===ql?0:n.startsWith(ql)?1:2};
+  const seen=new Set();
+  return list.filter(r=>!seen.has(r.uid)&&seen.add(r.uid)).sort((a,b)=>rk(a)-rk(b)||a.name.length-b.name.length||a.name.localeCompare(b.name,'zh-Hant')).slice(0,30);
+}
+// ETA 裡出現、但還不認識的路線（多半是公路客運）補查起訖
+async function busFillRoutes(uids){
+  const miss=[...new Set(uids)].filter(u=>u&&!busRouteIdx[u]);
+  if(!miss.length) return;
+  for(const c of [BUS_CITY,'InterCity']){
+    const m=miss.filter(u=>!busRouteIdx[u]);if(!m.length) break;
+    const f=encodeURIComponent(m.slice(0,20).map(u=>`RouteUID eq '${u}'`).join(' or '));
+    try{const d=await cfetch(`${BUS_BASE}/Route/${busPath(c)}?$select=RouteUID,RouteName,DepartureStopNameZh,DestinationStopNameZh&$filter=${f}&$format=JSON`,864e5);
+      busRemember((Array.isArray(d)?d:[]).map(busMapRoute(c)))}catch(e){}
+  }
+}
+
+// ---- 資料：機捷車站座標 ----
+let busMrt=null;
+async function busMrtPos(){
+  if(busMrt) return busMrt;
+  const d=await cfetch(`https://tdx.transportdata.tw/api/basic/v2/Rail/Metro/Station/TYMC?$format=JSON`,6048e5);
+  const m={};
+  (Array.isArray(d)?d:[]).forEach(s=>{const p=s.StationPosition,id=String(s.StationID||'').toUpperCase();if(id&&p&&p.PositionLat)m[id]={lat:+p.PositionLat,lon:+p.PositionLon}});
+  if(Object.keys(m).length) busMrt=m;
+  return m;
+}
+const mrtAt=c=>busMrt&&busMrt[String(c).toUpperCase()];
+function nearestMrt(lat,lon){
+  if(!busMrt) return null;let best=null;
+  STATIONS.forEach(s=>{const p=mrtAt(s.c);if(!p)return;const d=geoDist(lat,lon,p.lat,p.lon);if(!best||d<best.d)best={c:s.c,d}});
+  return best;
+}
+
+// ---- 資料：站牌與到站時間 ----
+const busMapStop=(s,city)=>({uid:s.StopUID,name:s.StopName?.Zh_tw||'',lat:+s.StopPosition?.PositionLat,lon:+s.StopPosition?.PositionLon,city});
+async function busNearbyStops(lat,lon){
+  const sf=`$spatialFilter=nearby(${lat.toFixed(6)},${lon.toFixed(6)},${BUS_R})`;
+  let stops=[];
+  for(const c of [BUS_CITY,'InterCity']){
+    try{const d=await cfetch(`${BUS_BASE}/Stop/${busPath(c)}?${sf}&$format=JSON`,864e5);(Array.isArray(d)?d:[]).forEach(s=>stops.push(busMapStop(s,c)))}catch(e){}
+  }
+  if(!stops.length){
+    try{const d=await cfetch(`${BUS_ADV}/Stop/NearBy?${sf}&$top=80&$format=JSON`,864e5);
+      (Array.isArray(d)?d:[]).forEach(s=>stops.push(busMapStop(s,/^THB/.test(s.StopUID)?'InterCity':(s.City||BUS_CITY))))}catch(e){}
+  }
+  const seen=new Set();
+  return stops.filter(s=>s.uid&&isFinite(s.lat)&&!seen.has(s.uid)&&seen.add(s.uid))
+    .map(s=>({...s,dist:geoDist(lat,lon,s.lat,s.lon)})).sort((a,b)=>a.dist-b.dist).slice(0,24);
+}
+async function busEtaForStops(stops){
+  const by={};stops.forEach(s=>(by[s.city]=by[s.city]||[]).push(s.uid));
+  const out=[];
+  for(const [c,uids] of Object.entries(by)){
+    for(let i=0;i<uids.length;i+=12){
+      const f=encodeURIComponent(uids.slice(i,i+12).map(u=>`StopUID eq '${u}'`).join(' or '));
+      try{const d=await cfetch(`${BUS_BASE}/EstimatedTimeOfArrival/${busPath(c)}?$filter=${f}&$format=JSON`,15000);(Array.isArray(d)?d:[]).forEach(e=>out.push(e))}catch(e){}
+    }
+  }
+  return out;
+}
+// 到站狀態：StopStatus 0 正常／1 尚未發車／2 交管不停靠／3 末班已過／4 今日未營運
+function etaOf(e){
+  if(!e) return {txt:'—',cls:'off'};
+  const st=e.StopStatus??0,s=e.EstimateTime;
+  if(st===0&&s!=null){const m=s/60;return {min:m,txt:s<=60?'進站中':s<=120?'即將進站':`${Math.floor(m)}<small>分</small>`,cls:s<=120?'now':m<=5?'soon':''}}
+  if(st===1){const nb=isoToMin(e.NextBusTime);return nb!=null&&nb>=nowM()-1?{txt:`${hm(nb)}<small>發車</small>`,cls:'off'}:{txt:'尚未發車',cls:'off'}}
+  return {txt:{2:'交管不停',3:'末班已過',4:'今日停駛'}[st]||'—',cls:'off'};
+}
+// 這一站接下來幾班車的抵達時間（分鐘，今日 00:00 起算）
+function etaTimes(e){
+  if(!e) return [];
+  const now=nowM(),arr=[];
+  if(Array.isArray(e.Estimates)) e.Estimates.forEach(x=>{if(x.EstimateTime!=null)arr.push({abs:now+x.EstimateTime/60,plate:x.PlateNumb})});
+  if(!arr.length&&(e.StopStatus??0)===0&&e.EstimateTime!=null) arr.push({abs:now+e.EstimateTime/60,plate:e.PlateNumb});
+  return arr.sort((a,b)=>a.abs-b.abs);
+}
+// 機捷：某站往某方向、某時間之後的下一班
+function busNextMrt(code,toward,ready){
+  const oi=STATIONS.findIndex(s=>s.c===code),di=STATIONS.findIndex(s=>s.c===toward);
+  if(oi<0||di<0||oi===di) return null;
+  let all=parseTDXTrains(code,toward)||genFallback(oi,di);
+  if(!(STATIONS[oi].ex&&STATIONS[di].ex)) all=all.filter(t=>t.t!=='e');
+  return all.filter(t=>t.dep>=ready-0.01).sort((a,b)=>a.dep-b.dep)[0]||null;
+}
+const mrtTowards=code=>{const i=STATIONS.findIndex(s=>s.c===code);return ['A1','A22'].filter(t=>STATIONS.findIndex(s=>s.c===t)!==i)};
+
+// ===================================================================
+// 頁籤進出
+// ===================================================================
+function busEnter(){
+  currentTab='bus';
+  if(!bus.st) bus.st=getHome();
+  if(!document.getElementById('busShell')) busShell();
+  busRoutes().catch(()=>{});   // 先在背景載入路線清單，搜尋時就不用等
+  if(bus.view==='route'&&bus.route){busRefreshRoute();setTimeout(()=>bus.map&&bus.map.invalidateSize(),60)}
+  else busOpenNearby();
+  busStartTimer();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function busLeave(){if(busViewTimer){clearInterval(busViewTimer);busViewTimer=null}}
+function busStartTimer(){
+  busLeave();
+  busViewTimer=setInterval(()=>{if(currentTab!=='bus')return;bus.view==='route'?busRefreshRoute():busRefreshNearby()},20000);
+}
+function busShell(){
+  document.getElementById('busCont').innerHTML=`<div id="busShell">
+    <div class="bs-search">${SVG_SEARCH}<input id="busQ" type="search" enterkeyhint="search" autocomplete="off" placeholder="搜尋路線，例如 5089、152、L110" oninput="busOnSearch()" onkeydown="if(event.key==='Enter'){event.preventDefault();busOnSearch(true)}" aria-label="搜尋公車路線"><button class="bs-clr" id="busClr" onclick="busClearSearch()" aria-label="清除">✕</button></div>
+    <div class="bs-res" id="busRes"></div>
+    <div class="bs-chips" id="busChips"></div>
+    <div id="busAlertsBar"></div>
+    <div id="busView"></div>
+  </div>`;
+  busRenderChips();busRenderAlerts();
+}
+function busRenderChips(){
+  const el=document.getElementById('busChips');if(!el) return;
+  el.innerHTML=`<button class="bs-chip${bus.geo?'':' on'}" onclick="openPicker('bus')"><i></i>${bus.st} ${esc(stnName(bus.st))}<span class="chev">›</span></button>
+    <button class="bs-chip${bus.geo?' on':''}" onclick="busUseGeo()">${SVG_PIN}我的位置</button>`;
+}
+function busPickStation(code){document.getElementById('busShell').classList.remove('in-route');bus.st=code;bus.geo=null;bus.near=null;bus.view='nearby';busRenderChips();busOpenNearby()}
+function busUseGeo(){
+  if(!navigator.geolocation){toast('這個瀏覽器無法取得位置');return}
+  toast('定位中⋯');
+  navigator.geolocation.getCurrentPosition(p=>{
+    bus.geo={lat:p.coords.latitude,lon:p.coords.longitude};bus.near=null;bus.view='nearby';document.getElementById('busShell').classList.remove('in-route');busRenderChips();busOpenNearby();
+  },()=>toast('無法取得位置，請在 Safari 允許定位'),{enableHighAccuracy:true,timeout:10000,maximumAge:60000});
+}
+const busMsg=(t,retry)=>`<div class="bus-msg">${t}${retry?`<button onclick="${retry}">再試一次</button>`:''}</div>`;
+const busLoading=t=>`<div class="bus-load"><i></i>${t}</div>`;
+
+// ---- 搜尋 ----
+function busOnSearch(now){
+  const q=document.getElementById('busQ').value.trim();
+  document.getElementById('busClr').style.display=q?'':'none';
+  clearTimeout(busSearchTimer);
+  const res=document.getElementById('busRes');
+  if(!q){res.innerHTML='';return}
+  busSearchTimer=setTimeout(async()=>{
+    res.innerHTML=busLoading('搜尋路線⋯');
+    const list=await busFindRoutes(q);
+    if(document.getElementById('busQ').value.trim()!==q) return;
+    res.innerHTML=list.length?list.map(r=>`<div class="bs-ri" onclick="busOpenRoute('${esc(r.uid)}',0)">
+      <span class="rb${r.city==='InterCity'?' ic':''}">${esc(r.name)}</span>
+      <div class="bs-od"><b>${esc(r.from)}</b><span>⇄</span><b>${esc(r.to)}</b></div>
+      <span class="bs-city">${r.city==='InterCity'?'客運':'市區'}</span></div>`).join('')
+      :`<div class="bs-none">找不到「${esc(q)}」的路線</div>`;
+  },now?0:280);
+}
+function busClearSearch(){const i=document.getElementById('busQ');i.value='';busOnSearch();i.focus()}
+
+// ===================================================================
+// 附近公車（機捷站周邊或我的位置）＋ 下機捷後要等多久
+// ===================================================================
+async function busOpenNearby(){
+  bus.view='nearby';
+  if(bus.map){bus.map.remove();bus.map=null}
+  const v=document.getElementById('busView');if(!v) return;
+  const req=++busReq;
+  if(!bus.near){
+    v.innerHTML=busLoading('查詢附近站牌⋯');
+    let lat,lon,title;
+    try{await busMrtPos()}catch(e){}
+    if(bus.geo){({lat,lon}=bus.geo);title='我的位置附近'}
+    else{
+      const p=mrtAt(bus.st);
+      if(!p){v.innerHTML=busMsg('查不到機捷站的位置（TDX 沒有回應）。','busOpenNearby()');return}
+      ({lat,lon}=p);title=`${bus.st} ${stnName(bus.st)} 附近`;
+    }
+    let stops=[];
+    try{stops=await busNearbyStops(lat,lon)}catch(e){}
+    if(req!==busReq) return;
+    if(!stops.length){v.innerHTML=busMsg(`${esc(title)} ${BUS_R} 公尺內查不到公車站牌。`,'bus.near=null;busOpenNearby()');return}
+    bus.near={title,lat,lon,stops,etas:[],t:0};
+  }
+  await busRefreshNearby(true);
+}
+async function busRefreshNearby(first){
+  const n=bus.near;if(!n||bus.view!=='nearby') return;
+  const req=busReq;
+  if(first&&!n.etas.length) document.getElementById('busView').innerHTML=busLoading('查詢到站時間⋯');
+  let etas=[];
+  try{etas=await busEtaForStops(n.stops);await busRoutes().catch(()=>{});await busFillRoutes(etas.map(e=>e.RouteUID))}catch(e){}
+  if(req!==busReq||bus.view!=='nearby') return;
+  n.etas=etas;n.t=Date.now();
+  busRenderNearby();
+}
+function busSetOff(v){bus.off=v;busRenderNearby()}
+function busRenderNearby(){
+  const n=bus.near,v=document.getElementById('busView');if(!n||!v) return;
+  const now=nowM(),ready0=now+(bus.geo?0:bus.off);
+  // 依站名分組（同名站牌通常是對向兩側）
+  const groups=[];
+  n.stops.forEach(s=>{let g=groups.find(g=>g.name===s.name&&Math.abs(g.dist-s.dist)<250);if(!g){g={name:s.name,dist:s.dist,uids:[]};groups.push(g)}g.uids.push(s.uid);g.dist=Math.min(g.dist,s.dist)});
+  let total=0;
+  const html=groups.map(g=>{
+    const walk=walkMin(g.dist),ready=ready0+walk;
+    const rows=[];const seen=new Set();
+    n.etas.filter(e=>g.uids.includes(e.StopUID)).forEach(e=>{
+      const k=e.RouteUID+'|'+e.Direction;if(seen.has(k))return;seen.add(k);
+      const r=busRouteOf(e)||{name:e.RouteName?.Zh_tw||'',uid:e.RouteUID,city:/^THB/.test(e.RouteUID)?'InterCity':BUS_CITY};
+      if(!busRouteIdx[r.uid]&&r.uid) busRouteIdx[r.uid]=r;
+      const et=etaOf(e),times=etaTimes(e),catchB=times.find(t=>t.abs>=ready);
+      let x='';
+      if(catchB){const w=Math.round(catchB.abs-ready);x=`${bus.geo?'走過去':'出站步行'} ${walk} 分，<b class="${waitCls(w)}">等 ${w} 分</b>${times.indexOf(catchB)>0?'（搭下一班）':''}`}
+      else if(times.length) x=`<span class="late">這班趕不上</span>，下一班還沒有即時資料`;
+      rows.push({sort:et.min??999,html:`<div class="bsr" onclick="busOpenRoute('${esc(r.uid)}',${e.Direction??0},'${esc(e.StopUID)}')">
+        <span class="rb${r.city==='InterCity'?' ic':''}">${esc(r.name)}</span>
+        <div class="bsr-m"><div class="bsr-d">往 ${esc(busDest(busRouteIdx[r.uid],e.Direction)||'—')}</div>${x?`<div class="bsr-x">${x}</div>`:''}</div>
+        <div class="eta ${et.cls}">${et.txt}</div>
+        ${busBellBtn(r.uid,e.Direction??0,e.StopUID,g.name)}
+      </div>`});
+    });
+    total+=rows.length;
+    if(!rows.length) return '';
+    rows.sort((a,b)=>a.sort-b.sort);
+    return `<div class="bsg"><div class="bsg-hd"><span class="bsg-n">${esc(g.name)}</span><span class="bsg-d">${fmtDist(g.dist)}・步行 ${walk} 分</span></div>${rows.map(r=>r.html).join('')}</div>`;
+  }).join('');
+  const nm=bus.geo?nearestMrt(n.lat,n.lon):null;
+  const upd=new Date(n.t);
+  v.innerHTML=`
+    <div class="bn-hd">
+      <div class="bn-ti">${esc(n.title)}</div>
+      <div class="bn-sub">${BUS_R} 公尺內 ${groups.length} 個站牌${nm?`・最近機捷站 ${nm.c} ${esc(stnName(nm.c))} ${fmtDist(nm.d)}`:''}・${String(upd.getHours()).padStart(2,'0')}:${String(upd.getMinutes()).padStart(2,'0')} 更新</div>
+    </div>
+    ${bus.geo?'':`<div class="bn-off"><span>下機捷時間</span><div class="bs-seg">${[[0,'現在'],[10,'10分後'],[20,'20分後'],[30,'30分後']].map(([m,l])=>`<button class="${bus.off===m?'act':''}" onclick="busSetOff(${m})">${l}</button>`).join('')}</div></div>
+    <div class="bn-note">等候時間＝公車到站時間 −（下機捷時間＋出站步行）</div>`}
+    ${total?html:busMsg('附近站牌目前沒有公車即時到站資料（可能是收班時段）。','bus.near=null;busOpenNearby()')}`;
+}
+
+// ===================================================================
+// 路線：地圖即時位置、站序與到站時間、銜接機捷
+// ===================================================================
+async function busOpenRoute(uid,dir=0,focus=null){
+  const r=busRouteIdx[uid];if(!r){toast('找不到這條路線');return}
+  document.getElementById('busRes').innerHTML='';
+  const q=document.getElementById('busQ');if(q){q.blur();q.value='';document.getElementById('busClr').style.display='none'}
+  document.getElementById('busShell').classList.add('in-route');
+  bus.view='route';bus.route=r;bus.dir=dir;bus.focus=focus;bus.data=null;bus.live=null;bus._scrolled=false;
+  const req=++busReq;
+  const v=document.getElementById('busView');
+  v.innerHTML=busLoading(`載入 ${esc(r.name)} 路線⋯`);
+  window.scrollTo({top:0,behavior:'smooth'});
+  try{await busMrtPos()}catch(e){}
+  let st;
+  try{st=await busLoadStatic(r)}catch(e){if(req===busReq)v.innerHTML=busMsg(`載入路線失敗：${esc(e.message)}`,`busOpenRoute('${esc(uid)}',${dir})`);return}
+  if(req!==busReq) return;
+  bus.data=st;
+  if(!st.dirs[bus.dir]) bus.dir=+Object.keys(st.dirs)[0];
+  busRenderRouteShell();
+  await busRefreshRoute();
+}
+function busBack(){bus.view='nearby';bus.route=null;document.getElementById('busShell').classList.remove('in-route');busOpenNearby()}
+async function busLoadStatic(r){
+  const p=`${busPath(r.city)}/${encodeURIComponent(r.name)}`;
+  const sor=await cfetch(`${BUS_BASE}/StopOfRoute/${p}?$format=JSON`,864e5);
+  let shape=[];try{shape=await cfetch(`${BUS_BASE}/Shape/${p}?$format=JSON`,864e5)}catch(e){}
+  const dirs={};
+  (Array.isArray(sor)?sor:[]).filter(x=>x.RouteUID===r.uid).forEach(x=>{
+    const d=x.Direction??0,stops=(x.Stops||[]).map(s=>({uid:s.StopUID,name:s.StopName?.Zh_tw||'',seq:s.StopSequence,lat:+s.StopPosition?.PositionLat,lon:+s.StopPosition?.PositionLon})).sort((a,b)=>a.seq-b.seq);
+    if(!dirs[d]||stops.length>dirs[d].stops.length) dirs[d]={stops};
+  });
+  if(!Object.keys(dirs).length) throw new Error('TDX 沒有這條路線的站序資料');
+  Object.entries(dirs).forEach(([d,o])=>{
+    const sh=(Array.isArray(shape)?shape:[]).filter(x=>x.RouteUID===r.uid&&(x.Direction==null||x.Direction==d))[0];
+    o.line=sh?parseWKT(sh.Geometry):[];
+    if(o.line.length<2) o.line=o.stops.filter(s=>isFinite(s.lat)).map(s=>[s.lat,s.lon]);
+    // 每一站附近的機捷站
+    o.stops.forEach(s=>{
+      if(!busMrt||!isFinite(s.lat)) return;
+      let best=null;STATIONS.forEach(m=>{const pp=mrtAt(m.c);if(!pp)return;const dd=geoDist(s.lat,s.lon,pp.lat,pp.lon);if(dd<=BUS_LINK&&(!best||dd<best.d))best={c:m.c,d:dd}});
+      s.mrt=best;
+    });
+  });
+  return {dirs};
+}
+function parseWKT(w){
+  if(!w) return [];
+  const nums=String(w).replace(/^[A-Z]+\s*/i,'').match(/-?\d+(\.\d+)?\s+-?\d+(\.\d+)?/g)||[];
+  return nums.map(p=>{const [lon,lat]=p.trim().split(/\s+/).map(Number);return [lat,lon]}).filter(p=>isFinite(p[0])&&isFinite(p[1]));
+}
+async function busLoadLive(r){
+  const p=`${busPath(r.city)}/${encodeURIComponent(r.name)}`;
+  const pick=d=>(Array.isArray(d)?d:[]).filter(x=>x.RouteUID===r.uid);
+  let eta=[],pos=[],near=[];
+  try{eta=pick(await cfetch(`${BUS_BASE}/EstimatedTimeOfArrival/${p}?$format=JSON`,15000))}catch(e){}
+  try{pos=pick(await cfetch(`${BUS_BASE}/RealTimeByFrequency/${p}?$format=JSON`,15000))}catch(e){}
+  try{near=pick(await cfetch(`${BUS_BASE}/RealTimeNearStop/${p}?$format=JSON`,15000))}catch(e){}
+  return {eta,pos,near,t:Date.now()};
+}
+function busSetDir(d){bus.dir=d;bus.focus=null;busRenderRouteShell();busRefreshRoute(true)}
+function busSetMrtDir(t){bus.mrtDir=t;busRenderLive()}
+function busRenderRouteShell(){
+  const r=bus.route,st=bus.data,v=document.getElementById('busView');if(!r||!st||!v) return;
+  const dirs=Object.keys(st.dirs).map(Number);
+  v.innerHTML=`
+    <button class="br-back" onclick="busBack()">‹ 附近公車</button>
+    <div class="br-hd">
+      <span class="rb big${r.city==='InterCity'?' ic':''}">${esc(r.name)}</span>
+      <div class="br-ti"><div class="br-nm">往 ${esc(busDest(r,bus.dir)||'—')}</div><div class="br-sub">${esc(r.from)} ⇄ ${esc(r.to)}・${r.city==='InterCity'?'公路客運':'桃園市公車'}</div></div>
+    </div>
+    <div class="br-ctl">
+      ${dirs.length>1?`<div class="bs-seg">${dirs.map(d=>`<button class="${d===bus.dir?'act':''}" onclick="busSetDir(${d})">往 ${esc(busDest(r,d)||(d?'返程':'去程'))}</button>`).join('')}</div>`:'<span></span>'}
+      <div class="br-live"><i class="live-dot"></i><span id="brLive">更新中⋯</span></div>
+    </div>
+    <div class="br-grid">
+      <div class="br-mapw"><div id="busMap"></div></div>
+      <div class="br-side"><div id="brXfer"></div><div class="bl" id="brList"></div></div>
+    </div>`;
+  busDrawMap();
+}
+async function busRefreshRoute(){
+  const r=bus.route;if(!r||bus.view!=='route') return;
+  const req=busReq;
+  const live=await busLoadLive(r);
+  if(req!==busReq||bus.view!=='route') return;
+  bus.live=live;
+  busRenderLive();
+}
+function busRenderLive(){
+  const r=bus.route,o=bus.data?.dirs[bus.dir],L0=bus.live;if(!r||!o||!L0) return;
+  const etaBy={};L0.eta.filter(e=>(e.Direction??0)===bus.dir).forEach(e=>{const k=e.StopUID;if(!etaBy[k]||(e.EstimateTime??1e9)<(etaBy[k].EstimateTime??1e9))etaBy[k]=e});
+  const nearBy={};L0.near.filter(x=>(x.Direction??0)===bus.dir).forEach(x=>(nearBy[x.StopUID]=nearBy[x.StopUID]||[]).push(x));
+  const pos=L0.pos.filter(x=>(x.Direction??0)===bus.dir&&x.BusPosition);
+  const plates=new Set([...pos.map(x=>x.PlateNumb),...Object.values(nearBy).flat().map(x=>x.PlateNumb)]);
+  const upd=new Date(L0.t);
+  const lv=document.getElementById('brLive');
+  if(lv) lv.textContent=`${plates.size?`${plates.size} 輛行駛中`:'目前沒有車輛位置'}・${String(upd.getHours()).padStart(2,'0')}:${String(upd.getMinutes()).padStart(2,'0')}:${String(upd.getSeconds()).padStart(2,'0')} 更新`;
+  // 站序
+  const list=document.getElementById('brList');
+  if(list) list.innerHTML=o.stops.map((s,i)=>{
+    const e=etaOf(etaBy[s.uid]),here=nearBy[s.uid]||[];
+    const tags=[];
+    if(s.mrt) tags.push(`<span class="mtag">${s.mrt.c} ${esc(stnName(s.mrt.c))}・步行 ${walkMin(s.mrt.d)} 分</span>`);
+    here.forEach(x=>tags.push(`<span class="btag">${SVG_BUS}${esc(x.PlateNumb||'')}${x.A2EventType===1?' 進站':x.A2EventType===0?' 離站':''}</span>`));
+    return `<div class="bl-s${here.length?' has':''}${bus.focus===s.uid?' focus':''}" id="bls-${esc(s.uid)}">
+      <i class="bl-dot"></i>
+      <div class="bl-m"><div class="bl-n"><span class="bl-q">${i+1}</span>${esc(s.name)}</div>${tags.length?`<div class="bl-tags">${tags.join('')}</div>`:''}</div>
+      <div class="eta ${e.cls}">${e.txt}</div>
+      ${busBellBtn(r.uid,bus.dir,s.uid,s.name)}
+    </div>`;
+  }).join('');
+  if(bus.focus&&!bus._scrolled){bus._scrolled=true;const el=document.getElementById('bls-'+bus.focus);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'center'}),350)}
+  // 銜接機捷
+  const xf=document.getElementById('brXfer');
+  if(xf){
+    const pairs=[];
+    o.stops.forEach((s,i)=>{if(!s.mrt)return;const p=pairs.find(p=>p.mrt.c===s.mrt.c);if(!p)pairs.push({s,i,mrt:s.mrt});else if(s.mrt.d<p.mrt.d){p.s=s;p.i=i;p.mrt=s.mrt}});
+    xf.innerHTML=pairs.length?busXferHTML(pairs,etaBy):'';
+  }
+  busDrawBuses(pos);
+}
+function busXferHTML(pairs,etaBy){
+  const now=nowM();
+  const tw=['A1','A22'];
+  if(!tw.includes(bus.mrtDir)) bus.mrtDir='A1';
+  return `<div class="bx">
+    <div class="bx-hd"><span class="bx-ti">銜接機捷</span><div class="bs-seg sm">${tw.map(t=>`<button class="${bus.mrtDir===t?'act':''}" onclick="busSetMrtDir('${t}')">${MRT_TOWARD[t]}</button>`).join('')}</div></div>
+    ${pairs.map(p=>{
+      const walk=walkMin(p.mrt.d),code=p.mrt.c,nSt=(bus.data?.dirs[bus.dir]?.stops.length||0);
+      const canAlight=p.i>0,canBoard=p.i<nSt-1;
+      const toward=mrtTowards(code).includes(bus.mrtDir)?bus.mrtDir:mrtTowards(code)[0];
+      const times=canAlight?etaTimes(etaBy[p.s.uid]).filter(t=>t.abs>=now-0.5).slice(0,2):[];
+      const rows=times.map(t=>{
+        const ready=t.abs+walk,tr=busNextMrt(code,toward,ready);
+        if(!tr) return `<div class="bx-r"><span class="bx-t">${hm(t.abs)} 下車</span><span class="bx-a">→</span><span class="bx-m">今天沒有${MRT_TOWARD[toward]}的機捷了</span></div>`;
+        const w=Math.round(tr.dep-ready);
+        return `<div class="bx-r"><span class="bx-t">${hm(t.abs)} <small>下車</small></span><span class="bx-a">→</span><span class="bx-m">${hm(tr.dep)} <small>${tr.t==='e'?'直達車':'普通車'}</small></span><span class="wchip ${waitCls(w)}">等 ${w} 分</span></div>`;
+      }).join('');
+      // 反向：從機捷出站到這站上車（這一站開往下游的車）
+      const back=canBoard?etaTimes(etaBy[p.s.uid]).find(t=>t.abs>=now+walk):null;
+      return `<div class="bx-p">
+        <div class="bx-rt">${canAlight?`在 <b>${esc(p.s.name)}</b> 下車 → 步行 ${walk} 分 → <span class="mtag">${code} ${esc(stnName(code))}</span>${toward!==bus.mrtDir?`<span class="bx-dir">${MRT_TOWARD[toward]}</span>`:''}`:`<span class="mtag">${code} ${esc(stnName(code))}</span> 出站 → 步行 ${walk} 分 → 在 <b>${esc(p.s.name)}</b> 上車（起點站）`}</div>
+        ${canAlight?(rows||'<div class="bx-none">這一站目前沒有公車即時到站資料</div>'):''}
+        ${canBoard&&!back&&!canAlight?`<div class="bx-back">${etaTimes(etaBy[p.s.uid]).length?'最近一班從機捷出站趕不上，下一班還沒有即時資料':'目前沒有即時發車資料'}</div>`:''}
+        ${back?`<div class="bx-back">從機捷 ${code} 出站來這裡上車：下一班 ${hm(back.abs)}，現在出站要<b class="${waitCls(Math.round(back.abs-now-walk))}">等 ${Math.round(back.abs-now-walk)} 分</b></div>`:''}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+// ---- 地圖（Leaflet，第一次用到才載入）----
+let leafletP=null;
+function loadLeaflet(){
+  if(window.L) return Promise.resolve();
+  if(leafletP) return leafletP;
+  leafletP=new Promise((res,rej)=>{
+    const css=document.createElement('link');css.rel='stylesheet';css.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(css);
+    const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    s.onload=()=>res();s.onerror=()=>{leafletP=null;rej(new Error('地圖元件載入失敗'))};document.head.appendChild(s);
+  });
+  return leafletP;
+}
+async function busDrawMap(){
+  const el=document.getElementById('busMap');if(!el) return;
+  const o=bus.data?.dirs[bus.dir];if(!o) return;
+  try{await loadLeaflet()}catch(e){el.innerHTML='<div class="map-err">地圖需要網路才能顯示</div>';return}
+  if(!document.getElementById('busMap')) return;
+  if(bus.map){bus.map.remove();bus.map=null}
+  const m=L.map(el,{zoomControl:false,attributionControl:true,tap:true});
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:19,subdomains:'abcd',attribution:'© OpenStreetMap © CARTO'}).addTo(m);
+  L.control.zoom({position:'bottomright'}).addTo(m);
+  const line=L.polyline(o.line,{color:'#3FD0A6',weight:5,opacity:.9,lineJoin:'round'}).addTo(m);
+  o.stops.forEach(s=>{
+    if(!isFinite(s.lat)) return;
+    const f=bus.focus===s.uid;
+    L.circleMarker([s.lat,s.lon],{radius:f?8:4,color:f?'#E8B898':'#3FD0A6',weight:f?3:2,fillColor:f?'#D4956B':'#0C0C0E',fillOpacity:1}).bindTooltip(s.name,{direction:'top',offset:[0,-6]}).addTo(m);
+  });
+  const seen=new Set();
+  o.stops.forEach(s=>{if(!s.mrt||seen.has(s.mrt.c))return;seen.add(s.mrt.c);const p=mrtAt(s.mrt.c);if(!p)return;
+    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'mm-w',html:`<div class="mm">${s.mrt.c}<span>${esc(stnName(s.mrt.c))}</span></div>`,iconSize:[0,0]}),zIndexOffset:500}).addTo(m)});
+  bus.layers={buses:L.layerGroup().addTo(m)};
+  bus.map=m;
+  try{m.fitBounds(line.getBounds(),{padding:[28,28]})}catch(e){m.setView([24.99,121.3],12)}
+  if(bus.focus){const s=o.stops.find(s=>s.uid===bus.focus);if(s&&isFinite(s.lat))m.setView([s.lat,s.lon],15)}
+  if(bus.live) busRenderLive();
+}
+function busDrawBuses(pos){
+  if(!bus.map||!bus.layers) return;
+  bus.layers.buses.clearLayers();
+  pos.forEach(x=>{const p=x.BusPosition;if(!p||!p.PositionLat)return;
+    L.marker([p.PositionLat,p.PositionLon],{icon:L.divIcon({className:'bm-w',html:`<div class="bm">${SVG_BUS}<b>${esc(x.PlateNumb||'')}</b></div>`,iconSize:[0,0]}),zIndexOffset:1000}).addTo(bus.layers.buses)});
+}
+
+// ===================================================================
+// 到站提醒
+// ===================================================================
+const busAKey=(uid,dir,stop)=>`${uid}|${dir}|${stop}`;
+function busBellBtn(uid,dir,stop,stopName){
+  const on=busAlerts.some(a=>a.key===busAKey(uid,dir,stop));
+  return `<button class="bell${on?' on':''}" aria-label="到站提醒" onclick="event.stopPropagation();busAlertSheet('${esc(uid)}',${dir},'${esc(stop)}','${esc(String(stopName).replace(/'/g,''))}')">${SVG_BELL}</button>`;
+}
+function busAlertSheet(uid,dir,stop,stopName){
+  const r=busRouteIdx[uid];if(!r) return;
+  const key=busAKey(uid,dir,stop),cur=busAlerts.find(a=>a.key===key);
+  document.getElementById('baTitle').textContent='到站提醒';
+  document.getElementById('baBody').innerHTML=`
+    <div class="ba-rt"><span class="rb${r.city==='InterCity'?' ic':''}">${esc(r.name)}</span><div><div class="ba-d">往 ${esc(busDest(r,dir)||'—')}</div><div class="ba-st">在「${esc(stopName)}」上車／下車</div></div></div>
+    <div class="ba-q">公車預計到站前多久提醒你？</div>
+    <div class="ba-opts">${[2,5,10,15].map(m=>`<button class="${cur&&cur.lead===m?'act':''}" onclick="busSetAlert('${esc(uid)}',${dir},'${esc(stop)}','${esc(stopName)}',${m})"><b>${m}</b>分鐘前</button>`).join('')}</div>
+    ${cur?`<button class="ba-cancel" onclick="busRemoveAlert('${key}')">取消這個提醒</button>`:''}
+    <div class="ba-note">提醒時會響鈴並跳出通知。APP 需要保持開啟；從主畫面圖示開啟的 iPhone 可以收到系統通知。</div>`;
+  document.getElementById('baOv').classList.add('show');
+}
+function closeBusAlert(e){if(e&&e.target!==document.getElementById('baOv'))return;document.getElementById('baOv').classList.remove('show')}
+function busUnlockAudio(){
+  try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!busAudio)busAudio=new AC();if(busAudio.state==='suspended')busAudio.resume()}catch(e){}
+}
+function busSetAlert(uid,dir,stop,stopName,lead){
+  const r=busRouteIdx[uid];if(!r) return;
+  busUnlockAudio();
+  try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}
+  const key=busAKey(uid,dir,stop);
+  busAlerts=busAlerts.filter(a=>a.key!==key);
+  busAlerts.push({key,uid,dir,stop,stopName,lead,name:r.name,city:r.city,dest:busDest(r,dir),eta:null,status:''});
+  document.getElementById('baOv').classList.remove('show');
+  toast(`已設定：${r.name} 到站前 ${lead} 分鐘提醒`);
+  busEnsurePoll();busAfterAlertChange();
+}
+function busRemoveAlert(key){
+  busAlerts=busAlerts.filter(a=>a.key!==key);
+  document.getElementById('baOv').classList.remove('show');
+  busEnsurePoll();busAfterAlertChange();
+}
+function busAfterAlertChange(){
+  busRenderAlerts();
+  const b=document.getElementById('busBadge');if(b){b.textContent=busAlerts.length;b.style.display=busAlerts.length?'':'none'}
+  if(currentTab==='bus'){bus.view==='route'?busRenderLive():busRenderNearby()}
+}
+function busRenderAlerts(){
+  const el=document.getElementById('busAlertsBar');if(!el) return;
+  el.innerHTML=busAlerts.map(a=>`<div class="ba">
+    <span class="ba-ic">${SVG_BELL}</span>
+    <div class="ba-m" onclick="busOpenRoute('${esc(a.uid)}',${a.dir},'${esc(a.stop)}')"><div class="ba-t">${esc(a.name)} 往 ${esc(a.dest||'—')}</div><div class="ba-s">${esc(a.stopName)}・到站前 ${a.lead} 分鐘提醒</div></div>
+    <div class="ba-eta">${a.eta!=null?`${Math.max(0,Math.floor(a.eta))}<small>分</small>`:esc(a.status||'⋯')}</div>
+    <button class="ba-x" aria-label="取消提醒" onclick="busRemoveAlert('${esc(a.key)}')">✕</button>
+  </div>`).join('');
+}
+function busEnsurePoll(){
+  if(busAlerts.length&&!busAlertTimer){busAlertTimer=setInterval(busPollAlerts,20000);busPollAlerts()}
+  if(!busAlerts.length&&busAlertTimer){clearInterval(busAlertTimer);busAlertTimer=null}
+}
+async function busPollAlerts(){
+  const byRoute={};busAlerts.forEach(a=>(byRoute[a.uid]=byRoute[a.uid]||[]).push(a));
+  for(const [uid,list] of Object.entries(byRoute)){
+    const r=busRouteIdx[uid];if(!r) continue;
+    let eta=[];
+    try{eta=(await cfetch(`${BUS_BASE}/EstimatedTimeOfArrival/${busPath(r.city)}/${encodeURIComponent(r.name)}?$format=JSON`,15000)).filter(e=>e.RouteUID===uid)}catch(e){continue}
+    list.forEach(a=>{
+      const rec=eta.filter(e=>(e.Direction??0)===a.dir&&e.StopUID===a.stop).sort((x,y)=>(x.EstimateTime??1e9)-(y.EstimateTime??1e9))[0];
+      const e=etaOf(rec);
+      a.eta=e.min??null;a.status=e.min==null?String(e.txt).replace(/<[^>]+>/g,''):'';
+      if(e.min!=null&&e.min<=a.lead) busFire(a);
+    });
+  }
+  busRenderAlerts();
+}
+function busFire(a){
+  busAlerts=busAlerts.filter(x=>x.key!==a.key);
+  const when=a.eta<=1?'即將進站':`約 ${Math.ceil(a.eta)} 分鐘到站`;
+  const el=document.getElementById('busAlarm');
+  el.innerHTML=`<div class="bal-ic">${SVG_BUS}</div><div class="bal-m"><div class="bal-t">${esc(a.name)} 往 ${esc(a.dest||'—')}</div><div class="bal-s">${esc(a.stopName)}・${when}</div></div><button class="bal-ok" onclick="document.getElementById('busAlarm').classList.remove('show')">知道了</button>`;
+  el.classList.add('show');
+  busChime();
+  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+  try{if('Notification' in window&&Notification.permission==='granted')new Notification('公車快到站了',{body:`${a.name} 往 ${a.dest}\n${a.stopName}・${when}`,tag:a.key})}catch(e){}
+  busEnsurePoll();busAfterAlertChange();
+}
+function busChime(){
+  try{
+    busUnlockAudio();const c=busAudio;if(!c) return;
+    const t0=c.currentTime;
+    [0,0.28,0.56,1.2,1.48,1.76].forEach((t,i)=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.value=i%3===2?1318:i%3===1?1046:880;
+      g.gain.setValueAtTime(0.0001,t0+t);g.gain.exponentialRampToValueAtTime(0.35,t0+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+t+0.26);
+      o.connect(g).connect(c.destination);o.start(t0+t);o.stop(t0+t+0.28);
+    });
+  }catch(e){}
+}
+
 // Init
 async function init(){
   loadF();renderF();upUI();updateClock();renderDateStrip();
@@ -2572,6 +3331,7 @@ async function init(){
   if(creds.id&&creds.secret){
     await connectTDX();
     if(wantHome) goHome();
+    else if(/#bus\b/.test(location.hash)) tabAction('bus');
   } else {
     document.getElementById('heroStat').className='hero-status offline';
   }
