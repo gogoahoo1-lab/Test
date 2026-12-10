@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.09g">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.10a">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -812,6 +812,22 @@ header.top .stat{display:none !important}
   header.top{padding-bottom:6px}
 }
 @media print{ .tabbar,.cdbanner,.uptoast{display:none !important} }
+/* v2026.12.10a：空位查詢載客率橫條 */
+.sx-lf{grid-column:1/-1;margin-top:7px;min-width:96px;text-align:center}
+.sx-lf i{display:block;height:6px;border-radius:999px;background:rgba(20,24,32,.08);overflow:hidden;box-shadow:inset 0 0 0 .5px rgba(20,24,32,.06)}
+.sx-lf i span{display:block;height:100%;border-radius:999px;background:#2E9E6A;transition:width .5s cubic-bezier(.3,1,.4,1)}
+.sx-lf.m i span{background:#D99A2B}
+.sx-lf.h i span{background:#E07A2E}
+.sx-lf.x i span{background:#C9473C}
+.sx-lf small{display:block;margin-top:4px;font-size:11px;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.sx-lf.x small{color:#C9473C}
+html[data-mode="dark"] .sx-lf i{background:rgba(255,255,255,.1);box-shadow:none}
+html[data-mode="dark"] .sx-lf i span{background:#3FBF85}
+html[data-mode="dark"] .sx-lf.m i span{background:#E2B04A}
+html[data-mode="dark"] .sx-lf.h i span{background:#EE8C45}
+html[data-mode="dark"] .sx-lf.x i span{background:#E5635A}
+html[data-mode="dark"] .sx-lf.x small{color:#F08A82}
+
 /* v2026.12.09g：內部分機改為「9830-2526/2528」連續呈現 */
 .ccard.cin .inrow{grid-template-columns:78px 1fr;padding:11px 17px}
 #contactsIn .ccard.cin .ix{display:block;min-width:0}
@@ -1398,7 +1414,7 @@ html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.09g：JX 內部單位分機改為「9830-2526/2528」連續呈現，每個分機仍可點撥｜2026.12.09f：聯絡電話頁 JX 內部單位移到最上方，內部單位與台灣區備降站改為可收摺（記住開合狀態）｜2026.12.09e：「備降聯絡」改名「聯絡電話」（底部頁籤「聯絡」），新增 JX 內部單位聯絡表（TAP／OCC／FOD／CCD，分機可直接點撥）｜2026.12.09d：依「APP編輯各站操作限制表」更新各站資料（移除無資料的 DFW、IAD，共 40 站；NGO 免稅品狀態全形 Ｖ 修正）｜2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.09g</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.10a：空位查詢每班的合計空位／TTL 訂位下方新增載客率橫條（依載客率變色，超過 100% 為超賣）｜2026.12.09g：JX 內部單位分機改為「9830-2526/2528」連續呈現，每個分機仍可點撥｜2026.12.09f：聯絡電話頁 JX 內部單位移到最上方，內部單位與台灣區備降站改為可收摺（記住開合狀態）｜2026.12.09e：「備降聯絡」改名「聯絡電話」（底部頁籤「聯絡」），新增 JX 內部單位聯絡表（TAP／OCC／FOD／CCD，分機可直接點撥）｜2026.12.09d：依「APP編輯各站操作限制表」更新各站資料（移除無資料的 DFW、IAD，共 40 站；NGO 免稅品狀態全形 Ｖ 修正）｜2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.10a</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -5652,6 +5668,13 @@ renderList(); renderDetail(); window.scrollTo({top:0});
       var gu = g.filter(isUS);
       var sum = gu.length ? '<div class="sx-sum">美國線 ' + gu.length + " 班：商務 <b>" + gu.reduce(function(a, r){ return a + pos(r.rem[1]); }, 0) +
         "</b>・豪經 <b>" + gu.reduce(function(a, r){ return a + pos(r.rem[2]); }, 0) + "</b>・經濟 <b>" + gu.reduce(function(a, r){ return a + pos(r.rem[3]); }, 0) + "</b></div>" : "";
+      /* v2026.12.10a：載客率橫條（訂位／座位數；超過 100% 表示超賣） */
+      var lfBar = function(b, c){
+        if(!c || b == null || isNaN(b)) return "";
+        var lf = Math.round(b / c * 100), w = Math.max(0, Math.min(100, lf));
+        var k = lf >= 100 ? "x" : lf >= 90 ? "h" : lf >= 75 ? "m" : "l";
+        return '<div class="sx-lf ' + k + '" title="載客率 ' + lf + '%（' + b + '／' + c + ' 座）"><i><span style="width:' + w + '%"></span></i><small>載客 ' + lf + "%</small></div>";
+      };
       return '<div class="sx-day"><h3>' + dayLabel(k) + " <small>" + (q.length ? "搜尋結果" : S.dir === "in" ? "依抵台日期・外站出發時間為當地時間" : "台灣出發") + " " + g.length + " 班</small></h3>" + sum +
         '<div class="sx-list">' + g.map(function(r){
           /* 合計空位＝各艙空位加總，再扣掉超賣數（超賣艙等的負數直接相減） */
@@ -5669,7 +5692,7 @@ renderList(); renderDetail(); window.scrollTo({top:0});
             '<div class="sx-ac">' + esc(TYPE_NAME[r.type] || r.type) + (r.noCap ? ' <span style="color:var(--no)">未設配置</span>' : "") + ' <span class="reg">' + esc(r.reg) + "</span>" + links(r) + xferCell(r) + "</div>" +
             '<div class="sx-cls">' + [0,1,2,3].map(function(i){ return cell(r, i); }).join("") + "</div>" +
             '<div class="sx-tot' + (hasB ? " two" : "") + '"><div><u>合計空位</u><b' + (tot < 0 ? ' style="color:var(--no)"' : "") + '>' + tot + "</b>" + (ov ? "<em>已扣超賣 " + ovn + "</em>" : "") + "</div>" +
-              (hasB ? '<div class="bk"><u>TTL 訂位</u><b>' + bk + "</b>" + (cp && !r.noCap ? "<small>/ " + cp + " 座</small>" : "") + "</div>" : "") + "</div>" +
+              (hasB ? '<div class="bk"><u>TTL 訂位</u><b>' + bk + "</b>" + (cp && !r.noCap ? "<small>/ " + cp + " 座</small>" : "") + "</div>" : "") + lfBar(hasB ? bk : cp - tot, r.noCap ? 0 : cp) + "</div>" +
           "</div>";
         }).join("") + "</div></div>";
     }).join("") || '<div class="sx-empty">沒有符合條件的航班。</div>';
@@ -6703,7 +6726,7 @@ const I18N = (()=>{
     "已複製，可直接貼到 LINE／Email":"Copied — paste into LINE / Email","重新讀取":"Reload","更新頻率":"Update frequency",
     "AMP值班台":"AMP Duty Desk","值班台":"Duty Desk","機場即時資料":"Airport live data","讀取中":"Loading","・讀取中":" · loading",
     "台灣出發":"From Taiwan","外站回台":"To Taiwan","美國線":"US routes","航班數":"Flights","超賣班次":"Oversold flights",
-    "經濟艙緊張（":"Y tight (","含超賣艙等":"incl. oversold","已扣超賣":"oversold deducted","總空位（已扣超賣）":"Total avail. (net of oversold)","合計空位":"Total avail.","TTL 訂位":"TTL booked","出發地區":"Origin region","目的地區域":"Destination region",
+    "經濟艙緊張（":"Y tight (","含超賣艙等":"incl. oversold","已扣超賣":"oversold deducted","總空位（已扣超賣）":"Total avail. (net of oversold)","合計空位":"Total avail.","TTL 訂位":"TTL booked","載客":"LF","出發地區":"Origin region","目的地區域":"Destination region",
     "出發場站":"Origin station","目的地站":"Destination","起飛 ETD（自動串接）":"ETD (auto)","起飛 ETD":"ETD","起飛 ETD（當地）":"ETD (local)",
     "抵達 ETA（當地）":"ETA (local)","時差（小時）":"Time diff (h)","抵達→靠檔":"Arrival→on-block","＋ 增加下一個場站":"+ Add next station",
     "供續飛下一站":"for continuing to next station","可再起飛":"Ready to depart","再起飛":"Re-dep","回自動":"Auto","待填時間":"Time pending",
