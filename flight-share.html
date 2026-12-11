@@ -610,6 +610,11 @@ ul.doc li{margin:6px 0}
 .hmap-cyber .hmap-icon.gnd .hmap-lbl{color:#E3B66A!important;filter:none;opacity:.92;text-shadow:0 0 4px rgba(227,182,106,.55),0 0 2px #000}
 .hmap-cyber .hmap-icon.gnd.taxi .hmap-lbl{color:#FFD37E!important;opacity:1}
 .hmap-cyber .hmap-gndtag{background:transparent;color:inherit;border:1px solid currentColor;font-family:inherit;letter-spacing:.06em}
+.hmap-gcl{display:flex!important;align-items:center;justify-content:center;white-space:nowrap;font:600 11px/1 system-ui,sans-serif;color:#fff;background:#a08660;border:1.5px solid #fff;border-radius:999px;box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer}
+.hmap-gcl b{margin:0 2px;font-size:12px}
+.hmap-dark .hmap-gcl{background:#8a7350;border-color:#d9bd8f}
+.hmap-cyber .hmap-gcl{background:rgba(2,8,16,.85);color:#E3B66A;border:1px solid #E3B66A;box-shadow:0 0 8px rgba(227,182,106,.45);font-family:"Share Tech Mono",ui-monospace,Consolas,monospace}
+.hmap-cyber .hmap-lead{stroke:#E3B66A;filter:drop-shadow(0 0 2px rgba(227,182,106,.7))}
 .hmap-cyber .hlv.gnd{background:rgba(227,182,106,.14);color:#F0C982;border:1px solid rgba(227,182,106,.45)}
 
 .leaflet-control-layers label{margin:3px 0}
@@ -4375,6 +4380,7 @@ function holdRender(){
   var inScope = all.filter(function(tr){ return holdPassAirline(tr, cfg); });
   var global = holdIsGlobal(cfg);
   // 地面航機（ADS-B 回報在地面）：不列入盤旋判斷與表格，只在地圖／雷達以沙褐色顯示
+  inScope = holdDedupe(inScope);   // 同一架被收成兩筆航跡（不同位址回報同一班）：只留最新一筆
   var gndAll = inScope.filter(function(tr){ return tr.onGround && tr.lat != null; });
   var gndShow = holdShowGnd() ? gndAll : [];
   if(global) inScope = inScope.filter(function(tr){ return !tr.onGround; });
@@ -4910,6 +4916,76 @@ function holdGndIcon(tr){
     html: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" style="transform:rotate(' + rot + 'deg)">' +
       '<path d="M12 2c.8 0 1.3.7 1.3 1.6v5.6l7.7 4.6v2l-7.7-2.3v4.6l2.2 1.7v1.6L12 20.5l-3.5 1v-1.6l2.2-1.7v-4.6L3 15.8v-2l7.7-4.6V3.6C10.7 2.7 11.2 2 12 2z" fill="' + GND_COL + '" stroke="#fff" stroke-width="1"/></svg>' +
       '<span class="hmap-lbl" style="color:' + GND_COL + '">' + label + (tr.type ? ' <b class="hmap-type">' + esc(tr.type) + "</b>" : "") + (rt ? "<i>" + esc(rt) + "</i>" : "") + "</span>"
+  });
+}
+/* 同航班號（或呼號）、相距 5 浬內的多筆航跡視為同一架，保留最後收到訊號的那筆 */
+function holdDedupe(list){
+  var by = {}, out = [];
+  list.forEach(function(t){
+    var k = twFnoNorm(t.fno || holdFlightNo(t.cs)) || String(t.cs || "").trim().toUpperCase();
+    if(!k || t.lat == null){ out.push(t); return; }
+    var arr = by[k] || (by[k] = []);
+    var i = -1;
+    for(var n = 0; n < arr.length; n++){ if(nm(arr[n].lat, arr[n].lon, t.lat, t.lon) < 5){ i = n; break; } }
+    if(i < 0){ arr.push(t); out.push(t); return; }
+    if((t.seen || 0) > (arr[i].seen || 0)){ out[out.indexOf(arr[i])] = t; arr[i] = t; }
+  });
+  return out;
+}
+/* 地面航機避免重疊：依實際圖示＋標籤大小檢查，疊到就往上下錯開，並以細虛線連回真實位置 */
+function holdGndDeclutter(){
+  var map = HMAP.map; if(!map || !HMAP.markers) return;
+  if(!HMAP.leadLayer) HMAP.leadLayer = L.layerGroup().addTo(map);
+  HMAP.leadLayer.clearLayers();
+  var lo = map.getContainer().classList.contains("hmap-z-lo"), boxes = [], gnd = [];
+  function box(mk, p){
+    var el = mk.getElement && mk.getElement(), w = 20, h = 20, lw = 0;
+    if(el){ w = el.offsetWidth || 20; h = el.offsetHeight || 20; var lb = el.querySelector(".hmap-lbl"); if(lb && lb.offsetParent !== null) lw = lb.offsetWidth + 4; }
+    var hh = Math.max(h, lw ? 26 : h) / 2;
+    return { x1: p.x - w/2 - 2, x2: p.x + w/2 + lw + 2, y1: p.y - hh - 1, y2: p.y + hh + 1 };
+  }
+  function hit(b){ return boxes.some(function(o){ return b.x1 < o.x2 && b.x2 > o.x1 && b.y1 < o.y2 && b.y2 > o.y1; }); }
+  Object.keys(HMAP.markers).forEach(function(k){
+    var mk = HMAP.markers[k];
+    if(mk._gnd && mk._trueLL){ mk.setLatLng(mk._trueLL); var e0 = mk.getElement && mk.getElement(); if(e0) e0.style.display = ""; gnd.push(mk); }
+    else boxes.push(box(mk, map.latLngToContainerPoint(mk.getLatLng())));   // 空中航機位置固定，當作障礙物
+  });
+  // 地圖縮小（標籤隱藏）時：擠在一起的地面航機收成「地面 N 架」徽章，點一下放大到該處，避免排成一長條誤導位置
+  if(lo){
+    var used = {};
+    gnd.forEach(function(mk, i){
+      if(used[i]) return;
+      var p = map.latLngToContainerPoint(mk._trueLL), grp = [i];
+      gnd.forEach(function(m2, j){ if(j > i && !used[j]){ var q = map.latLngToContainerPoint(m2._trueLL); if(Math.abs(q.x - p.x) < 26 && Math.abs(q.y - p.y) < 26) grp.push(j); } });
+      if(grp.length < 2) return;
+      var la = 0, lo2 = 0;
+      grp.forEach(function(j){ used[j] = 1; la += gnd[j]._trueLL[0]; lo2 += gnd[j]._trueLL[1]; var e1 = gnd[j].getElement && gnd[j].getElement(); if(e1) e1.style.display = "none"; });
+      var c = [la / grp.length, lo2 / grp.length];
+      L.marker(c, { icon: L.divIcon({ className: "hmap-gcl", iconSize: [64, 22], iconAnchor: [32, 11], html: "地面 <b>" + grp.length + "</b> 架" }), zIndexOffset: -700, title: "點一下放大查看各架" })
+        .on("click", function(){ map.setView(c, Math.max(map.getZoom() + 3, 12)); }).addTo(HMAP.leadLayer);
+    });
+    gnd = gnd.filter(function(m, i){ return !used[i]; });
+  }
+  // 由北往南、由西往東依序擺放，結果穩定不會每次跳動
+  gnd.sort(function(a,b){ return b._trueLL[0] - a._trueLL[0] || a._trueLL[1] - b._trueLL[1]; });
+  var steps = [[0,0]];
+  for(var i = 1; i <= 8; i++){ steps.push([0, -i*24]); steps.push([0, i*24]); }
+  for(var j = 1; j <= 4; j++){ steps.push([j*40, -j*12]); steps.push([-j*40, j*12]); }
+  gnd.forEach(function(mk){
+    var p0 = map.latLngToContainerPoint(mk._trueLL), b0 = box(mk, p0), pick = null;
+    for(var s = 0; s < steps.length; s++){
+      var dx = steps[s][0], dy = steps[s][1];
+      var b = { x1: b0.x1 + dx, x2: b0.x2 + dx, y1: b0.y1 + dy, y2: b0.y2 + dy };
+      if(!hit(b)){ pick = { dx: dx, dy: dy, b: b }; break; }
+    }
+    if(!pick) pick = { dx: 0, dy: 0, b: b0 };   // 真的擠不下就留在原位
+    boxes.push(pick.b);
+    if(pick.dx || pick.dy){
+      var ll = map.containerPointToLatLng(L.point(p0.x + pick.dx, p0.y + pick.dy));
+      mk.setLatLng(ll);
+      L.polyline([mk._trueLL, ll], { className: "hmap-lead", color: GND_COL, weight: 1, opacity: .8, dashArray: "2 3", interactive: false }).addTo(HMAP.leadLayer);
+      L.circleMarker(mk._trueLL, { className: "hmap-lead", radius: 2, color: GND_COL, weight: 1, fillColor: GND_COL, fillOpacity: 1, interactive: false }).addTo(HMAP.leadLayer);
+    }
   });
 }
 function holdShowGnd(){ try{ return localStorage.getItem("holdShowGnd") !== "0"; }catch(e){ return true; } }
@@ -6098,6 +6174,7 @@ function holdDrawMap(cfg, list, estList, gndList){
         mk.setPopupContent(holdPopupHtml(tr));
       }
       mk._hHtml = html;
+      mk._gnd = !!tr.onGround; mk._trueLL = tr.onGround ? ll : null;
       // 平滑移動：記錄定位時間、速度與航向，由動畫迴圈往前推算
       mk._base = moving && tr.gs > 60 && tr.trk != null && !tr.holding
         ? { lat: tr.lat, lon: tr.lon, t: tr.posT || now, gs: tr.gs, trk: tr.trk } : null;
@@ -6116,7 +6193,7 @@ function holdDrawMap(cfg, list, estList, gndList){
     // 地面航機：沙褐色、不畫航跡、不做平滑移動，疊在空中航機下方
     if(!HMAP.zoomCls){
       HMAP.zoomCls = function(){ HMAP.map.getContainer().classList.toggle("hmap-z-lo", HMAP.map.getZoom() < 8); };
-      HMAP.map.on("zoomend", HMAP.zoomCls);
+      HMAP.map.on("zoomend", function(){ HMAP.zoomCls(); holdGndDeclutter(); });
     }
     HMAP.zoomCls();
     gndList.forEach(function(tr){ if(tr.lat != null && !keep[tr.hex]) place(tr, -800, false); });
@@ -6131,6 +6208,7 @@ function holdDrawMap(cfg, list, estList, gndList){
       if(!keep[k]){ HMAP.markLayer.removeLayer(HMAP.markers[k]); delete HMAP.markers[k]; }
     });
     holdAnimStart();
+    setTimeout(holdGndDeclutter, 0);   // 等圖示放進地圖、量得到標籤寬度後再錯開
     // 換公司或按「全部顯示」時才自動縮放，其餘保留使用者目前的視角
     var key = cfg.gAl.join(",");
     if(pts.length && HMAP.fitted !== key){
