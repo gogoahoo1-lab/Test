@@ -488,6 +488,9 @@ ul.doc li{margin:6px 0}
 .hmap-icon svg{display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .hmap-lbl{position:absolute;left:100%;top:50%;transform:translate(3px,-50%);font:600 11px/1 system-ui,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .hmap-pop{font-size:12.5px;line-height:1.6}
+.hmap-pop .ac-fix{background:none;border:1px solid currentColor;color:inherit;opacity:.5;border-radius:5px;
+  font-size:10px;line-height:1;padding:1px 4px;cursor:pointer;vertical-align:1px;transition:opacity .15s}
+.hmap-pop .ac-fix:hover{opacity:1}
 .hmap-next{display:block;margin-top:4px;padding:3px 7px;border-radius:7px;background:rgba(47,122,85,.12);color:#2f7a55;font-weight:600}
 .hmap-next.warn{background:rgba(214,158,46,.16);color:#a86b0c}.hmap-next.bad{background:rgba(214,86,86,.15);color:#c0392b}
 .hmap-next.none{background:rgba(120,130,140,.12);color:inherit;font-weight:500;opacity:.85}
@@ -670,6 +673,45 @@ ul.doc li{margin:6px 0}
 .tw-l2 .lv{color:var(--tw-r);font-weight:700;text-shadow:0 0 6px rgba(255,51,85,.5)}
 .tw-l2 .lv.w{color:var(--tw-w);text-shadow:0 0 6px rgba(200,255,0,.5)}
 .tw-row.warn .tw-bar i{background:var(--tw-w);box-shadow:0 0 8px var(--tw-w)}
+
+/* 進場時段膠囊 */
+.tw-bk{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 4px}
+.tw-bkc{position:relative;overflow:hidden;border:1px solid var(--tw-line);border-radius:12px;padding:9px 10px;background:rgba(0,40,60,.3);transition:border-color .15s,background .15s}
+.tw-bkc::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:currentColor;box-shadow:0 0 10px currentColor}
+.tw-bkc:hover{border-color:currentColor;background:rgba(0,60,90,.4)}
+.tw-bkc.k1{color:var(--tw-r)}.tw-bkc.k2{color:var(--tw-w)}.tw-bkc.k3{color:#ff9f43}.tw-bkc.k4{color:var(--tw-dim)}
+.tw-bkc .h{display:flex;align-items:baseline;justify-content:space-between}
+.tw-bkc .w{font:600 10.5px ui-monospace,monospace;color:#bfe9f7;letter-spacing:.5px}
+.tw-bkc .n{font:800 24px/1 ui-monospace,monospace;color:currentColor;text-shadow:0 0 10px currentColor}
+.tw-bkc .n small{font-size:10px;margin-left:2px;opacity:.75;text-shadow:none}
+.tw-bkc .fl{display:flex;flex-wrap:wrap;gap:3px;margin-top:7px}
+.tw-bkc .fl span{font:600 10px ui-monospace,monospace;color:#cfeaf5;background:rgba(0,60,90,.5);border:1px solid rgba(0,240,255,.18);border-radius:5px;padding:1px 4px;transition:background .15s,color .15s}
+.tw-bkc .fl span:hover{background:rgba(0,240,255,.22);color:#fff}
+.tw-bkc .by{margin-top:6px;font:10px ui-monospace,monospace;color:var(--tw-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 延遲出發 */
+.tw-dsum{display:flex;gap:8px;padding:0 12px 6px}
+.tw-dsum div{flex:1;border:1px solid var(--tw-line);border-radius:10px;padding:7px 8px;background:rgba(0,40,60,.3);text-align:center}
+.tw-dsum div .n{font:800 20px/1 ui-monospace,monospace;text-shadow:0 0 10px currentColor}
+.tw-dsum div .t{font:10px ui-monospace,monospace;color:var(--tw-dim);margin-top:4px}
+.tw-dsum .s1{color:var(--tw-r)}.tw-dsum .s2{color:#ff9f43}.tw-dsum .s3{color:var(--tw-w)}
+.tw-dly{margin:0 12px 8px;padding:9px 11px;border-radius:12px;background:rgba(0,40,60,.3);border:1px solid rgba(29,74,99,.7);border-left:3px solid currentColor}
+.tw-dly.d1{color:var(--tw-r)}.tw-dly.d2{color:#ff9f43}.tw-dly.d3{color:var(--tw-w)}
+.tw-dly .r1{display:flex;align-items:center;gap:7px}
+.tw-dly .r1 .f{font:700 13px ui-monospace,monospace;color:#fff}
+.tw-dly .r1 .rt{margin-left:auto;font:600 11.5px ui-monospace,monospace;color:#bfe9f7}
+.tw-dly .r2{margin-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:11px ui-monospace,monospace;color:var(--tw-dim)}
+.tw-dly .r2 s{opacity:.65}.tw-dly .r2 u{text-decoration:none;color:#fff}
+.tw-dly .amt{color:currentColor;font-weight:800;white-space:nowrap;text-shadow:0 0 6px currentColor}
+
+/* 懸停／點按提示 */
+#twTip{position:fixed;z-index:1200;pointer-events:none;opacity:0;transition:opacity .12s;background:rgba(2,18,28,.97);
+  border:1px solid rgba(0,240,255,.35);border-radius:9px;padding:8px 10px;box-shadow:0 8px 26px rgba(0,0,0,.6);max-width:250px}
+#twTip.on{opacity:1}
+#twTip b{display:block;font:700 11.5px ui-monospace,monospace;color:#fff;margin-bottom:4px;letter-spacing:.5px}
+#twTip .row{display:flex;justify-content:space-between;gap:10px;font:11px ui-monospace,monospace;color:#bfe9f7;line-height:1.7}
+#twTip .row i{font-style:normal;color:#ffd24a}
+#twTip .sub{margin-top:4px;font:10px ui-monospace,monospace;color:#7fa9ba}
 /* 賽博底圖：同樣的近黑底＋青色格線＋掃描線＋等寬字 */
 .hmap-cyber .tw-panel{background:
   repeating-linear-gradient(180deg,transparent 0,transparent 2px,rgba(0,0,0,.18) 2px,rgba(0,0,0,.18) 3px),
@@ -4187,7 +4229,13 @@ function holdIngest(list, cfg){
       tr.match = holdMatchFlight(tr.fno, cfg.apt.iata);
     }
     // ADS-B 與 hexdb 都沒有機型時，改用 TDX 看板上這班的機型
-    if(!tr.type && tr.match && tr.match.aircraft){ tr.type = tdxType(tr.match.aircraft, tr.match.airline); tr.typeSrc = "TDX"; }
+    // TDX 看板的機型比 API 可靠：沒有機型、或目前的機型來自 API 時，都改用 TDX
+    if(tr.match && tr.match.aircraft && (!tr.type || tr.typeSrc === "API")){
+      var tdt = tdxType(tr.match.aircraft, tr.match.airline);
+      if(tdt){ tr.type = tdt; tr.typeSrc = "TDX"; }
+    }
+    var ovr = acFixGet(tr);   // 自行更正的機型最優先
+    if(ovr){ tr.type = ovr; tr.typeSrc = "FIX"; }
     holdCheckDivert(tr, cfg, now);
     tr.level = holdLevel(tr);
     if(tr.holding || tr.divert || tr.level >= 1){ if(tr.destIata) metarForIata(tr.destIata); }
@@ -4401,18 +4449,18 @@ function holdRender(){
   var nLong = active.filter(function(t){ return t.level >= 3; }).length;
   $("holdKpis").innerHTML = global ?
     kpi("", "追蹤公司", cfg.gAl.map(function(c){ return ICAO_IATA[c] || c; }).join("、") || "—") +
+    kpi("", "地面", gndAll.length + " 架") +
     kpi("c", "空中航機", inScope.length + " 架" + (estList.length ? "＋API " + estList.length : "")) +
     kpiRaw("r", "盤旋中", '<span style="color:' + (nHold ? "var(--bad)" : "inherit") + '">' + nHold + " 架</span>") +
     kpi("r", "長時間盤旋", nLong + " 架") +
-    kpi("", "注意中", inScope.filter(function(t){ return t.level === 1; }).length + " 架") +
-    kpi("", "地面", gndAll.length + " 架")
+    kpi("", "注意中", inScope.filter(function(t){ return t.level === 1; }).length + " 架")
   :
     kpi("", "監看中航機", inScope.filter(function(t){ return !t.onGround; }).length) +
+    kpi("", "地面", gndAll.length + " 架") +
     kpiRaw("r", "盤旋中", '<span style="color:' + (nHold ? "var(--bad)" : "inherit") + '">' + nHold + " 架</span>") +
     kpi("r", "長時間盤旋", nLong + " 架") +
     kpi("c", "注意中", active.filter(function(t){ return t.level === 1; }).length + " 架") +
-    kpi("", "近 20 分鐘脫離", recent.length + " 架") +
-    kpi("", "地面", gndAll.length + " 架");
+    kpi("", "近 20 分鐘脫離", recent.length + " 架");
 
   // 警示條與分頁徽章
   var alertBox = $("holdAlert");
@@ -4716,10 +4764,28 @@ function tdxType(txt, airline){
   if((m = /^([A-Z]\d{3})/.exec(t))) return m[1];
   return t.slice(0, 4);
 }
+/* 機號區塊檢查：API（尤其 AirLabs）偶爾會把別家航機的註冊號與機型套到這班上。
+   只對能確定的航空公司做檢查，對不上就整筆不採用，寧可顯示「查無資料」也不給錯的機型。 */
+var REG_BLOCK = { JX:/^B-?58\d{3}$/i, BR:/^B-?1[67]\d{3}$/i, CI:/^B-?18\d{3}$/i, IT:/^B-?5[01]\d{3}$/i };
+function acRegBad(fno, reg){
+  if(!reg) return false;
+  var re = REG_BLOCK[String(fno || "").slice(0, 2).toUpperCase()];
+  return !!re && !re.test(String(reg).replace(/\s/g, ""));
+}
+/* 使用者自行更正的機型：以註冊號為主鍵，沒有註冊號時用航班號 */
+var ACFIX = (function(){ try{ return JSON.parse(localStorage.getItem("acFix") || "{}") || {}; }catch(e){ return {}; } })();
+function acFixKey(x){ return String(x || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function acFixGet(tr){ return ACFIX[acFixKey(tr.reg)] || ACFIX[acFixKey(tr.fno || tr.cs)] || ""; }
+function acFixSet(k, v){
+  k = acFixKey(k); if(!k) return;
+  if(v) ACFIX[k] = v; else delete ACFIX[k];
+  try{ localStorage.setItem("acFix", JSON.stringify(ACFIX)); }catch(e){}
+}
 function acFill(tr){
   var c = ACINFO.cache[tr.hex];
-  if(c && c.src === "API"){   // API 資料優先於 ADS-B 資料庫
-    if(c.type){ tr.type = c.type; tr.typeSrc = "API"; }
+  // API 資料優先於 ADS-B 資料庫，但不蓋掉 TDX 看板的機型，註冊號對不上公司也不採用
+  if(c && c.src === "API" && !acRegBad(tr.fno || tr.cs, c.reg)){
+    if(c.type && tr.typeSrc !== "TDX"){ tr.type = c.type; tr.typeSrc = "API"; }
     if(c.reg) tr.reg = c.reg;
   }
   if(c){
@@ -5035,7 +5101,10 @@ function holdPopupHtml(tr){
     (holdRoute(tr) ? "<br>" + esc(routeLong(holdRoute(tr))) : "") +
     '<br><span class="hlv ' + (tr.onGround ? "gnd" : "l" + tr.level) + '">' + lv + "</span>" +
     (tr.holding ? " " + fmtDur(Date.now() - tr.holdSince) + "・" + tr.laps + " 圈" : "") +
-    "<br>機型 " + esc(tr.type || "查無資料") + (tr.typeName ? "（" + esc(tr.typeName) + "）" : "") + (tr.typeSrc === "TDX" ? "（依 TDX 看板）" : tr.typeSrc === "API" ? "（依 API）" : "") + (tr.reg ? "・" + esc(tr.reg) : "") +
+    "<br>機型 " + esc(tr.type || "查無資料") + (tr.typeName ? "（" + esc(tr.typeName) + "）" : "") +
+      (tr.typeSrc === "FIX" ? "（自行更正）" : tr.typeSrc === "TDX" ? "（依 TDX 看板）" : tr.typeSrc === "API" ? "（依 API）" : "") +
+      (tr.reg ? "・" + esc(tr.reg) : "") +
+      ' <button type="button" class="ac-fix" data-acfix="' + esc(tr.reg || tr.fno || tr.cs || "") + '" title="更正機型">✎</button>' +
     '<br><span class="note">ICAO 位址 ' + esc(tr.hex.toUpperCase()) + "</span>" +
     "<br>高度 " + fmtAlt(tr.alt) + (tr.gs != null ? "・地速 " + tr.gs + " kt" : "") + (tr.trk != null ? "・航向 " + Math.round(tr.trk) + "°" : "") +
     (tr.dist != null ? "<br>距 " + esc(tr.refApt.iata) + " " + Math.round(tr.dist) + " 浬（" + compass(tr.brg) + "方）" : "") +
@@ -6064,8 +6133,10 @@ function fixBulkApply(){
   Object.keys(HOLD.tracks).forEach(function(k){
     var tr = HOLD.tracks[k], it = FIXALL.byHex[tr.hex] || FIXALL.byCs[tr.cs];
     if(!it) return;
-    if(it.type){ tr.type = it.type; tr.typeSrc = "API"; }
-    if(it.reg) tr.reg = it.reg;
+    if(!acRegBad(tr.fno || tr.cs, it.reg)){
+      if(it.type && tr.typeSrc !== "TDX"){ tr.type = it.type; tr.typeSrc = "API"; }
+      if(it.reg) tr.reg = it.reg;
+    }
     // API 位置比 ADS-B 新（例如 OpenSky 延遲或剛失聯）：採用 API 位置
     if(it.lat != null && it.ts && it.ts > (tr.posT || 0) + 60000 && !tr.onGround){
       tr.lat = +it.lat; tr.lon = +it.lon; tr.posT = it.ts;
@@ -6458,8 +6529,148 @@ function twTimeLine(tm){
     '<span class="tw-arw">→</span><span><b>STA</b> ' + (tm.sta ? twHmOf(tm.sta) + (dayDiff > 0 ? "<sup>+" + dayDiff + "</sup>" : "") : "—") + late(tm.sta, tm.eta) + "</span>" +
     '<span class="tw-src">' + esc(tm.src) + "</span></div>";
 }
+/* ── 進場時段膠囊（30／60／90／120 分）── */
+var TWBK = [
+  { lo:0,  hi:30,  cls:"k1", lab:"30 分內" },
+  { lo:30, hi:60,  cls:"k2", lab:"30–60 分" },
+  { lo:60, hi:90,  cls:"k3", lab:"60–90 分" },
+  { lo:90, hi:120, cls:"k4", lab:"90–120 分" }
+];
+function twBkIdx(m){ return m <= 30 ? 0 : m <= 60 ? 1 : m <= 90 ? 2 : 3; }
+function twTip(h){ return ' data-twtip="' + esc(h) + '"'; }
+function twEtaMin(r){
+  var t = (r.tm && (r.tm.eta || r.tm.sta)) || 0;
+  return t ? Math.round((t - Date.now()) / 60000) : null;
+}
+function twEtaBlock(inRows){
+  var list = [];
+  inRows.forEach(function(r){
+    var m = twEtaMin(r);
+    if(m != null && m > -20 && m <= 120) list.push({ r:r, m:m });
+  });
+  list.sort(function(a, b){ return a.m - b.m; });
+  var noEta = inRows.length - list.length;
+  function line(x){
+    return '<div class="row"><span>' + x.r.fno + " " + x.r.from + "→" + x.r.to + "</span><i>" +
+      (x.m <= 0 ? "即將落地" : "剩 " + x.m + " 分") + "・" + twHmOf(x.r.tm.eta || x.r.tm.sta) + "</i></div>";
+  }
+  var cells = TWBK.map(function(b, bi){
+    var fl = list.filter(function(x){ return twBkIdx(x.m) === bi; });
+    var chips = fl.slice(0, 4).map(function(x){
+      return "<span" + twTip('<b>' + x.r.fno + "　" + x.r.from + " → " + x.r.to + "</b>" +
+        '<div class="row"><span>還剩</span><i>' + (x.m <= 0 ? "即將落地" : x.m + " 分進場") + "</i></div>" +
+        '<div class="row"><span>預計抵達</span><i>' + twHmOf(x.r.tm.eta || x.r.tm.sta) +
+          (x.r.tm.eta ? "（ETA）" : "（STA）") + "</i></div>" +
+        '<div class="sub">' + (x.r.type || "機型未知") + "　落地站 " + x.r.to +
+          (x.r.remain != null ? "　剩 " + Math.round(x.r.remain) + " 浬" : "") + "</div>") +
+        ">" + esc(x.r.fno) + "</span>";
+    }).join("");
+    if(fl.length > 4) chips += "<span" + twTip("<b>其餘 " + (fl.length - 4) + " 架</b>" +
+      fl.slice(4).map(line).join("")) + ">+" + (fl.length - 4) + "</span>";
+    var c = {};
+    fl.forEach(function(x){ c[x.r.to] = (c[x.r.to] || 0) + 1; });
+    var by = Object.keys(c).sort().map(function(k){ return k + " " + c[k]; }).join("・");
+    var tip = fl.length ? "<b>" + b.lab + "　共 " + fl.length + " 架</b>" + fl.map(line).join("")
+                        : "<b>" + b.lab + '</b><div class="row"><span>此時段沒有航班進場</span></div>';
+    return '<div class="tw-bkc ' + b.cls + '"' + twTip(tip) + '>' +
+      '<div class="h"><span class="w">' + b.lab + '</span><span class="n">' + fl.length + "<small>架</small></span></div>" +
+      '<div class="fl">' + (chips || '<span style="opacity:.5">—</span>') + "</div>" +
+      '<div class="by">' + (by || "無") + "</div></div>";
+  }).join("");
+  return '<div class="tw-sec"><span>↙ 返台進場時段（滑過／點一下看剩餘分鐘）</span><span>' +
+    list.length + " 架" + (noEta > 0 ? "・" + noEta + " 架無時間" : "") + "</span></div>" +
+    '<div class="tw-bk">' + cells + "</div>";
+}
+/* ── 延遲出發 ── */
+function twDlyBlock(){
+  var all = TW.base === "ALL", today = twDate(), out = [], hasD = false;
+  (DB.flights || []).forEach(function(f){
+    if(f.dir !== "D" || f.cancelled) return;
+    if(f.date && today && f.date !== today) return;
+    hasD = true;
+    if(!all && f.station !== TW.base) return;
+    if(f.delay == null || f.delay < 15) return;
+    var fn = /^[A-Z]/i.test(f.flightNo) ? f.flightNo : (f.airline || "") + f.flightNo;
+    out.push({ fno:fn, from:f.station, to:f.peer || "—", std:f.sched || "—",
+      etd:f.act || f.est || "—", dly:f.delay, done:!!f.act });
+  });
+  if(!hasD){   // 看板沒有離場資料時，退而用空中的離台航班推算
+    (TW.rows || []).forEach(function(r){
+      if(r.dir !== "o" || !r.tm || !r.tm.std || !r.tm.etd) return;
+      if(!all && r.base !== TW.base) return;
+      var d = Math.round((r.tm.etd - r.tm.std) / 60000);
+      if(d < 15) return;
+      out.push({ fno:r.fno, from:r.from, to:r.to, std:twHmOf(r.tm.std), etd:twHmOf(r.tm.etd), dly:d, done:true });
+    });
+  }
+  out.sort(function(a, b){ return b.dly - a.dly; });
+  var c = { d1:0, d2:0, d3:0 };
+  out.forEach(function(f){ c[f.dly >= 60 ? "d1" : f.dly >= 30 ? "d2" : "d3"]++; });
+  var head = '<div class="tw-sec"><span>↗ 延遲出發（≥15 分）</span><span>' + out.length + " 班</span></div>";
+  if(!out.length) return head + '<div class="tw-empty">目前沒有延遲 15 分鐘以上的離場航班</div>';
+  return head +
+    '<div class="tw-dsum">' +
+      '<div class="s1"><div class="n">' + c.d1 + '</div><div class="t">60 分以上</div></div>' +
+      '<div class="s2"><div class="n">' + c.d2 + '</div><div class="t">30–60 分</div></div>' +
+      '<div class="s3"><div class="n">' + c.d3 + '</div><div class="t">15–30 分</div></div>' +
+    "</div>" +
+    out.slice(0, 15).map(function(f){
+      var k = f.dly >= 60 ? "d1" : f.dly >= 30 ? "d2" : "d3";
+      return '<div class="tw-dly ' + k + '"><div class="r1"><span class="f">' + esc(f.fno) + "</span>" +
+        '<span class="rt">' + esc(f.from) + "→" + esc(f.to) + "</span></div>" +
+        '<div class="r2"><span>STD <s>' + esc(f.std) + "</s> → " + (f.done ? "ATD" : "ETD") +
+        " <u>" + esc(f.etd) + "</u></span>" +
+        '<span class="amt">+' + f.dly + " 分</span></div></div>";
+    }).join("");
+}
+/* ── 懸停／點按提示（手機點一下顯示，點別處收起）── */
+function twTipInit(){
+  if(window.__twTip) return;
+  window.__twTip = 1;
+  var tip = document.createElement("div");
+  tip.id = "twTip"; document.body.appendChild(tip);
+  var cur = null;
+  function place(x, y){
+    var r = tip.getBoundingClientRect(), l = x + 14, t = y + 16;
+    if(l + r.width > innerWidth - 8) l = x - r.width - 14;
+    if(l < 8) l = 8;
+    if(t + r.height > innerHeight - 8) t = y - r.height - 14;
+    if(t < 8) t = 8;
+    tip.style.left = l + "px"; tip.style.top = t + "px";
+  }
+  function show(el, x, y){
+    if(cur !== el){ cur = el; tip.innerHTML = el.getAttribute("data-twtip"); tip.classList.add("on"); }
+    place(x, y);
+  }
+  function hide(){ cur = null; tip.classList.remove("on"); }
+  function at(e){
+    var el = e.target && e.target.closest ? e.target.closest("[data-twtip]") : null;
+    if(el) show(el, e.clientX, e.clientY); else hide();
+  }
+  document.addEventListener("mousemove", at);
+  document.addEventListener("click", at);
+  addEventListener("scroll", hide, true);
+}
+/* popup 裡的「✎ 更正機型」：存成這台電腦的覆寫，之後同一架（同註冊號）都會套用 */
+document.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("[data-acfix]") : null;
+  if(!b) return;
+  var k = b.getAttribute("data-acfix");
+  if(!k) return;
+  var cur = ACFIX[acFixKey(k)] || "";
+  var v = prompt("更正 " + k + " 的機型（ICAO 機型代碼，例如 A35K、A359、A339、A21N）。\n留白並確定可清除更正。", cur);
+  if(v == null) return;
+  acFixSet(k, String(v).trim().toUpperCase());
+  Object.keys(HOLD.tracks || {}).forEach(function(h){
+    var tr = HOLD.tracks[h], o = acFixGet(tr);
+    if(o){ tr.type = o; tr.typeSrc = "FIX"; }
+  });
+  try{ holdRender(); }catch(e2){}
+  try{ twPaint(); }catch(e2){}
+});
 function twPaint(){
   if(!$("twHead")) return;
+  twTipInit();
   var rows = TW.rows || [], all = TW.base === "ALL";
   var inBase = rows.filter(function(r){ return all || r.base === TW.base; });
   var o = inBase.filter(function(r){ return r.dir === "o"; }), i = inBase.filter(function(r){ return r.dir === "i"; });
@@ -6489,6 +6700,8 @@ function twPaint(){
         "</span></div>" + twTimeLine(r.tm) + twNextLine(r.nx) + "</div>";
   }
   var html = "";
+  if(TW.view !== "o") html += twEtaBlock(i);
+  if(TW.view !== "i") html += twDlyBlock();
   if(TW.view !== "i") html += '<div class="tw-sec"><span>↗ 往外站（依剩餘距離）</span><span>' + o.length + " 架</span></div>" + (o.length ? o.map(row).join("") : '<div class="tw-empty">目前沒有往外站的航班</div>');
   if(TW.view !== "o") html += '<div class="tw-sec"><span>↙ 返台（依剩餘距離）</span><span>' + i.length + " 架</span></div>" + (i.length ? i.map(row).join("") : '<div class="tw-empty">目前沒有返台的航班</div>');
   var dRows = rows.filter(function(r){ return r.dir === "d" && (all || r.from === TW.base || r.to === TW.base); });
