@@ -535,6 +535,17 @@ ul.doc li{margin:6px 0}
 .hlbar i{display:block;width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--cyan)}
 .hlbar span{font-size:10px;color:var(--dim);margin:2px 0 3px}
 
+.hmap-icon.gnd svg{filter:none}
+.hmap-gndtag{font-size:9.5px;font-weight:600;margin-left:4px;padding:0 4px;border-radius:4px;background:rgba(160,134,96,.18);color:#7a6040;text-shadow:none}
+.hmap-z-lo .hmap-icon.gnd .hmap-lbl{display:none}
+.hmap-dark .hmap-icon.gnd svg path{fill:#d9bd8f}
+.hmap-dark .hmap-icon.gnd .hmap-lbl{color:#d9bd8f!important;text-shadow:0 0 3px #000,0 0 3px #000}
+.hmap-dark .hmap-gndtag{background:rgba(217,189,143,.2);color:#f0dcb8}
+.hlv.gnd{background:rgba(160,134,96,.16);color:#7a6040}
+.hold-gndbar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12.5px;color:var(--dim);margin:2px 0 10px}
+.hold-gndbar .lg{display:inline-flex;align-items:center;gap:5px}
+.hold-gndbar .lg i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.hold-gndbar label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--txt)}
 .hmap-estag{font-size:9.5px;font-weight:600;margin-left:4px;padding:0 4px;border-radius:4px;border:1px dashed currentColor;opacity:.85}
 .hmap-cyber .hmap-estline{stroke:#9fd7e6;stroke-opacity:.7;filter:none}
 
@@ -591,6 +602,15 @@ ul.doc li{margin:6px 0}
 .hmap-cyber .leaflet-control-layers-toggle{filter:invert(1) sepia(1) hue-rotate(140deg) saturate(5)}
 .hmap-cyber .leaflet-control-layers-expanded{color:#cfeaf2}
 .hmap-cyber .hmap-fit{background:#061420;color:#00f0ff;border-color:rgba(0,240,255,.5);box-shadow:0 0 10px rgba(0,240,255,.25)}
+/* 賽博：地面航機改為「熄燈」的線框飛機（琥珀金描邊、深色填色、弱光暈），滑行中描邊較亮；和白（空中）／綠（注意）／紅（盤旋）一眼分開 */
+.hmap-cyber .hmap-icon.gnd svg path{fill:rgba(2,8,16,.9);stroke:#E3B66A;stroke-width:1.5}
+.hmap-cyber .hmap-icon.gnd svg{filter:drop-shadow(0 0 3px rgba(227,182,106,.55))}
+.hmap-cyber .hmap-icon.gnd.taxi svg path{stroke:#FFD37E;stroke-width:1.8}
+.hmap-cyber .hmap-icon.gnd.taxi svg{filter:drop-shadow(0 0 4px rgba(255,211,126,.9)) drop-shadow(0 0 8px rgba(255,211,126,.4))}
+.hmap-cyber .hmap-icon.gnd .hmap-lbl{color:#E3B66A!important;filter:none;opacity:.92;text-shadow:0 0 4px rgba(227,182,106,.55),0 0 2px #000}
+.hmap-cyber .hmap-icon.gnd.taxi .hmap-lbl{color:#FFD37E!important;opacity:1}
+.hmap-cyber .hmap-gndtag{background:transparent;color:inherit;border:1px solid currentColor;font-family:inherit;letter-spacing:.06em}
+.hmap-cyber .hlv.gnd{background:rgba(227,182,106,.14);color:#F0C982;border:1px solid rgba(227,182,106,.45)}
 
 .leaflet-control-layers label{margin:3px 0}
 
@@ -1481,9 +1501,17 @@ nav button[aria-selected="true"] .navbadge{background:#fff;color:var(--acc)}
     <div class="hold-wx" id="holdWx" hidden></div>
     <div class="hold-alert" id="holdAlert"><span class="hold-dot"></span><span id="holdAlertTxt"></span></div>
     <div class="kpis" id="holdKpis"></div>
+    <div class="hold-gndbar" id="holdGndBar">
+      <label><input type="checkbox" id="holdShowGnd" checked> 顯示地面航機</label>
+      <span class="lg"><i style="background:#1f4e79"></i>空中</span>
+      <span class="lg"><i style="background:#3a8fa7"></i>注意</span>
+      <span class="lg"><i style="background:#e0892a"></i>盤旋中</span>
+      <span class="lg"><i style="background:#d65656"></i>長時間盤旋</span>
+      <span class="lg"><i style="background:#a08660"></i>地面（停放／滑行）</span>
+    </div>
     <div class="hold-map" id="holdMapWrap" hidden>
       <div id="holdMap"></div>
-      <div class="cap">飛機圖示朝向為航向、大小依機型翼展比例（A380 最大、窄體機較小）；標「API」的是 ADS-B 收不到、由 API 回報的位置；標籤為航班號、機型與出發地→目的地；紅／橘色為盤旋中，線條為近 30 分鐘航跡。點圖示看詳細資料，點下方表格的航班可在地圖上定位。航線優先取看板的 TDX 資料，其餘由擴充功能向 adsb.lol／hexdb.io 查詢，偶有過時或查不到。<span id="holdMapErr" style="color:var(--bad)"></span></div>
+      <div class="cap">飛機圖示朝向為航向、大小依機型翼展比例（A380 最大、窄體機較小）；標「API」的是 ADS-B 收不到、由 API 回報的位置；標籤為航班號、機型與出發地→目的地；紅／橘色為盤旋中，沙褐色為地面航機（ADS-B 回報在地面：停放或滑行，標「滑行」的是地速 5 kt 以上；地圖縮小時先隱藏其標籤），線條為近 30 分鐘航跡。點圖示看詳細資料，點下方表格的航班可在地圖上定位。航線優先取看板的 TDX 資料，其餘由擴充功能向 adsb.lol／hexdb.io 查詢，偶有過時或查不到。<span id="holdMapErr" style="color:var(--bad)"></span></div>
     </div>
     <div class="hold-grid" id="holdGrid">
       <div>
@@ -1492,7 +1520,7 @@ nav button[aria-selected="true"] .navbadge{background:#fff;color:var(--acc)}
       </div>
       <div class="hold-radar" id="holdRadarBox">
         <div id="holdRadar"></div>
-        <div class="cap">灰色為一般航機，紅／橘色為盤旋中，線條為近 10 分鐘航跡；圓圈每 20 浬一圈。</div>
+        <div class="cap">灰色為一般航機，紅／橘色為盤旋中，沙褐色方塊為地面航機（停放或滑行），線條為近 10 分鐘航跡；圓圈每 20 浬一圈。</div>
       </div>
     </div>
     <details class="alpick" style="margin-top:14px" id="hlogBox">
@@ -4346,6 +4374,9 @@ function holdRender(){
   var all = Object.keys(HOLD.tracks).map(function(k){ return HOLD.tracks[k]; });
   var inScope = all.filter(function(tr){ return holdPassAirline(tr, cfg); });
   var global = holdIsGlobal(cfg);
+  // 地面航機（ADS-B 回報在地面）：不列入盤旋判斷與表格，只在地圖／雷達以沙褐色顯示
+  var gndAll = inScope.filter(function(tr){ return tr.onGround && tr.lat != null; });
+  var gndShow = holdShowGnd() ? gndAll : [];
   if(global) inScope = inScope.filter(function(tr){ return !tr.onGround; });
   // 不做任何推估：ADS-B 收不到的航班，只顯示 API 實際回報、15 分鐘內的位置（不往前推算）
   var estList = [];
@@ -4367,13 +4398,15 @@ function holdRender(){
     kpi("c", "空中航機", inScope.length + " 架" + (estList.length ? "＋API " + estList.length : "")) +
     kpiRaw("r", "盤旋中", '<span style="color:' + (nHold ? "var(--bad)" : "inherit") + '">' + nHold + " 架</span>") +
     kpi("r", "長時間盤旋", nLong + " 架") +
-    kpi("", "注意中", inScope.filter(function(t){ return t.level === 1; }).length + " 架")
+    kpi("", "注意中", inScope.filter(function(t){ return t.level === 1; }).length + " 架") +
+    kpi("", "地面", gndAll.length + " 架")
   :
     kpi("", "監看中航機", inScope.filter(function(t){ return !t.onGround; }).length) +
     kpiRaw("r", "盤旋中", '<span style="color:' + (nHold ? "var(--bad)" : "inherit") + '">' + nHold + " 架</span>") +
     kpi("r", "長時間盤旋", nLong + " 架") +
     kpi("c", "注意中", active.filter(function(t){ return t.level === 1; }).length + " 架") +
-    kpi("", "近 20 分鐘脫離", recent.length + " 架");
+    kpi("", "近 20 分鐘脫離", recent.length + " 架") +
+    kpi("", "地面", gndAll.length + " 架");
 
   // 警示條與分頁徽章
   var alertBox = $("holdAlert");
@@ -4472,12 +4505,12 @@ function holdRender(){
     setTimeout(routeLookup, 300); setTimeout(acLookup, 600); setTimeout(aptLookup, 900);
   }
   diagRender(); hlogRender();
-  if(global) holdDrawMap(cfg, inScope, estList); else if($("holdMapWrap")) $("holdMapWrap").hidden = true;
+  if(global) holdDrawMap(cfg, inScope, estList, gndShow); else if($("holdMapWrap")) $("holdMapWrap").hidden = true;
   $("holdRadarBox").hidden = global;
-  if(!global) holdDrawRadar(cfg, inScope);
+  if(!global) holdDrawRadar(cfg, inScope, gndShow);
 }
 
-function holdDrawRadar(cfg, list){
+function holdDrawRadar(cfg, list, gnd){
   var W = 320, C = W/2, R = cfg.r, k = (C - 8) / R, now = Date.now();
   function xy(lat, lon){
     var d = nm(cfg.apt.lat, cfg.apt.lon, lat, lon), b = bearing(cfg.apt.lat, cfg.apt.lon, lat, lon) * Math.PI/180;
@@ -4501,7 +4534,15 @@ function holdDrawRadar(cfg, list){
       svg += '<text x="' + (q[0]+5).toFixed(1) + '" y="' + (q[1]-4).toFixed(1) + '" font-size="10" font-weight="600" fill="' + col + '">' + esc(tr.fno || tr.cs || "") + "</text>";
   });
   svg += '<path d="M' + C + " " + (C-5) + " L" + (C+4) + " " + (C+4) + " L" + (C-4) + " " + (C+4) + ' Z" fill="#12324a"/>';
-  svg += '<text x="' + (C+7) + '" y="' + (C+14) + '" font-size="10" fill="#12324a">' + esc(cfg.apt.iata) + "</text></svg>";
+  svg += '<text x="' + (C+7) + '" y="' + (C+14) + '" font-size="10" fill="#12324a">' + esc(cfg.apt.iata) + "</text>";
+  // 地面航機：沙褐色小方塊，畫在機場標記之上（機場上的地面航機才不會被蓋住）
+  (gnd || []).forEach(function(tr){
+    var q = xy(tr.lat, tr.lon), s = 2.6;
+    svg += '<rect x="' + (q[0]-s).toFixed(1) + '" y="' + (q[1]-s).toFixed(1) + '" width="' + (s*2) + '" height="' + (s*2) + '" rx="1" fill="' + GND_COL + '" fill-opacity=".85"' + (HOLD.focus === tr.hex ? ' stroke="#12324a" stroke-width="1.5"' : "") + "><title>" + esc((tr.fno || tr.cs || tr.hex.toUpperCase()) + (tr.gs >= 5 ? " 滑行中" : " 地面")) + "</title></rect>";
+  });
+  var nGnd = (gnd || []).filter(function(tr){ return nm(cfg.apt.lat, cfg.apt.lon, tr.lat, tr.lon) < 3; }).length;
+  if(nGnd) svg += '<text x="' + (C+7) + '" y="' + (C+26) + '" font-size="10" font-weight="600" fill="' + GND_COL + '">地面 ' + nGnd + " 架</text>";
+  svg += "</svg>";
   $("holdRadar").innerHTML = svg;
 }
 
@@ -4836,6 +4877,7 @@ function holdMapInit(){
   });
 }
 function holdPlaneIcon(tr){
+  if(tr.onGround) return holdGndIcon(tr);
   var col = tr.level >= 3 ? "#d65656" : tr.level === 2 ? "#e0892a" : tr.level === 1 ? "#3a8fa7" : "#1f4e79";
   var size = planeSize(tr);
   var rot = tr.trk != null ? Math.round(tr.trk) : 0;
@@ -4855,6 +4897,27 @@ function holdPlaneIcon(tr){
         (rt ? '<i>' + esc(rt) + "</i>" : "") + "</span>"
   });
 }
+/* 地面航機：沙褐色、略小、無光暈；地速 5 kt 以上標「滑行」 */
+var GND_COL = "#a08660";
+function holdGndIcon(tr){
+  var size = Math.max(14, Math.round(planeSize(tr) * 0.85));
+  var rot = tr.trk != null ? Math.round(tr.trk) : 0;
+  var rt = routeText(holdRoute(tr));
+  var label = esc(tr.fno || tr.cs || tr.reg || "") + '<span class="hmap-gndtag">' + (tr.gs >= 5 ? "滑行" : "地面") + "</span>";
+  return L.divIcon({
+    className: "hmap-icon gnd" + (tr.gs >= 5 ? " taxi" : ""),
+    iconSize: [size, size], iconAnchor: [size/2, size/2],
+    html: '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" style="transform:rotate(' + rot + 'deg)">' +
+      '<path d="M12 2c.8 0 1.3.7 1.3 1.6v5.6l7.7 4.6v2l-7.7-2.3v4.6l2.2 1.7v1.6L12 20.5l-3.5 1v-1.6l2.2-1.7v-4.6L3 15.8v-2l7.7-4.6V3.6C10.7 2.7 11.2 2 12 2z" fill="' + GND_COL + '" stroke="#fff" stroke-width="1"/></svg>' +
+      '<span class="hmap-lbl" style="color:' + GND_COL + '">' + label + (tr.type ? ' <b class="hmap-type">' + esc(tr.type) + "</b>" : "") + (rt ? "<i>" + esc(rt) + "</i>" : "") + "</span>"
+  });
+}
+function holdShowGnd(){ try{ return localStorage.getItem("holdShowGnd") !== "0"; }catch(e){ return true; } }
+(function(){
+  var cb = document.getElementById("holdShowGnd"); if(!cb) return;
+  cb.checked = holdShowGnd();
+  cb.addEventListener("change", function(){ try{ localStorage.setItem("holdShowGnd", this.checked ? "1" : "0"); }catch(e){} try{ holdRender(); }catch(e){} });
+})();
 /* 地圖彈出框：這架飛機落地後有沒有接飛（用 OpsLink 清單的機號串起來） */
 function holdNextHtml(tr, rt){
   var fno = String(tr.fno || holdFlightNo(tr.cs) || "");
@@ -4890,11 +4953,11 @@ function holdPopupHtml(tr){
       (m0 ? "<br>表定 " + esc(m0.sched || "—") + (m0.act ? "・實際 " + esc(m0.act) : (m0.est ? "・預估 " + esc(m0.est) : "")) : "") +
       holdNextHtml(tr, r0) + '</div>';
   }
-  var m = tr.match, lv = ["飛行中","注意","盤旋中","長時間盤旋"][tr.level] || "";
+  var m = tr.match, lv = tr.onGround ? (tr.gs >= 5 ? "地面・滑行中" : "地面・停放／停止") : ["飛行中","注意","盤旋中","長時間盤旋"][tr.level] || "";
   return '<div class="hmap-pop"><b>' + esc(tr.fno || tr.cs || tr.hex.toUpperCase()) + "</b>" +
     (tr.fno && tr.cs ? ' <span class="note">' + esc(tr.cs) + "</span>" : "") +
     (holdRoute(tr) ? "<br>" + esc(routeLong(holdRoute(tr))) : "") +
-    '<br><span class="hlv l' + tr.level + '">' + lv + "</span>" +
+    '<br><span class="hlv ' + (tr.onGround ? "gnd" : "l" + tr.level) + '">' + lv + "</span>" +
     (tr.holding ? " " + fmtDur(Date.now() - tr.holdSince) + "・" + tr.laps + " 圈" : "") +
     "<br>機型 " + esc(tr.type || "查無資料") + (tr.typeName ? "（" + esc(tr.typeName) + "）" : "") + (tr.typeSrc === "TDX" ? "（依 TDX 看板）" : tr.typeSrc === "API" ? "（依 API）" : "") + (tr.reg ? "・" + esc(tr.reg) : "") +
     '<br><span class="note">ICAO 位址 ' + esc(tr.hex.toUpperCase()) + "</span>" +
@@ -6011,8 +6074,8 @@ function fixBulkExtra(cfg, haveFno, estList, now){
 
 /* 以太平洋為中心：西經（美洲）加 360°，讓北美航機出現在亞洲右邊，跨換日線的航跡也能連續 */
 function pLon(lon){ return lon < -30 ? lon + 360 : lon; }
-function holdDrawMap(cfg, list, estList){
-  estList = estList || [];
+function holdDrawMap(cfg, list, estList, gndList){
+  estList = estList || []; gndList = gndList || [];
   var wrap = $("holdMapWrap");
   if(!wrap) return;
   wrap.hidden = false;
@@ -6050,6 +6113,13 @@ function holdDrawMap(cfg, list, estList){
       }
       place(tr, tr.level * 1000, true);
     });
+    // 地面航機：沙褐色、不畫航跡、不做平滑移動，疊在空中航機下方
+    if(!HMAP.zoomCls){
+      HMAP.zoomCls = function(){ HMAP.map.getContainer().classList.toggle("hmap-z-lo", HMAP.map.getZoom() < 8); };
+      HMAP.map.on("zoomend", HMAP.zoomCls);
+    }
+    HMAP.zoomCls();
+    gndList.forEach(function(tr){ if(tr.lat != null && !keep[tr.hex]) place(tr, -800, false); });
     // 推估位置：半透明＋虛線框；失聯航機畫一條虛線連回最後收到訊號的位置
     estList.forEach(function(tr){
       if(tr.lastPos){
