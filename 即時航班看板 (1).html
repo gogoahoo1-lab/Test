@@ -488,6 +488,9 @@ ul.doc li{margin:6px 0}
 .hmap-icon svg{display:block;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .hmap-lbl{position:absolute;left:100%;top:50%;transform:translate(3px,-50%);font:600 11px/1 system-ui,sans-serif;white-space:nowrap;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 .hmap-pop{font-size:12.5px;line-height:1.6}
+.hmap-pop .ac-fix{background:none;border:1px solid currentColor;color:inherit;opacity:.5;border-radius:5px;
+  font-size:10px;line-height:1;padding:1px 4px;cursor:pointer;vertical-align:1px;transition:opacity .15s}
+.hmap-pop .ac-fix:hover{opacity:1}
 .hmap-next{display:block;margin-top:4px;padding:3px 7px;border-radius:7px;background:rgba(47,122,85,.12);color:#2f7a55;font-weight:600}
 .hmap-next.warn{background:rgba(214,158,46,.16);color:#a86b0c}.hmap-next.bad{background:rgba(214,86,86,.15);color:#c0392b}
 .hmap-next.none{background:rgba(120,130,140,.12);color:inherit;font-weight:500;opacity:.85}
@@ -4226,7 +4229,13 @@ function holdIngest(list, cfg){
       tr.match = holdMatchFlight(tr.fno, cfg.apt.iata);
     }
     // ADS-B 與 hexdb 都沒有機型時，改用 TDX 看板上這班的機型
-    if(!tr.type && tr.match && tr.match.aircraft){ tr.type = tdxType(tr.match.aircraft, tr.match.airline); tr.typeSrc = "TDX"; }
+    // TDX 看板的機型比 API 可靠：沒有機型、或目前的機型來自 API 時，都改用 TDX
+    if(tr.match && tr.match.aircraft && (!tr.type || tr.typeSrc === "API")){
+      var tdt = tdxType(tr.match.aircraft, tr.match.airline);
+      if(tdt){ tr.type = tdt; tr.typeSrc = "TDX"; }
+    }
+    var ovr = acFixGet(tr);   // 自行更正的機型最優先
+    if(ovr){ tr.type = ovr; tr.typeSrc = "FIX"; }
     holdCheckDivert(tr, cfg, now);
     tr.level = holdLevel(tr);
     if(tr.holding || tr.divert || tr.level >= 1){ if(tr.destIata) metarForIata(tr.destIata); }
@@ -4755,10 +4764,28 @@ function tdxType(txt, airline){
   if((m = /^([A-Z]\d{3})/.exec(t))) return m[1];
   return t.slice(0, 4);
 }
+/* 機號區塊檢查：API（尤其 AirLabs）偶爾會把別家航機的註冊號與機型套到這班上。
+   只對能確定的航空公司做檢查，對不上就整筆不採用，寧可顯示「查無資料」也不給錯的機型。 */
+var REG_BLOCK = { JX:/^B-?58\d{3}$/i, BR:/^B-?1[67]\d{3}$/i, CI:/^B-?18\d{3}$/i, IT:/^B-?5[01]\d{3}$/i };
+function acRegBad(fno, reg){
+  if(!reg) return false;
+  var re = REG_BLOCK[String(fno || "").slice(0, 2).toUpperCase()];
+  return !!re && !re.test(String(reg).replace(/\s/g, ""));
+}
+/* 使用者自行更正的機型：以註冊號為主鍵，沒有註冊號時用航班號 */
+var ACFIX = (function(){ try{ return JSON.parse(localStorage.getItem("acFix") || "{}") || {}; }catch(e){ return {}; } })();
+function acFixKey(x){ return String(x || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); }
+function acFixGet(tr){ return ACFIX[acFixKey(tr.reg)] || ACFIX[acFixKey(tr.fno || tr.cs)] || ""; }
+function acFixSet(k, v){
+  k = acFixKey(k); if(!k) return;
+  if(v) ACFIX[k] = v; else delete ACFIX[k];
+  try{ localStorage.setItem("acFix", JSON.stringify(ACFIX)); }catch(e){}
+}
 function acFill(tr){
   var c = ACINFO.cache[tr.hex];
-  if(c && c.src === "API"){   // API 資料優先於 ADS-B 資料庫
-    if(c.type){ tr.type = c.type; tr.typeSrc = "API"; }
+  // API 資料優先於 ADS-B 資料庫，但不蓋掉 TDX 看板的機型，註冊號對不上公司也不採用
+  if(c && c.src === "API" && !acRegBad(tr.fno || tr.cs, c.reg)){
+    if(c.type && tr.typeSrc !== "TDX"){ tr.type = c.type; tr.typeSrc = "API"; }
     if(c.reg) tr.reg = c.reg;
   }
   if(c){
@@ -5074,7 +5101,10 @@ function holdPopupHtml(tr){
     (holdRoute(tr) ? "<br>" + esc(routeLong(holdRoute(tr))) : "") +
     '<br><span class="hlv ' + (tr.onGround ? "gnd" : "l" + tr.level) + '">' + lv + "</span>" +
     (tr.holding ? " " + fmtDur(Date.now() - tr.holdSince) + "・" + tr.laps + " 圈" : "") +
-    "<br>機型 " + esc(tr.type || "查無資料") + (tr.typeName ? "（" + esc(tr.typeName) + "）" : "") + (tr.typeSrc === "TDX" ? "（依 TDX 看板）" : tr.typeSrc === "API" ? "（依 API）" : "") + (tr.reg ? "・" + esc(tr.reg) : "") +
+    "<br>機型 " + esc(tr.type || "查無資料") + (tr.typeName ? "（" + esc(tr.typeName) + "）" : "") +
+      (tr.typeSrc === "FIX" ? "（自行更正）" : tr.typeSrc === "TDX" ? "（依 TDX 看板）" : tr.typeSrc === "API" ? "（依 API）" : "") +
+      (tr.reg ? "・" + esc(tr.reg) : "") +
+      ' <button type="button" class="ac-fix" data-acfix="' + esc(tr.reg || tr.fno || tr.cs || "") + '" title="更正機型">✎</button>' +
     '<br><span class="note">ICAO 位址 ' + esc(tr.hex.toUpperCase()) + "</span>" +
     "<br>高度 " + fmtAlt(tr.alt) + (tr.gs != null ? "・地速 " + tr.gs + " kt" : "") + (tr.trk != null ? "・航向 " + Math.round(tr.trk) + "°" : "") +
     (tr.dist != null ? "<br>距 " + esc(tr.refApt.iata) + " " + Math.round(tr.dist) + " 浬（" + compass(tr.brg) + "方）" : "") +
@@ -6103,8 +6133,10 @@ function fixBulkApply(){
   Object.keys(HOLD.tracks).forEach(function(k){
     var tr = HOLD.tracks[k], it = FIXALL.byHex[tr.hex] || FIXALL.byCs[tr.cs];
     if(!it) return;
-    if(it.type){ tr.type = it.type; tr.typeSrc = "API"; }
-    if(it.reg) tr.reg = it.reg;
+    if(!acRegBad(tr.fno || tr.cs, it.reg)){
+      if(it.type && tr.typeSrc !== "TDX"){ tr.type = it.type; tr.typeSrc = "API"; }
+      if(it.reg) tr.reg = it.reg;
+    }
     // API 位置比 ADS-B 新（例如 OpenSky 延遲或剛失聯）：採用 API 位置
     if(it.lat != null && it.ts && it.ts > (tr.posT || 0) + 60000 && !tr.onGround){
       tr.lat = +it.lat; tr.lon = +it.lon; tr.posT = it.ts;
@@ -6619,6 +6651,23 @@ function twTipInit(){
   document.addEventListener("click", at);
   addEventListener("scroll", hide, true);
 }
+/* popup 裡的「✎ 更正機型」：存成這台電腦的覆寫，之後同一架（同註冊號）都會套用 */
+document.addEventListener("click", function(e){
+  var b = e.target && e.target.closest ? e.target.closest("[data-acfix]") : null;
+  if(!b) return;
+  var k = b.getAttribute("data-acfix");
+  if(!k) return;
+  var cur = ACFIX[acFixKey(k)] || "";
+  var v = prompt("更正 " + k + " 的機型（ICAO 機型代碼，例如 A35K、A359、A339、A21N）。\n留白並確定可清除更正。", cur);
+  if(v == null) return;
+  acFixSet(k, String(v).trim().toUpperCase());
+  Object.keys(HOLD.tracks || {}).forEach(function(h){
+    var tr = HOLD.tracks[h], o = acFixGet(tr);
+    if(o){ tr.type = o; tr.typeSrc = "FIX"; }
+  });
+  try{ holdRender(); }catch(e2){}
+  try{ twPaint(); }catch(e2){}
+});
 function twPaint(){
   if(!$("twHead")) return;
   twTipInit();
