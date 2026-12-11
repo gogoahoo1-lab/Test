@@ -6917,7 +6917,8 @@ function seatInit(){
   try{ SEAT.feedT = +(localStorage.getItem("seatFeedT") || 0); $("seatAuto").checked = localStorage.getItem("seatAuto") !== "0"; }catch(e){}
   $("seatAuto").addEventListener("change", function(){ try{ localStorage.setItem("seatAuto", this.checked ? "1" : "0"); }catch(e){} if(this.checked){ SEAT.manual = false; SEAT.feedT = 0; seatSync(); } });
   function seatSync(){
-    if(!$("seatAuto").checked || !holdBridge() || document.hidden) return;
+    // 分頁在背景也要照樣取：擴充功能每 3 小時自動查詢的結果，要靠這裡轉進看板、再由中繼上傳到分享版／場站操作限制
+    if(!$("seatAuto").checked || !holdBridge()) return;
     bgCmd("getSeatFeed").then(function(f){
       if(!f || !f.n){ $("seatSyncMsg").textContent = "尚未收到公司系統資料"; return; }
       $("seatSyncMsg").textContent = "已同步 " + fixHm(f.t) + "（" + f.n + " 班" + (f.host ? "，" + f.host : "") + "）";
@@ -6930,7 +6931,7 @@ function seatInit(){
   setTimeout(seatSync, 2500); setInterval(seatSync, 20000);
   // AIRS iWatch 時間（擴充功能 v2.12）：每分鐘取一次，有新資料就重畫空位表
   function airsSync(){
-    if(!holdBridge() || document.hidden) return;
+    if(!holdBridge()) return;   // 背景分頁也要取，否則 AIRS 時間不會跟著空位清單上傳
     bgCmd("getAirsFeed").then(function(f){
       if(!f || !f.rows || !f.rows.length || f.t === AIRS.t) return;
       airsSet(f.rows, f.t);
@@ -6961,6 +6962,10 @@ function seatInit(){
         m = r.on ? "自動查詢：" + (r.every >= 1440 ? "每天" : "每 " + (r.every >= 60 ? (r.every / 60) + " 小時" : r.every + " 分鐘")) + "一次" : "自動查詢未開啟（可手動更新）";
         if(st.lastOk) m += "｜上次成功 " + alWhen(st.lastOk) + (st.lastRows && !st.lastErr ? "（" + st.lastRows + " 班）" : "");
         if(st.lastErr) m += "｜⚠ " + st.lastErr + "（" + alWhen(st.lastRun) + "）" + (r.hint ? "｜" + r.hint : "");
+        // 排程逾時：已開啟自動查詢，但超過 1.5 個間隔都沒有執行紀錄 → 照實標出來
+        var lastAny = Math.max(st.lastRun || 0, st.lastOk || 0), due = (r.every || 180) * 60000 * 1.5;
+        if(r.on && lastAny && Date.now() - lastAny > due) m += "｜⚠ 排程逾時：上次執行 " + alWhen(lastAny) + "，之後沒有再執行（請確認 Chrome 沒關、電腦沒睡眠、OpsLink 仍在登入狀態）";
+        else if(r.on && !lastAny) m += "｜⚠ 自動查詢已開啟，但還沒有任何執行紀錄";
       }
       $("autoLegsMsg").textContent = m;
       $("btnAutoLegs").disabled = !!r.running;
