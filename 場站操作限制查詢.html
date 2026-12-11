@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.11e">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.11f">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -812,6 +812,123 @@ header.top .stat{display:none !important}
   header.top{padding-bottom:6px}
 }
 @media print{ .tabbar,.cdbanner,.uptoast{display:none !important} }
+/* ===== v2026.12.11f 航班地圖・手機版（地圖＋底部抽屜） ===== */
+.mm,.mm-more{display:none}
+@media (max-width:760px){
+  #p-map.mm-mob .fmhead,#p-map.mm-mob .fmnote{display:none}
+  #p-map.mm-mob:not(.mm-full) #fmWrap{position:absolute!important;left:-10000px;top:0;width:390px;visibility:hidden;pointer-events:none}
+  #p-map.mm-mob .mm{display:block}
+  #p-map.mm-mob .mm-more{display:block}
+  .mm{position:relative;height:calc(100svh - 92px - env(safe-area-inset-bottom,0px) - env(safe-area-inset-top,0px));min-height:460px;margin:0 -16px;overflow:hidden;
+    border-radius:22px;background:#E9EBEE;isolation:isolate;box-shadow:0 0 0 1px var(--line)}
+  html[data-mode="dark"] .mm{background:#1b1a18}
+  .mm-map{position:absolute;inset:0;z-index:0}
+  .mm-map .leaflet-container,.mm-map{background:transparent;font:inherit}
+  .mm-err{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;color:var(--muted);font-size:14px}
+  .mm .leaflet-control-attribution{font-size:9px;background:rgba(255,255,255,.6);border-radius:6px 0 0 0}
+  html[data-mode="dark"] .mm .leaflet-control-attribution{background:rgba(0,0,0,.45);color:#9a9184}
+  html[data-mode="dark"] .mm .leaflet-control-attribution a{color:#c8b48a}
+  .mm .leaflet-bottom.leaflet-right{bottom:auto;top:0}
+  /* 頂部 */
+  .mm-top{position:absolute;left:12px;right:12px;top:12px;z-index:500;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+  .mm-top>*{pointer-events:auto}
+  .mm-pill{display:flex;align-items:center;gap:7px;max-width:calc(100% - 56px);padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--text);
+    background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);box-shadow:0 4px 14px rgba(20,24,32,.14),0 0 0 .5px rgba(20,24,32,.08);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mm-pill i{flex:none;width:7px;height:7px;border-radius:50%;background:#9AA5B1}
+  .mm-pill.ok i{background:#2E9E6A;box-shadow:0 0 0 3px rgba(46,158,106,.18)}
+  .mm-pill.stale i{background:#D9921C}
+  .mm-pill.khold i,.mm-pill.bad i{background:#D9433A;box-shadow:0 0 0 3px rgba(217,67,58,.2);animation:mmPulse 1.4s ease-in-out infinite}
+  @keyframes mmPulse{50%{box-shadow:0 0 0 6px rgba(217,67,58,0)}}
+  .mm-fabs{display:flex;flex-direction:column;gap:8px}
+  .mm-fab{appearance:none;border:0;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;color:var(--text);cursor:pointer;
+    background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 4px 14px rgba(20,24,32,.14),0 0 0 .5px rgba(20,24,32,.08)}
+  .mm-fab svg{width:19px;height:19px}
+  .mm-fab[aria-pressed="false"]{opacity:.55}
+  html[data-mode="dark"] :is(.mm-pill,.mm-fab){background:rgba(34,29,24,.82);color:#F3EEE6;box-shadow:0 4px 16px rgba(0,0,0,.45),0 0 0 .5px rgba(255,225,180,.14)}
+  /* 標記 */
+  .mm-mk{background:none;border:0}
+  .mmk{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:flex;align-items:center;--c:#5F6B78;pointer-events:auto;cursor:pointer}
+  .mmk i{display:block;width:22px;height:22px;color:var(--c);filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35))}
+  .mmk i svg{width:100%;height:100%;fill:currentColor;stroke:#fff;stroke-width:1.2;paint-order:stroke}
+  .mmk span{position:absolute;left:21px;top:50%;transform:translateY(-50%);font:700 10.5px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#17222D;white-space:nowrap;
+    background:rgba(255,255,255,.9);padding:3px 5px;border-radius:5px;box-shadow:0 1px 3px rgba(0,0,0,.18);border-left:2.5px solid var(--c)}
+  .mmk.kout{--c:#2B7FD9}.mmk.kin{--c:#B23CA8}.mmk.khold{--c:#D9433A}.mmk.kwarn{--c:#D98A1C}.mmk.koth{--c:#7A8794}
+  .mmk.khold i{animation:mmBlink 1.2s ease-in-out infinite}
+  @keyframes mmBlink{50%{filter:drop-shadow(0 0 6px rgba(217,67,58,.9))}}
+  .mmk.sel i{width:30px;height:30px}
+  .mmk.sel span{background:#17222D;color:#fff;font-size:11.5px}
+  .mm-far .mmk:not(.sel):not(.khold) span,.mm-nolbl .mmk:not(.sel) span{display:none}
+  html[data-mode="dark"] .mmk i svg{stroke:#14110D}
+  html[data-mode="dark"] .mmk span{background:rgba(28,24,20,.92);color:#F3EEE6;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+  html[data-mode="dark"] .mmk.kout{--c:#5CB8FF} html[data-mode="dark"] .mmk.kin{--c:#F07AE6} html[data-mode="dark"] .mmk.khold{--c:#FF6B5A} html[data-mode="dark"] .mmk.kwarn{--c:#F2B24A} html[data-mode="dark"] .mmk.koth{--c:#B8AE9E}
+  html[data-mode="dark"] .mmk.sel span{background:#E2C48A;color:#1C1814}
+  /* 抽屜 */
+  .mm-sheet{position:absolute;left:0;right:0;top:0;height:88%;z-index:600;display:flex;flex-direction:column;background:var(--panel,#fff);border-radius:20px 20px 0 0;
+    box-shadow:0 -10px 30px -6px rgba(20,24,32,.22),0 -1px 0 rgba(20,24,32,.06);transition:transform .34s cubic-bezier(.22,.9,.3,1);will-change:transform}
+  html[data-mode="dark"] .mm-sheet{background:#1C1814;box-shadow:0 -12px 34px -6px rgba(0,0,0,.6),0 -1px 0 rgba(255,225,180,.1)}
+  .mm-grab{flex:none;padding:9px 0 7px;cursor:grab;touch-action:none}
+  .mm-grab i{display:block;width:38px;height:5px;margin:0 auto;border-radius:3px;background:rgba(120,128,140,.35)}
+  .mm-body{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:2px 14px 20px}
+  .mm[data-snap="min"] .mm-body{overflow:hidden}
+  .mmseg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:3px;margin:2px 0 12px;border-radius:12px;background:rgba(118,118,128,.12)}
+  .mmseg button{appearance:none;border:0;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--muted);padding:7px 0;border-radius:9px;cursor:pointer;display:flex;justify-content:center;align-items:baseline;gap:4px}
+  .mmseg button i{font-style:normal;font-size:11px;font-weight:700;opacity:.75;font-variant-numeric:tabular-nums}
+  .mmseg button[aria-pressed="true"]{background:var(--panel,#fff);color:var(--text);box-shadow:0 3px 8px rgba(0,0,0,.1),0 0 0 .5px rgba(0,0,0,.05)}
+  html[data-mode="dark"] .mmseg{background:rgba(255,255,255,.07)}
+  html[data-mode="dark"] .mmseg button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#F3EEE6}
+  .mma{display:block;width:100%;text-align:left;appearance:none;border:0;font:inherit;cursor:pointer;margin:0 0 10px;padding:12px 14px;border-radius:16px;color:#fff;
+    background:linear-gradient(135deg,#F0645A,#C93A33);box-shadow:0 10px 22px -12px rgba(201,58,51,.8)}
+  .mma b{font-size:15.5px;font-weight:800;letter-spacing:.2px}.mma span{font-size:12.5px;font-weight:700;opacity:.9}
+  .mma small{display:block;margin-top:3px;font-size:12px;opacity:.92;line-height:1.45}
+  .mmc{display:block;width:100%;text-align:left;appearance:none;font:inherit;color:var(--text);cursor:pointer;margin:0 0 8px;padding:11px 13px;border-radius:14px;
+    background:var(--panel,#fff);border:1px solid var(--line);border-left:3px solid var(--c,#9AA5B1);--c:#9AA5B1}
+  .mmc.kout,.mmd.kout{--c:#2B7FD9}.mmc.kin,.mmd.kin{--c:#B23CA8}.mmc.khold,.mmd.khold{--c:#D9433A}.mmc.kwarn,.mmd.kwarn{--c:#D98A1C}
+  html[data-mode="dark"] .mmc{background:#231E18;border-color:rgba(255,225,180,.1)}
+  html[data-mode="dark"] :is(.mmc,.mmd).kout{--c:#5CB8FF} html[data-mode="dark"] :is(.mmc,.mmd).kin{--c:#F07AE6} html[data-mode="dark"] :is(.mmc,.mmd).khold{--c:#FF6B5A} html[data-mode="dark"] :is(.mmc,.mmd).kwarn{--c:#F2B24A}
+  .mmc:active{transform:scale(.99)}
+  .mmc1{display:flex;align-items:center;gap:6px;min-width:0}
+  .mmc1 b{font:800 14.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.2px}
+  .mmc1 em,.mmd-h em{font-style:normal;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:6px;color:var(--c);background:color-mix(in srgb,var(--c) 13%,transparent);white-space:nowrap}
+  .mmc1 small{font-size:11px;color:var(--muted);font-weight:600}
+  .mmc1 span{margin-left:auto;font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted);white-space:nowrap}
+  .mmbar{height:3px;border-radius:2px;background:rgba(120,128,140,.16);margin:8px 0 6px;overflow:hidden}
+  .mmbar i{display:block;height:100%;border-radius:2px;background:var(--c,#2B7FD9)}
+  .mmbar.big{height:5px;margin:4px 0 14px}
+  .mmc2{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .mmc3,.mmd-nx{margin-top:7px;padding:7px 9px;border-radius:9px;font-size:11.5px;line-height:1.5;color:var(--text);background:rgba(217,146,28,.09);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+  .mmc3 span,.mmd-nx span{margin-left:auto;font-weight:700;color:var(--muted)}
+  .mmc3 .kwarn,.mmd-nx .kwarn{color:#B86E0A}.mmc3 .bad,.mmd-nx .bad{color:#C9382E}
+  .mm-empty{padding:30px 0;text-align:center;color:var(--muted);font-size:13px}
+  /* 詳細 */
+  .mmd{padding-top:2px}
+  .mmd-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .mmd-h>div{flex:1;min-width:0}
+  .mmd-h b{display:block;font:800 22px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace}
+  .mmd-h small{font-size:12px;color:var(--muted)}
+  .mmd-h em{font-size:12px;padding:4px 10px}
+  
+  .mmd-back{appearance:none;border:0;width:34px;height:34px;border-radius:50%;font-size:24px;line-height:1;color:var(--text);background:rgba(118,118,128,.12);cursor:pointer;flex:none}
+  .mmd-rt{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .mmd-rt>div{flex:1}.mmd-rt>div:last-child{text-align:right}
+  .mmd-rt b{display:block;font:800 26px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:1px}
+  .mmd-rt small{display:block;margin-top:5px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .mmd-rt>i{width:22px;height:22px;color:var(--muted);transform:rotate(90deg);flex:none}
+  .mmd-rt>i svg{width:100%;height:100%;fill:currentColor}
+  .mmd em.lt{font-style:normal;color:#C9382E;font-weight:700}.mmd em.er{font-style:normal;color:#17905F;font-weight:700}
+  .mmd dl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0;border-top:1px solid var(--line)}
+  .mmd dl>div{padding:10px 2px;border-bottom:1px solid var(--line)}
+  .mmd dl>div:nth-child(odd){padding-right:10px}
+  .mmd dt{font-size:11.5px;color:var(--muted);margin-bottom:3px}
+  .mmd dd{margin:0;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+  .mmd-nx{margin-top:12px;font-size:12.5px}
+  .mmd-nx b{width:100%;font-size:11.5px;color:var(--muted)}
+  .mmd-nx small{width:100%;color:var(--muted)}
+  .mmd-go{display:block;width:100%;margin-top:14px;appearance:none;border:0;border-radius:13px;padding:12px;font:inherit;font-size:14.5px;font-weight:700;color:var(--panel,#fff);background:var(--text);cursor:pointer}
+  html[data-mode="dark"] .mmd-go{background:#E2C48A;color:#1C1814}
+  .mm-more{appearance:none;width:100%;margin:12px 0 4px;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--panel,#fff);color:var(--muted);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  html.mm-on .srfab,html.mm-on .totop{opacity:0!important;pointer-events:none!important;transform:scale(.6)!important}
+}
+
 /* ===== v2026.12.11a 頁籤分組＋航班地圖 ===== */
 nav.tabs .tsep{flex:none;width:1px;align-self:stretch;margin:7px 4px;background:var(--line);opacity:.9;position:relative;z-index:1}
 nav.tabs button{min-width:88px}
@@ -1468,7 +1585,7 @@ html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.11e：修正航班地圖在手機讀不到資料（沿用空位查詢的查看碼讀取中繼）｜2026.12.11d：航班地圖改依最新版即時航班看板（台灣視角新增進場時段膠囊、延遲出發、懸停提示；機型改以 TDX 為準並可自行更正）｜2026.12.11c：航班地圖高度改為 B 標準（電腦 560px、手機 320px）｜2026.12.11b：航班地圖底色跟隨本 App 的純白／暖炭香檳金，日夜切換即時同步｜2026.12.11a：新增「航班地圖」頁籤（盤旋偵測、周邊航機、盤旋／轉降紀錄、ADS-B 地圖，與值班台同步）；頁籤改依工作分組：手機底部改 4 組（場站／航班／試算／聯絡），組內用分段鈕切換｜2026.12.10b：修正手機版空位卡片右側合計區跑版（抵台航班標題較長時「合計空位」斷行、訂位數與載客率橫條被切掉）｜2026.12.10a：空位查詢每班的合計空位／TTL 訂位下方新增載客率橫條（依載客率變色，超過 100% 為超賣）｜2026.12.09g：JX 內部單位分機改為「9830-2526/2528」連續呈現，每個分機仍可點撥｜2026.12.09f：聯絡電話頁 JX 內部單位移到最上方，內部單位與台灣區備降站改為可收摺（記住開合狀態）｜2026.12.09e：「備降聯絡」改名「聯絡電話」（底部頁籤「聯絡」），新增 JX 內部單位聯絡表（TAP／OCC／FOD／CCD，分機可直接點撥）｜2026.12.09d：依「APP編輯各站操作限制表」更新各站資料（移除無資料的 DFW、IAD，共 40 站；NGO 免稅品狀態全形 Ｖ 修正）｜2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.11e</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.11f：航班地圖手機版改為滿版地圖＋底部抽屜（航班卡、篩選、詳細資料）＋盤旋警示卡；地圖底色跟隨日夜｜2026.12.11e：修正航班地圖在手機讀不到資料（沿用空位查詢的查看碼讀取中繼）｜2026.12.11d：航班地圖改依最新版即時航班看板（台灣視角新增進場時段膠囊、延遲出發、懸停提示；機型改以 TDX 為準並可自行更正）｜2026.12.11c：航班地圖高度改為 B 標準（電腦 560px、手機 320px）｜2026.12.11b：航班地圖底色跟隨本 App 的純白／暖炭香檳金，日夜切換即時同步｜2026.12.11a：新增「航班地圖」頁籤（盤旋偵測、周邊航機、盤旋／轉降紀錄、ADS-B 地圖，與值班台同步）；頁籤改依工作分組：手機底部改 4 組（場站／航班／試算／聯絡），組內用分段鈕切換｜2026.12.10b：修正手機版空位卡片右側合計區跑版（抵台航班標題較長時「合計空位」斷行、訂位數與載客率橫條被切掉）｜2026.12.10a：空位查詢每班的合計空位／TTL 訂位下方新增載客率橫條（依載客率變色，超過 100% 為超賣）｜2026.12.09g：JX 內部單位分機改為「9830-2526/2528」連續呈現，每個分機仍可點撥｜2026.12.09f：聯絡電話頁 JX 內部單位移到最上方，內部單位與台灣區備降站改為可收摺（記住開合狀態）｜2026.12.09e：「備降聯絡」改名「聯絡電話」（底部頁籤「聯絡」），新增 JX 內部單位聯絡表（TAP／OCC／FOD／CCD，分機可直接點撥）｜2026.12.09d：依「APP編輯各站操作限制表」更新各站資料（移除無資料的 DFW、IAD，共 40 站；NGO 免稅品狀態全形 Ｖ 修正）｜2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.11f</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -8373,6 +8490,7 @@ I18N.init();
       if(!t){ setStat(EN() ? "Waiting for data" : "等待值班台資料", false); return; }
       var m = Math.round((Date.now() - t) / 60000), d = new Date(t);
       var ago = m < 1 ? (EN() ? "just now" : "剛剛") : (m < 60 ? m + (EN() ? " min ago" : " 分鐘前") : p2(d.getHours()) + ":" + p2(d.getMinutes()));
+      if(window.__mmTick) window.__mmTick();
       setStat((EN() ? "Updated " : "更新 ") + ago + "・" + n + (EN() ? " aircraft" : " 架"), m < 10);
     }catch(e){}
   }
@@ -8401,6 +8519,7 @@ I18N.init();
     }catch(e){}
   }
   new MutationObserver(theme).observe(document.documentElement, { attributes:true, attributeFilter:["data-mode","data-skin"] });
+  window.__fmWin = function(){ try{ return ifr && ifr.contentWindow; }catch(e){ return null; } };
   /* 讀取中繼需要「查看碼」：沿用空位查詢已輸入的查看碼 */
   window.__jxRelayCode = function(){ try{ return (window.CRED && window.CRED.get("sxCode")) || ""; }catch(e){ return ""; } };
   var needBox = null;
@@ -8443,6 +8562,327 @@ I18N.init();
   new MutationObserver(obs).observe(tab, { attributes:true, attributeFilter:["aria-selected"] });
   var rb = document.getElementById("fmReload"); if(rb) rb.onclick = function(){ load(); };
   obs();
+})();
+</script>
+<script>
+/* ---- 航班地圖・手機版：滿版地圖＋底部抽屜＋盤旋警示卡（資料取自內嵌看板的計算結果） ---- */
+(function(){
+  var tab = document.getElementById("t-map"), sec = document.getElementById("p-map"), wrap = document.getElementById("fmWrap");
+  if(!tab || !sec || !wrap) return;
+  var mq = matchMedia("(max-width:760px)");
+  var EN = function(){ return document.documentElement.lang === "en"; };
+  var T = function(z, e){ return EN() ? e : z; };
+  var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return { "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]; }); };
+  var BASES = { TPE:[25.0777,121.2328], RMQ:[24.2647,120.6206], KHH:[22.5771,120.3500] };
+  var PLANE = '<svg viewBox="0 0 24 24"><path d="M12 2c.8 0 1.3.7 1.3 1.6V9l7.7 4.6v2l-7.7-2.3v4.5l2.2 1.6V21L12 20.1 8.5 21v-1.6l2.2-1.6v-4.5L3 15.6v-2L10.7 9V3.6C10.7 2.7 11.2 2 12 2z"/></svg>';
+  var S = { built:false, map:null, base:null, mk:{}, trail:null, sel:"", filt:"all", snap:"mid", lbl:true, lastSig:"", rows:[], tr:{} };
+
+  /* ---------- 版面 ---------- */
+  var mm = document.createElement("div");
+  mm.className = "mm"; mm.id = "mm"; mm.setAttribute("data-noi18n","");
+  mm.innerHTML =
+    '<div class="mm-map" id="mmMap"></div>' +
+    '<div class="mm-top"><div class="mm-pill" id="mmPill"><i></i><span>…</span></div>' +
+      '<div class="mm-fabs"><button type="button" class="mm-fab" id="mmHome" aria-label="回到台灣"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>' +
+      '<button type="button" class="mm-fab" id="mmLbl" aria-label="標籤" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></button></div></div>' +
+    '<div class="mm-sheet" id="mmSheet"><div class="mm-grab" id="mmGrab"><i></i></div>' +
+      '<div class="mm-body" id="mmBody"></div></div>';
+  sec.insertBefore(mm, wrap);
+  var full = document.createElement("button");
+  full.type = "button"; full.className = "mm-more"; full.id = "mmMore";
+  sec.appendChild(full);
+
+  function on(){ return mq.matches && tab.getAttribute("aria-selected") === "true"; }
+  function mode(){
+    var m = mq.matches;
+    document.documentElement.classList.toggle("mm-on", m && tab.getAttribute("aria-selected") === "true");
+    sec.classList.toggle("mm-mob", m);
+    full.textContent = sec.classList.contains("mm-full") ? T("收合完整資訊","Hide full details") : T("完整資訊（盤旋偵測、雷達、紀錄）","Full details (holding, radar, log)");
+  }
+  full.onclick = function(){
+    sec.classList.toggle("mm-full");
+    mode();
+    if(sec.classList.contains("mm-full")) setTimeout(function(){ wrap.scrollIntoView({ behavior:"smooth", block:"start" }); }, 60);
+  };
+
+  /* ---------- 抽屜拖曳 ---------- */
+  var sheet = mm.querySelector("#mmSheet"), grab = mm.querySelector("#mmGrab"), body = mm.querySelector("#mmBody");
+  function snapPx(k){
+    var H = mm.clientHeight || 600;
+    return k === "max" ? Math.round(H * 0.12) : k === "min" ? H - 112 : Math.round(H * 0.5);
+  }
+  function setSnap(k, anim){
+    S.snap = k;
+    sheet.style.transition = anim === false ? "none" : "";
+    sheet.style.transform = "translateY(" + snapPx(k) + "px)";
+    mm.setAttribute("data-snap", k);
+  }
+  var drag = null;
+  function dStart(e){
+    var p = e.touches ? e.touches[0] : e;
+    drag = { y:p.clientY, o:snapPx(S.snap), t:Date.now(), moved:false };
+    sheet.style.transition = "none";
+  }
+  function dMove(e){
+    if(!drag) return;
+    var p = e.touches ? e.touches[0] : e, dy = p.clientY - drag.y;
+    if(Math.abs(dy) > 4) drag.moved = true;
+    var y = Math.max(snapPx("max") - 20, Math.min(snapPx("min") + 30, drag.o + dy));
+    sheet.style.transform = "translateY(" + y + "px)";
+    if(e.cancelable) e.preventDefault();
+  }
+  function dEnd(e){
+    if(!drag) return;
+    var p = e.changedTouches ? e.changedTouches[0] : e, dy = p.clientY - drag.y, v = dy / Math.max(1, Date.now() - drag.t), d = drag;
+    drag = null;
+    if(!d.moved){ setSnap(S.snap === "min" ? "mid" : S.snap === "mid" ? "max" : "mid"); return; }
+    var cur = d.o + dy, order = ["max","mid","min"], best = "mid", bd = 1e9;
+    if(v < -0.5) best = S.snap === "min" ? "mid" : "max";
+    else if(v > 0.5) best = S.snap === "max" ? "mid" : "min";
+    else order.forEach(function(k){ var dd = Math.abs(snapPx(k) - cur); if(dd < bd){ bd = dd; best = k; } });
+    setSnap(best);
+  }
+  grab.addEventListener("touchstart", dStart, { passive:true });
+  grab.addEventListener("touchmove", dMove, { passive:false });
+  grab.addEventListener("touchend", dEnd);
+  grab.addEventListener("mousedown", function(e){ dStart(e); var mv = function(ev){ dMove(ev); }, up = function(ev){ dEnd(ev); removeEventListener("mousemove", mv); removeEventListener("mouseup", up); }; addEventListener("mousemove", mv); addEventListener("mouseup", up); });
+  /* 清單捲到頂再往下拉＝收合抽屜 */
+  var bY = null;
+  body.addEventListener("touchstart", function(e){ bY = body.scrollTop <= 0 ? e.touches[0].clientY : null; }, { passive:true });
+  body.addEventListener("touchmove", function(e){ if(bY != null && e.touches[0].clientY - bY > 60 && S.snap !== "min"){ bY = null; setSnap(S.snap === "max" ? "mid" : "min"); } }, { passive:true });
+
+  /* ---------- 地圖 ---------- */
+  function loadL(){
+    if(window.L) return Promise.resolve();
+    if(S.lp) return S.lp;
+    S.lp = new Promise(function(res, rej){
+      var c = document.createElement("link"); c.rel = "stylesheet"; c.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(c);
+      var j = document.createElement("script"); j.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js";
+      j.onload = function(){ res(); }; j.onerror = function(){ S.lp = null; rej(new Error("map")); };
+      document.head.appendChild(j);
+    });
+    return S.lp;
+  }
+  function dark(){ return document.documentElement.getAttribute("data-mode") === "dark"; }
+  function setBase(){
+    if(!S.map) return;
+    var k = dark() ? "Dark" : "Light";
+    if(S.baseK === k) return;
+    if(S.base) S.map.removeLayer(S.base);
+    var E = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_" + k + "_Gray_";
+    S.base = L.layerGroup([
+      L.tileLayer(E + "Base/MapServer/tile/{z}/{y}/{x}", { maxZoom:16, maxNativeZoom:16, attribution:"Tiles &copy; Esri" }),
+      L.tileLayer(E + "Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom:16, maxNativeZoom:16 })
+    ]).addTo(S.map);
+    S.baseK = k;
+  }
+  function build(){
+    if(S.built) return;
+    S.built = true;
+    loadL().then(function(){
+      S.map = L.map("mmMap", { zoomControl:false, attributionControl:true, worldCopyJump:true, zoomSnap:0.5 }).setView([23.8, 121], 5);
+      S.map.attributionControl.setPrefix("");
+      setBase();
+      S.map.on("zoomend", function(){ mm.classList.toggle("mm-far", S.map.getZoom() < 4.5); });
+      S.map.on("click", function(){ if(S.sel){ select(""); } });
+      mm.classList.toggle("mm-far", S.map.getZoom() < 4.5);
+      tick(true);
+    }).catch(function(){ mm.querySelector("#mmMap").innerHTML = '<div class="mm-err">' + T("地圖元件載入失敗，請確認網路後重新整理","Map failed to load. Check the connection and reload.") + "</div>"; });
+  }
+  new MutationObserver(function(ms){ setBase(); if(ms.some(function(m){ return m.attributeName === "lang"; })){ mode(); tick(true); } }).observe(document.documentElement, { attributes:true, attributeFilter:["data-mode","lang"] });
+  mm.querySelector("#mmHome").onclick = function(){ select(""); if(S.map) S.map.flyTo([23.8, 121], 6, { duration:.6 }); };
+  mm.querySelector("#mmLbl").onclick = function(){ S.lbl = !S.lbl; this.setAttribute("aria-pressed", S.lbl ? "true" : "false"); mm.classList.toggle("mm-nolbl", !S.lbl); };
+
+  /* ---------- 資料 ---------- */
+  function W(){ try{ return window.__fmWin && window.__fmWin(); }catch(e){ return null; } }
+  function nm(a, b, c, d){ var R = 3440.065, r = Math.PI/180, x = (c-a)*r, y = (d-b)*r, s = Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2); return 2*R*Math.asin(Math.sqrt(s)); }
+  function brg(a, b, c, d){ var r = Math.PI/180, y = Math.sin((d-b)*r)*Math.cos(c*r), x = Math.cos(a*r)*Math.sin(c*r)-Math.sin(a*r)*Math.cos(c*r)*Math.cos((d-b)*r); return (Math.atan2(y, x)/r + 360) % 360; }
+  var DIR8 = ["北","東北","東","東南","南","西南","西","西北"], DIR8E = ["N","NE","E","SE","S","SW","W","NW"];
+  function nearBase(t){
+    var best = null;
+    Object.keys(BASES).forEach(function(k){ var b = BASES[k], d = nm(b[0], b[1], t.lat, t.lon); if(!best || d < best.d) best = { k:k, d:d, b:brg(b[0], b[1], t.lat, t.lon) }; });
+    return best;
+  }
+  function alt(a){ a = +a || 0; return a >= 18000 ? "FL" + Math.round(a/100) : a ? a.toLocaleString() + " ft" : "—"; }
+  function hm(w, ms){ try{ return ms ? w.twHmOf(ms) : ""; }catch(e){ var d = new Date(ms); return ("0"+d.getHours()).slice(-2) + ":" + ("0"+d.getMinutes()).slice(-2); } }
+  function cls(r){ return r.divert ? "khold" : r.level >= 2 ? "khold" : r.level === 1 ? "kwarn" : r.dir === "o" ? "kout" : r.dir === "i" ? "kin" : "koth"; }
+  function collect(){
+    var w = W(); if(!w || !w.HOLD) return null;
+    var tr = w.HOLD.tracks || {}, rows = [], seen = {};
+    ((w.TW && w.TW.rows) || []).forEach(function(r){ if(tr[r.hex]){ rows.push(r); seen[r.hex] = 1; } });
+    Object.keys(tr).forEach(function(k){
+      var t = tr[k]; if(seen[k] || t.onGround || t.lat == null) return;
+      var rt = null; try{ rt = w.holdRoute(t); }catch(e){}
+      rows.push({ hex:k, fno:t.fno || t.cs || k.toUpperCase(), type:t.type || "", from:rt && rt.from || "?", to:rt && rt.to || "?", dir:"x", alt:t.alt, level:t.level || 0, divert:!!t.divert, remain:null, prog:null });
+    });
+    rows.forEach(function(r){ r.k = cls(r); });
+    return { w:w, tr:tr, rows:rows };
+  }
+
+  /* ---------- 標記 ---------- */
+  function icon(r, t){
+    var sel = S.sel === r.hex;
+    return L.divIcon({ className:"mm-mk", iconSize:[0,0],
+      html:'<div class="mmk ' + r.k + (sel ? " sel" : "") + '"><i style="transform:rotate(' + Math.round(+t.trk || 0) + 'deg)">' + PLANE + '</i><span>' + esc(r.fno) + "</span></div>" });
+  }
+  function drawMarkers(D){
+    if(!S.map) return;
+    var keep = {};
+    D.rows.forEach(function(r){
+      var t = D.tr[r.hex]; if(!t || t.lat == null) return;
+      keep[r.hex] = 1;
+      var sig = r.k + "|" + Math.round(+t.trk || 0) + "|" + r.fno + "|" + (S.sel === r.hex);
+      var m = S.mk[r.hex];
+      if(!m){
+        m = S.mk[r.hex] = L.marker([t.lat, t.lon], { icon:icon(r, t), zIndexOffset: r.k === "khold" ? 900 : 0 }).addTo(S.map);
+        m.on("click", function(ev){ L.DomEvent.stopPropagation(ev); select(r.hex, true); });
+        m._sig = sig;
+      }else{
+        m.setLatLng([t.lat, t.lon]);
+        if(m._sig !== sig){ m.setIcon(icon(r, t)); m._sig = sig; }
+      }
+      m.setZIndexOffset(S.sel === r.hex ? 2000 : r.k === "khold" ? 900 : r.k === "kwarn" ? 500 : 0);
+    });
+    Object.keys(S.mk).forEach(function(k){ if(!keep[k]){ S.map.removeLayer(S.mk[k]); delete S.mk[k]; } });
+    if(S.trail){ S.map.removeLayer(S.trail); S.trail = null; }
+    var st = S.sel && D.tr[S.sel];
+    if(st && st.pts && st.pts.length > 1){
+      S.trail = L.polyline(st.pts.map(function(p){ return [p.lat, p.lon]; }).concat([[st.lat, st.lon]]), { color: dark() ? "#E2C48A" : "#2B6CB0", weight:2.5, opacity:.85, dashArray:"1 6", lineCap:"round" }).addTo(S.map);
+    }
+  }
+
+  /* ---------- 抽屜內容 ---------- */
+  function tagTxt(r){
+    return r.divert ? T("疑似轉降","Diverting") : r.level >= 2 ? T("盤旋中","Holding") : r.level === 1 ? T("注意","Watch") : r.dir === "o" ? T("往外站","Outbound") : r.dir === "i" ? T("返台","Inbound") : r.dir === "d" ? T("本站間","Domestic") : T("其他","Other");
+  }
+  function cardHtml(D, r){
+    var t = D.tr[r.hex] || {}, w = D.w, l2 = [];
+    if(r.remain != null) l2.push(T("剩 ","") + Math.round(r.remain).toLocaleString() + T(" 浬"," nm left"));
+    else { var nb = nearBase(t); if(nb) l2.push(T("距 ","") + nb.k + " " + Math.round(nb.d) + T(" 浬"," nm")); }
+    l2.push(alt(t.alt || r.alt));
+    if(r.tm && (r.tm.eta || r.tm.sta)) l2.push((r.tm.eta ? T("預估 ","ETA ") : "STA ") + hm(w, r.tm.eta || r.tm.sta));
+    return '<button type="button" class="mmc ' + r.k + (S.sel === r.hex ? " sel" : "") + '" data-hex="' + esc(r.hex) + '">' +
+      '<div class="mmc1"><b>' + esc(r.fno) + '</b><em>' + tagTxt(r) + "</em>" + (r.type ? "<small>" + esc(r.type) + "</small>" : "") + '<span>' + esc(r.from) + "→" + esc(r.to) + "</span></div>" +
+      (r.prog != null ? '<div class="mmbar"><i style="width:' + Math.round(r.prog * 100) + '%"></i></div>' : "") +
+      '<div class="mmc2">' + l2.join("・") + "</div>" +
+      (r.nx && !r.nx.none ? '<div class="mmc3">' + (r.nx.ret ? T("回台後接飛 ","Next after return ") : T("下一段 ","Next leg ")) + esc(r.nx.flt || "") + " " + esc(r.nx.from || "") + "→" + esc(r.nx.to || "") +
+        (r.nx.std ? " " + hm(w, r.nx.std) : "") + (r.nx.turn != null ? '<span class="' + (r.nx.turn < 45 ? "bad" : r.nx.turn < 75 ? "warn" : "") + '">' + T("過站 ","TAT ") + Math.floor(r.nx.turn/60) + "h" + ("0" + (r.nx.turn % 60)).slice(-2) + "m</span>" : "") + "</div>" : "") +
+      "</button>";
+  }
+  function alertHtml(D){
+    var hs = D.rows.filter(function(r){ return r.k === "khold"; });
+    if(!hs.length) return "";
+    return hs.slice(0, 3).map(function(r){
+      var t = D.tr[r.hex] || {}, nb = nearBase(t), laps = t.laps ? Math.floor(+t.laps) : 0;
+      return '<button type="button" class="mma" data-hex="' + esc(r.hex) + '"><div><b>' + esc(r.fno) + " " + tagTxt(r) + "</b>" + (laps ? "<span>・" + T("第 " + laps + " 圈","lap " + laps) + "</span>" : "") + "</div>" +
+        "<small>" + (nb ? nb.k + " " + T(DIR8[Math.round(nb.b/45) % 8] + "方 ", DIR8E[Math.round(nb.b/45) % 8] + " ") + Math.round(nb.d) + T(" 浬"," nm") + "・" : "") + alt(t.alt) + "・" + esc(r.from) + "→" + esc(r.to) + "</small></button>";
+    }).join("");
+  }
+  function detailHtml(D, r){
+    var t = D.tr[r.hex] || {}, w = D.w, nb = nearBase(t), tm = r.tm || {};
+    function kv(k, v){ return v ? "<div><dt>" + k + "</dt><dd>" + v + "</dd></div>" : ""; }
+    var late = function(s, e){ if(!s || !e) return ""; var d = Math.round((e - s)/60000); return Math.abs(d) < 5 ? "" : ' <em class="' + (d > 0 ? "lt" : "er") + '">' + (d > 0 ? T("晚","+") : T("早","−")) + Math.abs(d) + T("分","m") + "</em>"; };
+    return '<div class="mmd ' + r.k + '"><div class="mmd-h"><button type="button" class="mmd-back" id="mmBack" aria-label="返回">‹</button><div><b>' + esc(r.fno) + "</b>" +
+        (t.cs && t.cs !== r.fno ? "<small>" + esc(t.cs) + "</small>" : "") + '</div><em class="' + r.k + '">' + tagTxt(r) + "</em></div>" +
+      '<div class="mmd-rt"><div><b>' + esc(r.from) + "</b><small>" + (tm.std ? "STD " + hm(w, tm.std) + late(tm.std, tm.etd) : "") + '</small></div><i>' + PLANE + '</i><div><b>' + esc(r.to) + "</b><small>" +
+        (tm.sta ? "STA " + hm(w, tm.sta) + late(tm.sta, tm.eta) : "") + "</small></div></div>" +
+      (r.prog != null ? '<div class="mmbar big"><i style="width:' + Math.round(r.prog * 100) + '%"></i></div>' : "") +
+      "<dl>" + kv(T("剩餘距離","Remaining"), r.remain != null ? Math.round(r.remain).toLocaleString() + T(" 浬"," nm") : "") +
+        kv(T("預估抵達","ETA"), tm.eta ? hm(w, tm.eta) : "") +
+        kv(T("高度","Altitude"), alt(t.alt)) + kv(T("地速","Ground speed"), t.gs ? Math.round(t.gs) + " kt" : "") +
+        kv(T("航向","Track"), t.trk != null ? Math.round(t.trk) + "°" : "") +
+        kv(T("離最近本站","Nearest base"), nb ? nb.k + " " + Math.round(nb.d) + T(" 浬"," nm") : "") +
+        kv(T("機型","Type"), esc(t.type || r.type || "")) + kv(T("註冊號","Reg"), esc(t.reg || "")) +
+        kv(T("盤旋","Holding"), t.laps ? T("第 " + Math.floor(t.laps) + " 圈","lap " + Math.floor(t.laps)) : "") + "</dl>" +
+      (r.nx && !r.nx.none ? '<div class="mmd-nx"><b>' + (r.nx.ret ? T("回台後接飛","Next after return") : T("下一段","Next leg")) + "</b>" + esc(r.nx.flt || "") + " " + esc(r.nx.from || "") + "→" + esc(r.nx.to || "") +
+        (r.nx.std ? "・" + hm(w, r.nx.std) + T(" 起飛"," dep") : "") + (r.nx.turn != null ? '<span class="' + (r.nx.turn < 45 ? "bad" : r.nx.turn < 75 ? "warn" : "") + '">' + T("過站 ","TAT ") + Math.floor(r.nx.turn/60) + "h" + ("0" + (r.nx.turn % 60)).slice(-2) + "m</span>" : "") +
+        (r.nx.reg ? "<small>" + esc(r.nx.reg) + "</small>" : "") + "</div>" : "") +
+      '<button type="button" class="mmd-go" id="mmGo">' + T("在地圖上置中","Center on map") + "</button></div>";
+  }
+  function listHtml(D){
+    var n = { all:D.rows.length, hold:0, out:0, "in":0 };
+    D.rows.forEach(function(r){ if(r.k === "khold" || r.k === "kwarn") n.hold++; if(r.dir === "o") n.out++; if(r.dir === "i") n["in"]++; });
+    var f = S.filt, list = D.rows.filter(function(r){ return f === "all" || (f === "hold" ? (r.k === "khold" || r.k === "kwarn") : f === "out" ? r.dir === "o" : r.dir === "i"); });
+    var seg = [["all",T("全部","All")],["hold",T("警示","Alerts")],["out",T("往外","Out")],["in",T("返台","In")]].map(function(x){
+      return '<button type="button" data-f="' + x[0] + '" aria-pressed="' + (f === x[0]) + '">' + x[1] + "<i>" + n[x[0]] + "</i></button>"; }).join("");
+    return alertHtml(D) + '<div class="mmseg">' + seg + "</div>" +
+      (list.length ? list.map(function(r){ return cardHtml(D, r); }).join("") : '<div class="mm-empty">' + T("目前沒有符合的航班","No flights match") + "</div>");
+  }
+  function paintSheet(D){
+    var r = S.sel && D.rows.filter(function(x){ return x.hex === S.sel; })[0];
+    var st = body.scrollTop;
+    body.innerHTML = r ? detailHtml(D, r) : listHtml(D);
+    if(!S.keepTop) body.scrollTop = st;
+    S.keepTop = false;
+  }
+  body.addEventListener("click", function(e){
+    var b = e.target.closest("[data-f]");
+    if(b){ S.filt = b.getAttribute("data-f"); S.keepTop = true; tick(true); body.scrollTop = 0; if(S.snap === "min") setSnap("mid"); return; }
+    var c = e.target.closest("[data-hex]");
+    if(c){ select(c.getAttribute("data-hex"), true); return; }
+    if(e.target.closest("#mmBack")){ select(""); return; }
+    if(e.target.closest("#mmGo")){ center(S.sel, true); }
+  });
+  function center(hex, zoom){
+    var t = S.tr[hex]; if(!S.map || !t || t.lat == null) return;
+    var z = zoom ? Math.max(S.map.getZoom(), 6.5) : S.map.getZoom();
+    var vis = mm.clientHeight - snapPx(S.snap);
+    var p = S.map.project([t.lat, t.lon], z).add([0, Math.max(0, vis) / 2]);
+    S.map.flyTo(S.map.unproject(p, z), z, { duration:.55 });
+  }
+  function select(hex, go){
+    S.sel = hex || ""; S.keepTop = true;
+    if(hex && S.snap === "min") setSnap("mid");
+    tick(true);
+    body.scrollTop = 0;
+    if(hex && go) center(hex, true);
+  }
+
+  /* ---------- 狀態列 ---------- */
+  function pill(D){
+    var el = mm.querySelector("#mmPill"), w = D && D.w, RL = (w && w.RELAY) || {};
+    if(!D){ el.className = "mm-pill"; el.lastChild.textContent = T("載入中…","Loading…"); return; }
+    if(RL.needCode){ el.className = "mm-pill bad"; el.lastChild.textContent = T("需要查看碼（到空位頁輸入）","View code needed"); return; }
+    var ok = +(w.HOLD.lastOk || 0), m = ok ? Math.round((Date.now() - ok)/60000) : null;
+    var h = D.rows.filter(function(r){ return r.k === "khold"; }).length;
+    el.className = "mm-pill" + (h ? " khold" : m != null && m < 10 ? " ok" : " stale");
+    el.lastChild.textContent = T("空中 ","Air ") + D.rows.length + (h ? T("・盤旋 ","・Holding ") + h : "") + "・" + (m == null ? T("等待值班台","Waiting") : m < 1 ? T("剛剛","now") : m + T(" 分前","m ago"));
+  }
+
+  /* ---------- 更新 ---------- */
+  function tick(force){
+    if(!on()) return;
+    var D = collect();
+    pill(D);
+    if(!D) return;
+    S.tr = D.tr; S.rows = D.rows;
+    if(S.sel && !D.tr[S.sel]) S.sel = "";
+    drawMarkers(D);
+    var sig = JSON.stringify([S.sel, S.filt, EN(), D.rows.map(function(r){ var t = D.tr[r.hex] || {}; return [r.hex, r.k, Math.round(r.remain || 0), Math.round((t.alt || 0)/100)]; })]);
+    if(force || sig !== S.lastSig){ S.lastSig = sig; paintSheet(D); }
+  }
+  window.__mmTick = function(){ tick(false); };
+  setInterval(function(){ if(!document.hidden) tick(false); }, 5000);
+
+  function enter(){
+    mode();
+    if(!on()) return;
+    build();
+    if(!S.snapInit){ S.snapInit = true; setSnap("mid", false); }
+    setTimeout(function(){
+      if(S.map) S.map.invalidateSize();
+      setSnap(S.snap, false);
+      var pr = document.createElement("div"); pr.style.cssText = "position:fixed;top:0;left:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden"; document.body.appendChild(pr);
+      var sat = pr.offsetHeight; pr.remove();
+      var y = mm.getBoundingClientRect().top + scrollY - sat - 6;
+      scrollTo({ top:Math.max(0, y), behavior:"smooth" });
+      tick(true);
+    }, 80);
+  }
+  new MutationObserver(function(){ tab.getAttribute("aria-selected") === "true" ? enter() : mode(); }).observe(tab, { attributes:true, attributeFilter:["aria-selected"] });
+  (mq.addEventListener ? mq.addEventListener("change", enter) : mq.addListener(enter));
+  addEventListener("resize", function(){ if(on()){ if(S.map) S.map.invalidateSize(); setSnap(S.snap, false); } });
+  enter();
 })();
 </script>
 </body>
