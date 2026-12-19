@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.19a">
+<html lang="zh-Hant" data-skin="glass" data-ver="v2026.12.19e">
 <head>
 <meta charset="utf-8">
 <meta name="theme-color" content="#FFFFFF" id="themeColor">
@@ -868,7 +868,11 @@ header.top .stat{display:none !important}
 .wxd-kpi div{background:var(--panel2);border-radius:12px;padding:9px 8px;text-align:center}
 .wxd-kpi small{display:block;font-size:10.5px;color:var(--muted)}
 .wxd-kpi b{font-size:17px}.wxd-kpi em{font-style:normal;font-size:11px;color:var(--muted)}
-.wxd-chart{display:block;width:100%;height:auto;margin:2px 0 0}
+.wxd-cw{position:relative;margin-top:2px}
+.wxd-chart{display:block;width:100%;height:auto;margin:0;touch-action:none;cursor:crosshair;color:var(--muted)}
+.wxd-cur{stroke:currentColor;stroke-width:1;stroke-dasharray:3 3;transition:opacity .15s}
+.wxd-tip{position:absolute;top:4px;z-index:5;pointer-events:none;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:11.5px;line-height:1.5;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.wxd-tip b{font-size:12px}
 .wxd-axis{display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);margin-top:2px}
 .wxd-dt b{display:block;font-size:14px;font-weight:600}.wxd-dt small{font-size:11px;color:var(--muted)}
 .wxd-ic{display:flex;align-items:center;gap:6px}.wxd-ic i{font-style:normal;font-size:22px;line-height:1}.wxd-ic small{font-size:12px;color:var(--text)}
@@ -881,7 +885,10 @@ header.top .stat{display:none !important}
 .rg{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.04em;padding:12px 2px 4px}
 .wk-h{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}
 .wk-h b{font-size:15px}.wk-h span{font-size:12px;color:var(--muted)}
-.wv-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--line2);border-radius:999px;padding:3px;margin:0 0 10px}
+.wv-seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:var(--line2);border-radius:999px;padding:3px;margin:0 0 10px}
+html[data-skin="glass"] .wv-seg{background:transparent;padding:4px}
+html[data-skin="glass"] .wv-seg button{position:relative;z-index:1;background:transparent !important;box-shadow:none !important}
+html[data-skin="glass"] .wv-seg button[aria-pressed="true"]{color:var(--text);font-weight:700}
 .wv-seg button{appearance:none;border:0;font:inherit;font-size:14px;font-weight:600;padding:8px 0;border-radius:999px;background:transparent;color:var(--muted);cursor:pointer}
 .wv-seg button[aria-pressed="true"]{background:var(--panel);color:var(--text);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .wk-r{display:grid;grid-template-columns:50px repeat(7,minmax(0,1fr));gap:2px;align-items:center;width:100%;padding:7px 0;border:0;border-top:1px solid var(--line2);background:transparent;color:inherit;font:inherit;text-align:center;cursor:pointer}
@@ -910,6 +917,7 @@ header.top .stat{display:none !important}
 .wxa-lbl.sev{color:var(--no)}
 .wxa-lbl.wat{color:var(--warn)}
 .wxa-box .wxa-sv{padding:4px 0}
+.wxa-sv .qtag{font-style:normal;font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;margin:0 6px 0 4px;background:var(--text);color:var(--panel);vertical-align:1px}
 .wxa h4{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--text)}
 .wxa h4 small{font-weight:400;font-size:11px;color:var(--muted)}
 .wxa h4 em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;min-width:24px;text-align:center;padding:1px 8px;border-radius:999px;background:var(--line2);color:var(--text)}
@@ -1560,7 +1568,7 @@ html[data-mode="dark"] .clcard .cl-lg .mvlg{background:#1C1814;box-shadow:inset 
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
     </button>
     <span class="offbadge" id="offBadge" data-noi18n><i></i><span id="offTxt">離線</span></span>
-    <div class="ver" id="appVerTag" data-noi18n title="2026.12.19a：天氣加入陣風、降雨機率、能見度（Open-Meteo）；週表每格顯示陣風與降雨；單站詳情加今日指標與未來 24 小時曲線；2026.12.17v：未來一週日期字體放大為 13px 粗體，星期標籤 11px；2026.12.17u：未來一週日期列改為凍結，捲動時固定在頂部；2026.12.17t：子分頁順序調整為單站詳情在左、區域預報在右；2026.12.17s：天氣頁改為子分頁（區域預報／單站詳情），點區域預報列即切到單站詳情；2026.12.17r：區域預報表顯示該區全部場站，選站只影響下方詳情；2026.12.17q：進入天氣頁籤時預設展開東北亞並選第一站；2026.12.17p：展開任一區域即預設選第一站顯示 METAR／TAF；2026.12.17o：今天的天氣警戒固定顯示全部站，不受區域篩選影響；2026.12.17n：最愛有釘選場站時自動選取第一站顯示 METAR／TAF；2026.12.17m：天氣頁選站改為方案 A：先點區域才展開站碼格，平時區域收合；2026.12.17l：天氣頁可釘選／取消最愛場站，區域列新增「★ 最愛」篩選；2026.12.17k：全年氣候改放天氣頁選站後的下方，限制頁不再顯示；2026.12.17j：天氣頁選站顯示 METAR、TAF 與 7 天預報；限制頁只保留全年氣候；2026.12.17i：一週預報改依台灣日期對齊（逐時資料以 UTC 取得，再換算台灣日期切日）；2026.12.17h：一週預報改為今天起算 7 天（第一欄「今天」，不再顯示昨天）；2026.12.17g：天氣頁新增區域按鈕與場站選單；預報圖示與溫度放大；2026.12.17f：天氣頁依區域分段（東北亞、東南亞…）；2026.12.17e：今天區塊移除觀察清單；一週預報改為天氣圖示；2026.12.17d：移除「全站對照」頁籤；2026.12.17c：修正英文「雷雨胞」翻譯；另有 未來 3 天警戒改為明確日期；2026.12.17b：一週預報改為上方符號、下方高溫／低溫分行；2026.12.17a：天氣獨立為「天氣」頁籤；移除未來 3 天警戒，改為未來一週天氣預報（每站每日天氣與高低溫）｜2026.12.16o：未來 3 天日期標題改為極簡配色（細色條、中性字色）｜2026.12.16n：未來 3 天的嚴重站依日期分區塊呈現（每區標示日期與站數）｜2026.12.16m：未來 3 天清單依日期順序排列（同日再依嚴重度）｜2026.12.16l：觀察表格欄位標題與內容左對齊、欄寬固定｜2026.12.16k：觀察站改為表格（代碼｜類型｜說明），觀察清單預設收合、可展開｜2026.12.16j：天氣警戒改為分層淡色底（嚴重紅底、觀察黃底）｜2026.12.16i：英文「異常速報」改為更直覺的 Disruption Alert／Disruption Report｜2026.12.16h：切換語言時場站詳細內容即時更新為英文｜2026.12.16g：場站限制的注意事項（備註）英文模式下全部改為英文｜2026.12.16f：英文模式下天氣警戒的判讀說明改為完整英文（修正中英混雜與誤譯）｜2026.12.16e：天氣警戒文字放大，方便閱讀｜2026.12.16d：天氣警戒改為文字摘要：嚴重站逐列附上天氣問題說明，觀察站以代碼列出，點代碼即開站｜2026.12.16c：天氣警戒改為「今天／未來 3 天」分段切換的單欄清單，點列即開啟該站｜2026.12.16b：場站限制頁新增「天氣警戒」總覽：今天（TAF 效期內）與未來 3 天（模式預報）的惡劣天氣場站，判讀門檻同「航點天氣警戒」，點代碼即開啟該站｜2026.12.16a：移除「航班地圖」頁籤，航班群只剩空位查詢；場站限制可釘選最愛場站（清單頂端「★ 我的最愛」快捷列，詳細頁標題列可釘選／取消，存在本機）｜2026.12.11g：航班地圖手機版重排：統計改膠囊列、地圖置頂、下方分段切換台灣視角／盤旋／雷達／紀錄、擠在一起的航機合成數字圓、標籤只留航班號；同頁不再放第二張地圖｜2026.12.11e：修正航班地圖在手機讀不到資料（沿用空位查詢的查看碼讀取中繼）｜2026.12.11d：航班地圖改依最新版即時航班看板（台灣視角新增進場時段膠囊、延遲出發、懸停提示；機型改以 TDX 為準並可自行更正）｜2026.12.11c：航班地圖高度改為 B 標準（電腦 560px、手機 320px）｜2026.12.11b：航班地圖底色跟隨本 App 的純白／暖炭香檳金，日夜切換即時同步｜2026.12.11a：新增「航班地圖」頁籤（盤旋偵測、周邊航機、盤旋／轉降紀錄、ADS-B 地圖，與值班台同步）；頁籤改依工作分組：手機底部改 4 組（場站／航班／試算／聯絡），組內用分段鈕切換｜2026.12.10b：修正手機版空位卡片右側合計區跑版（抵台航班標題較長時「合計空位」斷行、訂位數與載客率橫條被切掉）｜2026.12.10a：空位查詢每班的合計空位／TTL 訂位下方新增載客率橫條（依載客率變色，超過 100% 為超賣）｜2026.12.09g：JX 內部單位分機改為「9830-2526/2528」連續呈現，每個分機仍可點撥｜2026.12.09f：聯絡電話頁 JX 內部單位移到最上方，內部單位與台灣區備降站改為可收摺（記住開合狀態）｜2026.12.09e：「備降聯絡」改名「聯絡電話」（底部頁籤「聯絡」），新增 JX 內部單位聯絡表（TAP／OCC／FOD／CCD，分機可直接點撥）｜2026.12.09d：依「APP編輯各站操作限制表」更新各站資料（移除無資料的 DFW、IAD，共 40 站；NGO 免稅品狀態全形 Ｖ 修正）｜2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.19a</div>
+    <div class="ver" id="appVerTag" data-noi18n title="2026.12.19e：今天的天氣警戒加入地震（USGS，強震 M≥6.0・300 km 內列嚴重，M4.5 以上・150 km 內列地震觀察）；2026.12.19d：24 小時曲線加入滑鼠／觸控說明（時間、氣溫、陣風、降雨機率、能見度）；2026.12.19c：天氣子分頁預設改為單站詳情；2026.12.19b：天氣子分頁（區域預報／單站詳情）選取時改用與頂部頁籤相同的金色滑塊；2026.12.19a：天氣加入陣風、降雨機率、能見度（Open-Meteo）；週表每格顯示陣風與降雨；單站詳情加今日指標與未來 24 小時曲線；2026.12.17v：未來一週日期字體放大為 13px 粗體，星期標籤 11px；2026.12.17u：未來一週日期列改為凍結，捲動時固定在頂部；2026.12.17t：子分頁順序調整為單站詳情在左、區域預報在右；2026.12.17s：天氣頁改為子分頁（區域預報／單站詳情），點區域預報列即切到單站詳情；2026.12.17r：區域預報表顯示該區全部場站，選站只影響下方詳情；2026.12.17q：進入天氣頁籤時預設展開東北亞並選第一站；2026.12.17p：展開任一區域即預設選第一站顯示 METAR／TAF；2026.12.17o：今天的天氣警戒固定顯示全部站，不受區域篩選影響；2026.12.17n：最愛有釘選場站時自動選取第一站顯示 METAR／TAF；2026.12.17m：天氣頁選站改為方案 A：先點區域才展開站碼格，平時區域收合；2026.12.17l：天氣頁可釘選／取消最愛場站，區域列新增「★ 最愛」篩選；2026.12.17k：全年氣候改放天氣頁選站後的下方，限制頁不再顯示；2026.12.17j：天氣頁選站顯示 METAR、TAF 與 7 天預報；限制頁只保留全年氣候；2026.12.17i：一週預報改依台灣日期對齊（逐時資料以 UTC 取得，再換算台灣日期切日）；2026.12.17h：一週預報改為今天起算 7 天（第一欄「今天」，不再顯示昨天）；2026.12.17g：天氣頁新增區域按鈕與場站選單；預報圖示與溫度放大；2026.12.17f：天氣頁依區域分段（東北亞、東南亞…）；2026.12.17e：今天區塊移除觀察清單；一週預報改為天氣圖示；2026.12.17d：移除「全站對照」頁籤；2026.12.17c：修正英文「雷雨胞」翻譯；另有 未來 3 天警戒改為明確日期；2026.12.17b：一週預報改為上方符號、下方高溫／低溫分行；2026.12.17a：天氣獨立為「天氣」頁籤；移除未來 3 天警戒，改為未來一週天氣預報（每站每日天氣與高低溫）｜2026.12.16o：未來 3 天日期標題改為極簡配色（細色條、中性字色）｜2026.12.16n：未來 3 天的嚴重站依日期分區塊呈現（每區標示日期與站數）｜2026.12.16m：未來 3 天清單依日期順序排列（同日再依嚴重度）｜2026.12.16l：觀察表格欄位標題與內容左對齊、欄寬固定｜2026.12.16k：觀察站改為表格（代碼｜類型｜說明），觀察清單預設收合、可展開｜2026.12.16j：天氣警戒改為分層淡色底（嚴重紅底、觀察黃底）｜2026.12.16i：英文「異常速報」改為更直覺的 Disruption Alert／Disruption Report｜2026.12.16h：切換語言時場站詳細內容即時更新為英文｜2026.12.16g：場站限制的注意事項（備註）英文模式下全部改為英文｜2026.12.16f：英文模式下天氣警戒的判讀說明改為完整英文（修正中英混雜與誤譯）｜2026.12.16e：天氣警戒文字放大，方便閱讀｜2026.12.16d：天氣警戒改為文字摘要：嚴重站逐列附上天氣問題說明，觀察站以代碼列出，點代碼即開站｜2026.12.16c：天氣警戒改為「今天／未來 3 天」分段切換的單欄清單，點列即開啟該站｜2026.12.16b：場站限制頁新增「天氣警戒」總覽：今天（TAF 效期內）與未來 3 天（模式預報）的惡劣天氣場站，判讀門檻同「航點天氣警戒」，點代碼即開啟該站｜2026.12.16a：移除「航班地圖」頁籤，航班群只剩空位查詢；場站限制可釘選最愛場站（清單頂端「★ 我的最愛」快捷列，詳細頁標題列可釘選／取消，存在本機）｜2026.12.11g：航班地圖手機版重排：統計改膠囊列、地圖置頂、下方分段切換台灣視角／盤旋／雷達／紀錄、擠在一起的航機合成數字圓、標籤只留航班號；同頁不再放第二張地圖｜2026.12.11e：修正航班地圖在手機讀不到資料（沿用空位查詢的查看碼讀取中繼）｜2026.12.11d：航班地圖改依最新版即時航班看板（台灣視角新增進場時段膠囊、延遲出發、懸停提示；機型改以 TDX 為準並可自行更正）｜2026.12.11c：航班地圖高度改為 B 標準（電腦 560px、手機 320px）｜2026.12.11b：航班地圖底色跟隨本 App 的純白／暖炭香檳金，日夜切換即時同步｜2026.12.11a：新增「航班地圖」頁籤（盤旋偵測、周邊航機、盤旋／轉降紀錄、ADS-B 地圖，與值班台同步）；頁籤改依工作分組：手機底部改 4 組（場站／航班／試算／聯絡），組內用分段鈕切換｜2026.12.10b：修正手機版空位卡片右側合計區跑版（抵台航班標題較長時「合計空位」斷行、訂位數與載客率橫條被切掉）｜2026.12.10a：空位查詢每班的合計空位／TTL 訂位下方新增載客率橫條（依載客率變色，超過 100% 為超賣）｜2026.12.09g：JX 內部單位分機改為「9830-2526/2528」連續呈現，每個分機仍可點撥｜2026.12.09f：聯絡電話頁 JX 內部單位移到最上方，內部單位與台灣區備降站改為可收摺（記住開合狀態）｜2026.12.09e：「備降聯絡」改名「聯絡電話」（底部頁籤「聯絡」），新增 JX 內部單位聯絡表（TAP／OCC／FOD／CCD，分機可直接點撥）｜2026.12.09d：依「APP編輯各站操作限制表」更新各站資料（移除無資料的 DFW、IAD，共 40 站；NGO 免稅品狀態全形 Ｖ 修正）｜2026.12.09c：異常速報航班欄改為精確比對下拉（輸入 32 只列 JX32／JX032，不再出現 JX332、JX320 等）｜2026.12.09b：資料更新的「到離資料」改顯示值班台 TDX 實際抓取時間（TDX 停止更新時照實轉紅，不再用上傳時間顯示成正常）｜2026.12.09a：修正 iPhone 主畫面 App 版頁首被狀態列蓋住（中英文、深色切換按不到）；全螢幕異常速報視窗、底部頁籤、橫向瀏海都避開安全區；英文模式 JX 標誌不再被擠窄；宵禁倒數橫幅不再擋住切換鈕；放大「更新」等小按鈕點擊區｜2026.12.04f：全年氣候移除「每月數據」表｜2026.12.04e：全年氣候圖改為溫度膠囊＋平均溫數字連線＋雨量條＋風向箭頭（提案 G-1）｜2026.12.04d：風險月曆改為「全年天氣趨勢」（加入每月均溫、雨量、風速、雪量色階列）；滑鼠經過月份即顯示該月氣溫、風速、雨量、雪量｜2026.12.04c：全年氣候新增每月平均溫度、風速（含盛行風向）、雨量、雪量數據表｜2026.12.04b：全年氣候統計期間自動取最近 5 個完整年度，跨年後自動重算｜2026.12.04a：場站天氣新增「全年氣候」子分頁（每月氣溫雨量、月份說明、風險月曆與作業注意事項）｜2026.12.03o：到離試算手動輸入時間修正（中文輸入法、全形、0805 等寫法都能算）；異常速報場站欄位輸入法同步｜2026.12.03n：時間軸現在時刻加註當地時間｜2026.12.03m：TAF 時間軸標出現在時刻並隨時間推進，已過時段淡化｜2026.12.03l：移除日本氣象廳圖表區塊｜2026.12.03k：氣象廳視窗綜整摘要完整顯示，整個視窗可捲動｜2026.12.03j：氣象廳按鈕移到標題同一列｜2026.12.03i：日本氣象廳區塊改為黃底標題樣式｜2026.12.03h：氣象廳檢視加入時系列綜整摘要（依 TAF 逐小時推算、側風估算）｜2026.12.03g：日本場站天氣卡加入氣象廳時系列預報與氣象解說快速檢視（開著時每 10 分鐘自動更新、切回 app 即更新）｜2026.12.03f：METAR／TAF 時效膠囊移到實況、預報標題旁｜2026.12.03e：逐段解讀併入時間序摘要，移除重複的逐段區塊｜2026.12.03d：實況 METAR／預報 TAF 標籤放大為 15px，與「現在」「接下來」底部對齊｜2026.12.03c：TAF 趨勢摘要改為依時間序上下排列｜2026.12.03b：實況 METAR／預報 TAF 標籤改為 #FFFF3F｜2026.12.03a：天氣卡新增 TAF 趨勢解讀（一句話摘要、時間軸色條、逐段解讀），實況與預報分區標示｜2026.11.16l：深色模式下拉選單改深底淺字｜2026.11.16k：空位清單確認為 UTC，一律換算｜2026.11.16j：空位清單時間預設以 UTC 換算（修正接飛 STD／STA 早 8 小時）｜2026.11.16i：開啟一律先顯示淺色｜2026.11.16h：深色改為暖炭香檳金｜2026.11.16g：天氣時效統一為「幾點更新・有效剩多久」｜2026.11.16f：深色改為深海青綠｜2026.11.16e：新增深色模式切換｜2026.11.16d：天氣卡移除來源說明列｜2026.11.16c：版面改為純白極簡｜2026.11.16b：天氣時效移除「實況有效」字樣｜2026.11.16：移除頁籤列右側捲軸｜2026.11.14g：移除頁籤捲軸；部署在其他帳號也能讀天氣快取｜2026.11.14f：天氣改由 Cloudflare 轉接即時 METAR／TAF｜2026.11.14e：開啟即事先載入全部場站天氣｜2026.11.14d：頁籤與切換鈕選中時散光、按下閃光｜2026.11.14c：天氣加註資料有效時限（METAR 實況時效、TAF 效期），TAF 過期不判讀｜2026.11.14b：場站天氣改與「航點天氣警戒」同源、同一套 TAF 判讀｜2026.11.14：底部頁籤列、場站天氣、宵禁倒數、離線可用與新版提示、版面精簡｜2026.11.10：壓克力玻璃按鈕與冷灰底色｜2026.11.07：左右滑動切換頁籤、STD 依出發站當地時間顯示（UTC 自動校正）"><span>版次</span>v2026.12.19e</div>
   </div>
   <div class="stat">
     <div><b id="statStations">0</b><span>收錄場站</span></div>
@@ -7183,6 +7191,7 @@ I18N.init();
   }
   knob(document.querySelector("nav.tabs"), 'button[aria-selected="true"]');
   knob(document.querySelector(".langsw"), 'button[aria-pressed="true"]');
+  knob(document.getElementById("wxViewSeg"), 'button[aria-pressed="true"]');
 })();
 </script>
 <script>
@@ -8422,7 +8431,7 @@ I18N.init();
       if(vv!=null && (r.vmin===null || vv < r.vmin)) r.vmin = vv;
       var c = num(hh.weather_code, x);
       if(c!=null && WXRANK(c) > r.rk){ r.rk = WXRANK(c); r.code = c; }
-      if(ms >= Date.now() - 3600e3) hrs.push({t:ms, tp:t, g:g, p:pp});
+      if(ms >= Date.now() - 3600e3) hrs.push({t:ms, tp:t, g:g, p:pp, v:vv});
     });
     return {t:Date.now(), hrs:hrs.slice(0,24), days:Object.keys(by).sort().map(function(d){
       var r = by[d]; return {date:d, code:r.code, tmax:r.tmax, tmin:r.tmin, gmax:r.gmax, pmax:r.pmax, vmin:r.vmin};
@@ -8448,6 +8457,36 @@ I18N.init();
     });
     return WA.busy;
   };
+  /* 地震：USGS 過去 24 小時 M4.5 以上（免金鑰）。強震 M≥6.0 且 300 km 內為嚴重；M4.5 以上且 150 km 內為觀察 */
+  var QK = {list:[], t:0, busy:null};
+  var QURL = "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson";
+  var hav = function(a1, o1, a2, o2){
+    var R = 6371, r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r;
+    var x = Math.pow(Math.sin(dA/2), 2) + Math.cos(a1*r) * Math.cos(a2*r) * Math.pow(Math.sin(dO/2), 2);
+    return 2 * R * Math.asin(Math.min(1, Math.sqrt(x)));
+  };
+  var quakeOf = function(code){
+    var st = ST[code]; if(!st || !QK.list.length) return null;
+    var best = null;
+    QK.list.forEach(function(q){
+      var d = hav(st[1], st[2], q.lat, q.lon);
+      var lvl = (q.mag >= 6 && d <= 300) ? 2 : ((q.mag >= 4.5 && d <= 150) ? 1 : 0);
+      if(lvl && (!best || lvl > best.lvl || (lvl === best.lvl && q.mag > best.mag))) best = {lvl:lvl, mag:q.mag, d:d, place:q.place};
+    });
+    return best;
+  };
+  var fetchQuakes = function(){
+    if(QK.busy) return QK.busy;
+    QK.busy = tryJSON(QURL, 12000).then(function(j){
+      QK.list = ((j && j.features) || []).map(function(f){
+        var c = (f.geometry && f.geometry.coordinates) || [];
+        return {lon:c[0], lat:c[1], mag:Number(f.properties && f.properties.mag) || 0, place:(f.properties && f.properties.place) || ""};
+      }).filter(function(q){ return q.mag >= 4.5 && isFinite(q.lat) && isFinite(q.lon); });
+      QK.t = Date.now();
+    }).catch(function(){}).then(function(){ QK.busy = null; try{ renderWeather(); }catch(e){} });
+    return QK.busy;
+  };
+  try{ fetchQuakes(); setInterval(fetchQuakes, 10*60000); }catch(e){}
   /* 今天：TAF 效期內的判讀；METAR 觀測到火山灰也列嚴重。回傳 null 代表還沒取得 */
   var waAsh = function(m){
     var tok = function(x){ return /^[+-]?(VC)?VA$/.test(x); };
@@ -8523,7 +8562,7 @@ I18N.init();
     });
     return out;
   };
-  var wxReg = "全部", wxSt = "全部", wxView = "region";
+  var wxReg = "全部", wxSt = "全部", wxView = "detail";
   var inReg = function(c, r){ return r === "全部" || (r === "★最愛" ? isPinned(c) : regOf(c) === r); };
   var wxFilter = function(c){ return inReg(c, wxReg) && (wxSt === "全部" || c === wxSt); };
   /* 最愛中第一個釘選場站（依場站順序），用於預設選取 */
@@ -8552,23 +8591,34 @@ I18N.init();
     var today = [], total = 0, withTaf = 0;
     waCodes().forEach(function(code){
       total++;
-      var r = todayRisk(code);
+      var r = todayRisk(code), q = quakeOf(code);
       if(r && r.has) withTaf++;
-      if(r && r.lvl > 0) today.push({code:code, lvl:r.lvl, sub:r.notes.slice(0,2).join("，")});
+      var wl = (r && r.lvl > 0) ? r.lvl : 0, ql = q ? q.lvl : 0;
+      if(wl > 0 || ql > 0){
+        var notes = (wl > 0 ? r.notes.slice(0,2) : []);
+        if(ql > 0) notes.push("M"+q.mag.toFixed(1)+"，"+Math.round(q.d)+" km");
+        today.push({code:code, lvl:Math.max(wl, ql), wl:wl, sub:notes.join("，"), quake:ql > 0});
+      }
     });
     today.sort(function(a,b){ return b.lvl - a.lvl; });
     /* 今天的嚴重警戒固定顯示全部站，不受區域或場站選取影響 */
     var sevA = today.filter(function(x){ return x.lvl > 1; });
-    var sevMap = {}; sevA.forEach(function(x){ sevMap[x.code] = x; });
-    var sevRow = function(x){ return '<button type="button" class="wxa-sv" data-code="'+x.code+'"><b>'+x.code+'</b><small>'+W(x.sub||"")+'</small></button>'; };
-    var body = sevA.length
+    /* 地震觀察：只列地震本身的觀察（天氣觀察不列） */
+    var qobsA = today.filter(function(x){ return x.lvl === 1 && x.quake && x.wl === 0; });
+    var sevMap = {}; today.forEach(function(x){ sevMap[x.code] = x; });
+    var sevRow = function(x){ return '<button type="button" class="wxa-sv" data-code="'+x.code+'"><b>'+x.code+'</b>'+(x.quake ? '<i class="qtag">'+T("地震","Quake")+'</i>' : '')+'<small>'+W(x.sub||"")+'</small></button>'; };
+    var body = (sevA.length
       ? '<div class="wxa-box sev"><div class="wxa-lbl sev">'+T("嚴重","Severe")+' '+sevA.length+'</div>'+regBlocks(sevA.map(function(x){ return x.code; }), function(c){ return sevRow(sevMap[c]); })+'</div>'
-      : '<p class="wxa-empty">'+(withTaf ? T("目前沒有嚴重警戒的場站","No severe alerts right now") : T("尚未取得 TAF","TAF not loaded yet"))+'</p>';
+      : '') +
+      (qobsA.length
+      ? '<div class="wxa-box"><div class="wxa-lbl">'+T("地震 觀察","Quake watch")+' '+qobsA.length+'</div>'+regBlocks(qobsA.map(function(x){ return x.code; }), function(c){ return sevRow(sevMap[c]); })+'</div>'
+      : '');
+    if(!body) body = '<p class="wxa-empty">'+(withTaf ? T("目前沒有嚴重警戒的場站","No severe alerts right now") : T("尚未取得 TAF","TAF not loaded yet"))+'</p>';
     host.innerHTML =
       '<div class="wxa-h"><b>'+T("今天的天氣警戒","Today's weather alerts")+'</b><span>'+T("已取得 TAF "+withTaf+"／"+total+" 站","TAF loaded "+withTaf+" / "+total)+'</span></div>'+
       '<p class="wxa-cap">'+T("TAF 效期內的報文判讀","Judged from TAF within validity")+'</p>'+
       '<div class="wxa-list-v">'+body+'</div>'+
-      '<p class="wxa-note">'+T("判讀門檻與「航點天氣警戒」相同，今天採 TAF 效期內的報文判讀。放行與轉降以官方 TAF、METAR、SIGMET 為準。","Thresholds match the 航點 weather alert tool. Today uses TAF within validity. Release and diversion decisions follow the official TAF, METAR and SIGMET.")+'</p>';
+      '<p class="wxa-note">'+T("判讀門檻與「航點天氣警戒」相同，今天採 TAF 效期內的報文判讀。放行與轉降以官方 TAF、METAR、SIGMET 為準。地震：USGS 過去 24 小時 M4.5 以上，M≥6.0 且 300 km 內列嚴重，M4.5 以上且 150 km 內列觀察。","Thresholds match the 航點 weather alert tool. Today uses TAF within validity. Release and diversion decisions follow the official TAF, METAR and SIGMET. Quakes: USGS past 24 h, M4.5+. Severe if M6.0+ within 300 km; watch if M4.5+ within 150 km.")+'</p>';
   };
   /* 未來一週天氣預報（Open-Meteo，純天氣符號與高低溫，不做警戒判讀） */
   var WXSYM = function(c){
@@ -8662,6 +8712,7 @@ I18N.init();
     var d = document.getElementById("wxDetail"); if(!quiet && d && d.scrollIntoView) d.scrollIntoView({behavior:"smooth", block:"start"});
   }
   /* 未來 24 小時：折線為氣溫，柱狀為陣風（台灣時間標示） */
+  var wxChartData = [], wxGeo = {n:0, bw:1, W:350};
   function wxChart(hrs){
     var W = 350, H = 96, PAD = 16, n = hrs.length;
     var tps = hrs.map(function(h){ return h.tp; }).filter(function(v){ return v != null; });
@@ -8685,7 +8736,9 @@ I18N.init();
     var line = pts.length > 1 ? '<polyline points="'+pts.join(" ")+'" fill="none" stroke="#2F6FDE" stroke-width="2" stroke-linejoin="round"/>' : "";
     var labs = [0, Math.floor(n/4), Math.floor(n/2), Math.floor(3*n/4), n-1].filter(function(v,i,a){ return a.indexOf(v) === i; });
     var axis = labs.map(function(i){ return new Date(hrs[i].t + TW_MS).toISOString().slice(11,16); });
-    return '<svg class="wxd-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="24h">'+bars+line+'</svg>' +
+    wxChartData = hrs; wxGeo = {n:n, bw:bw, W:W};
+    return '<div class="wxd-cw"><svg class="wxd-chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="24h">'+bars+line+
+      '<line class="wxd-cur" x1="0" x2="0" y1="0" y2="'+H+'" style="opacity:0"/></svg><div class="wxd-tip" style="display:none"></div></div>' +
       '<div class="wxd-axis">'+axis.map(function(a){ return '<span>'+a+'</span>'; }).join("")+'</div>' +
       '<p class="wk-note" style="margin-top:4px">'+(tps.length ? T("氣溫 ","Temp ")+Math.round(tmin)+"° ～ "+Math.round(tmax)+"°" : "")+(gs.length ? T("　陣風最大 ","　Max gust ")+Math.round(Math.max.apply(null, gs))+" km/h" : "")+'</p>';
   }
@@ -8728,13 +8781,51 @@ I18N.init();
   /* 子分頁：區域預報／單站詳情，同一時間只顯示一個 */
   var renderWxView = function(){
     var seg = document.getElementById("wxViewSeg");
-    if(seg) seg.innerHTML = [["detail", T("單站詳情","Station detail")], ["region", T("區域預報","Region forecast")]].map(function(p){
-      return '<button type="button" data-wxview="'+p[0]+'" aria-pressed="'+(wxView === p[0])+'">'+p[1]+'</button>';
-    }).join("");
+    if(seg){
+      /* 按鈕只建立一次，保留頂部同款的滑塊（gknob）；之後只更新文字與選取狀態 */
+      if(!seg.querySelector("button")) seg.insertAdjacentHTML("beforeend", '<button type="button" data-wxview="detail"></button><button type="button" data-wxview="region"></button>');
+      [].forEach.call(seg.querySelectorAll("button[data-wxview]"), function(b){
+        var v = b.getAttribute("data-wxview");
+        b.textContent = v === "detail" ? T("單站詳情","Station detail") : T("區域預報","Region forecast");
+        b.setAttribute("aria-pressed", String(wxView === v));
+      });
+    }
     var wk = document.getElementById("wxWeek"), dt = document.getElementById("wxDetail");
     if(wk) wk.style.display = wxView === "region" ? "" : "none";
     if(dt) dt.style.display = wxView === "detail" ? "" : "none";
   };
+  /* 24 小時曲線：移到哪個時段就顯示該時段的說明（滑鼠、觸控皆可） */
+  (function(){
+    var hideTip = function(){ document.querySelectorAll(".wxd-cw").forEach(function(w){
+      var t = w.querySelector(".wxd-tip"), c = w.querySelector(".wxd-cur");
+      if(t) t.style.display = "none"; if(c) c.style.opacity = 0; }); };
+    var showTip = function(svg, clientX){
+      var w = svg.parentElement, tip = w.querySelector(".wxd-tip"), cur = svg.querySelector(".wxd-cur");
+      if(!tip || !cur || !wxGeo.n || !wxChartData.length) return;
+      var rect = svg.getBoundingClientRect(), W = wxGeo.W, bw = wxGeo.bw;
+      var x = (clientX - rect.left) * (W / rect.width);
+      var i = Math.max(0, Math.min(wxGeo.n - 1, Math.floor((x - 1) / bw)));
+      var h = wxChartData[i]; if(!h) return;
+      var cx = 1 + i * bw + bw / 2;
+      cur.setAttribute("x1", cx); cur.setAttribute("x2", cx); cur.style.opacity = 1;
+      var px = svg.offsetLeft + cx * (rect.width / W);
+      var d = new Date(h.t + TW_MS).toISOString();
+      tip.innerHTML = '<b>'+d.slice(5,10)+' '+d.slice(11,16)+'</b><br>'+
+        T("氣溫","Temp")+' '+(h.tp==null ? "—" : Math.round(h.tp)+"°")+'<br>'+
+        T("陣風","Gust")+' '+(h.g==null ? "—" : Math.round(h.g)+" km/h")+'<br>'+
+        T("降雨機率","Rain")+' '+(h.p==null ? "—" : Math.round(h.p)+"%")+'<br>'+
+        T("能見度","Visibility")+' '+(h.v==null ? "—" : (h.v/1000).toFixed(1)+" km");
+      tip.style.display = "block";
+      var tw = tip.offsetWidth, left = px + 10;
+      if(left + tw > w.clientWidth) left = px - tw - 10;
+      tip.style.left = Math.max(0, left) + "px"; tip.style.top = "4px";
+    };
+    var dt = document.getElementById("wxDetail"); if(!dt) return;
+    var onChart = function(e){ return e.target.closest ? e.target.closest(".wxd-chart") : null; };
+    dt.addEventListener("pointermove", function(e){ var svg = onChart(e); if(svg) showTip(svg, e.clientX); else hideTip(); });
+    dt.addEventListener("pointerdown", function(e){ var svg = onChart(e); if(svg) showTip(svg, e.clientX); else hideTip(); });
+    dt.addEventListener("pointerleave", hideTip);
+  })();
   var renderWeather = function(){ try{ renderWxView(); renderWxCtl(); renderWxAlert(); renderWeek(); renderWxDetail(); }catch(e){} };
   (function(){
     var sg = document.getElementById("wxViewSeg"); if(!sg) return;
@@ -8755,7 +8846,7 @@ I18N.init();
     tw.addEventListener("click", function(){
       if(wxReg !== "全部") return;
       var first = waCodes().filter(function(c){ return regOf(c) === "東北亞"; })[0];
-      if(first){ wxReg = "東北亞"; wxSt = "全部"; wxPick(first, true, true); }
+      if(first){ wxReg = "東北亞"; wxSt = "全部"; wxView = "detail"; wxPick(first, true, true); }
     });
   })();
   (function(){
