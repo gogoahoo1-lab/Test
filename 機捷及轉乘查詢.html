@@ -399,6 +399,8 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 .xpk-hint{font-size:11px;color:var(--text3);font-weight:700;letter-spacing:1px}
 .xpk-alts .pk-top{flex-wrap:wrap}
 .xpk-alts .pk-opt{background:var(--card2)}
+.xd .tapcur{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.xd .tapcur:active{opacity:.75}
 .pk-opt.cur{border-color:var(--copper);background:var(--copper-g2)}
 /* 有新版本時的更新提示 */
 .upd{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:80;display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--copper);border-radius:16px;padding:12px 12px 12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;color:var(--text);line-height:1.5;animation:updIn .35s ease both}
@@ -2501,6 +2503,13 @@ function renderDir(k,r,T0,sel=0){
       </div><div class="xalt-body">${timelineHTML(p,meta,bufs,r)}</div>`}).join('')}</div>`:''}
     ${xOnly===k&&plans.length>1?`<div class="xpk-alts"><div class="xpk-hint">選擇要搭的方案</div>${planCardsHTML(k,r,sel)}</div>`:''}
     ${allHsrHTML(k,r,T0)}`;
+  // 返家：點目前方案的內容即可收合，展開其他方案（點訂票等按鈕不會觸發）
+  if(xOnly===k&&plans.length>1){
+    el.querySelectorAll('.xd-sum,.xstrip,.xd-tags,.xtl').forEach(n=>{
+      n.classList.add('tapcur');
+      n.onclick=()=>{if(!el.classList.contains('swap'))toggleSwap(el.querySelector('.xpk-tg'))};
+    });
+  }
   tickXfer();
 }
 
