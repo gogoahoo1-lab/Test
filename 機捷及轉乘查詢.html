@@ -310,8 +310,10 @@ input,select,textarea{font-size:16px!important;touch-action:manipulation}
 .home-btn small{font-size:11px;font-weight:500;color:rgba(255,255,255,.7)}
 .home-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 /* ===== 頁籤可見性 ===== */
-body:not(.tab-xfer) .date-strip,body:not(.tab-xfer) .home-wrap,body:not(.tab-xfer) #xferCont{display:none!important}
+body:not(.tab-xfer):not(.tab-trains) .date-strip,body:not(.tab-xfer):not(.tab-trains) .home-wrap,body:not(.tab-xfer) #xferCont{display:none!important}
+body:not(.tab-trains) #trainCont{display:none!important}
 body.tab-xfer .fav-bar,body.tab-xfer .sel-area,body.tab-xfer .actions,body.tab-xfer #resCont{display:none!important}
+body.tab-trains .fav-bar,body.tab-trains .sel-area,body.tab-trains .actions,body.tab-trains #resCont,body.tab-trains .date-strip,body.tab-trains .home-wrap{display:none!important}
 body.tab-settings .fav-bar,body.tab-settings .sel-area,body.tab-settings .actions{display:none!important}
 body:not(.tab-xfer) .hero-time{margin-bottom:0}
 /* ===== 轉乘規劃 (機捷 + 高鐵 + 台鐵) ===== */
@@ -410,6 +412,30 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 .upd button{border:none;font-family:inherit;font-size:14px;font-weight:700;border-radius:12px;height:36px;padding:0 14px;cursor:pointer;flex:none}
 .upd-go{background:var(--copper);color:#fff}
 .upd-later{background:transparent;color:var(--text2)}
+/* ---- 列車時刻（台鐵／高鐵） ---- */
+.trn{padding:8px 18px 4px}
+.trn-seg{display:flex;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:4px;gap:4px;margin:6px 0 12px}
+.trn-sg{flex:1;height:38px;border:none;border-radius:10px;background:transparent;color:var(--text2);font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.trn-sg.on{background:var(--copper);color:#fff}
+.trn-ctrl{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.trn-sel{flex:1;min-width:140px;height:44px;border:1px solid var(--border);border-radius:12px;padding:0 12px;font-family:inherit;font-size:15px;background:var(--card2);color:var(--text);outline:none}
+.trn-range{display:flex;background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:3px;gap:3px}
+.trn-range button{border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:13px;font-weight:700;padding:0 12px;height:36px;border-radius:9px;cursor:pointer}
+.trn-range button.on{background:var(--card);color:var(--copper-l)}
+.trn-list{display:flex;flex-direction:column}
+.trn-row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border)}
+.trn-row:last-child{border-bottom:none}
+.trn-row.next{background:var(--copper-g2)}
+.trn-row.past{opacity:.42}
+.trn-t{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+.trn-t s{display:block;font-size:12px;color:var(--text3);font-weight:500}
+.trn-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:15px;font-weight:700}
+.trn-no{font-variant-numeric:tabular-nums}
+.trn-sub{font-size:12px;color:var(--text2);margin-top:3px}
+.trn-w{font-size:13px;font-weight:700;color:var(--copper-l);font-variant-numeric:tabular-nums;white-space:nowrap}
+.trn-badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--hsr);color:#fff}
+.trn-raw{margin:12px 18px 16px;font-size:11px;color:var(--text3)}
+.trn-raw pre{white-space:pre-wrap;word-break:break-all;background:var(--card2);padding:8px;border-radius:8px;max-height:180px;overflow:auto}
 .xd.swap .xpk-alts{display:flex}
 .xd.swap .xd-sum,.xd.swap .xstrip,.xd.swap .xd-tags,.xd.swap .xtl,.xd.swap .xalts{display:none}
 .xd-more{font-size:11px;color:var(--text3);padding:10px 18px}
@@ -860,15 +886,19 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
   </div>
 
   <div class="xfer" id="xferCont"></div>
+  <div class="trn" id="trainCont"></div>
   <div id="resCont"></div>
 </div>
 
 <div class="tab-bar" id="tabBar">
   <div class="tab-item active" onclick="tabAction('home')" data-tab="home">
-    <span class="tab-ic">🚈</span><span class="tab-lb">時刻</span>
+    <span class="tab-ic">🚈</span><span class="tab-lb">機捷</span>
   </div>
   <div class="tab-item" onclick="tabAction('xfer')" data-tab="xfer">
     <span class="tab-ic">🚄</span><span class="tab-lb">轉乘</span>
+  </div>
+  <div class="tab-item" onclick="tabAction('trains')" data-tab="trains">
+    <span class="tab-ic">🚆</span><span class="tab-lb">時刻</span>
   </div>
   <div class="tab-item" onclick="tabAction('sync')" data-tab="sync">
     <span class="tab-ic">↻</span><span class="tab-lb">同步</span>
@@ -1580,7 +1610,8 @@ function tabAction(action){
   const clicked=document.querySelector(`.tab-item[data-tab="${action}"]`);
   if(clicked) clicked.classList.add('active');
 
-  if(action==='home'||action==='xfer'||action==='settings') setPageTab(action);
+  if(action!=='trains'&&trnTimer){clearInterval(trnTimer);trnTimer=null}
+  if(['home','xfer','settings','trains'].includes(action)) setPageTab(action);
   if(action==='xfer'||action==='settings'){   // 離開時刻頁：停止列車追蹤
     if(trackerInterval){clearInterval(trackerInterval);trackerInterval=null}
     if(miniInterval){clearInterval(miniInterval);miniInterval=null}
@@ -1599,6 +1630,13 @@ function tabAction(action){
       if(selO!==null&&selD!==null){render()}
       else{document.getElementById('resCont').innerHTML=`<div class="empty-st"><div class="esi">🚈</div><div class="est">選擇起訖站開始查詢</div><div class="ess">選好出發站與到達站<br>按下查詢即可查看班次時刻</div></div>`}
       window.scrollTo({top:0,behavior:'smooth'});
+      break;
+
+    case 'trains':
+      currentTab='trains';
+      renderTrains();
+      window.scrollTo({top:0,behavior:'smooth'});
+      if(!trnTimer) trnTimer=setInterval(()=>{if(currentTab==='trains'&&trnRows) paintTrains(trnRows)},60000);
       break;
 
     case 'settings':
@@ -2254,9 +2292,9 @@ function updateHomeBtn(){
   ['full','mh','rail'].forEach(k=>{const b=document.getElementById('md'+k);b.classList.toggle('act',k===md);b.setAttribute('aria-checked',k===md)});
 }
 function setPageTab(t){
-  document.body.classList.remove('tab-home','tab-xfer','tab-settings');
+  document.body.classList.remove('tab-home','tab-xfer','tab-settings','tab-trains');
   document.body.classList.add('tab-'+t);
-  const hn=document.querySelector('.hero-name');if(hn) hn.textContent=t==='xfer'?'轉乘時刻':'機捷時刻';
+  const hn=document.querySelector('.hero-name');if(hn) hn.textContent=t==='xfer'?'轉乘時刻':t==='trains'?'列車時刻':'機捷時刻';
 }
 function renderXferIntro(){
   const c=loadCreds(),ok=c.id&&c.secret;
@@ -2598,6 +2636,132 @@ function tickXfer(){
   });
 }
 
+// ========== 列車時刻：台鐵／高鐵各站班表（今日） ==========
+let trnMode='tra',trnTra=null,trnHsr=HSR_ID.TY,trnAll=false,trnReq=0,trnTimer=null,trnRows=null,trnTraList=null;
+function trnLoadPref(){try{trnMode=localStorage.getItem('trn_mode')||'tra';trnTra=localStorage.getItem('trn_tra')||null;trnHsr=localStorage.getItem('trn_hsr')||HSR_ID.TY}catch(e){}}
+function trnSavePref(){try{localStorage.setItem('trn_mode',trnMode);if(trnTra)localStorage.setItem('trn_tra',trnTra);localStorage.setItem('trn_hsr',trnHsr)}catch(e){}}
+async function trnTraStations(){
+  if(trnTraList) return trnTraList;
+  const d=await cfetch(`${TRA_BASE}/Station?$format=JSON`,864e5);
+  const list=d?.Stations||(Array.isArray(d)?d:[]);
+  trnTraList=list.map(x=>({id:String(x.StationID||''),name:(x.StationName?.Zh_tw||'').replace('臺','台')})).filter(x=>x.id&&x.name);
+  return trnTraList;
+}
+// 從回應裡找出所有「班次」物件（不管巢狀結構為何），再抓出這一站的時間
+function trnWalk(d,id){
+  const found=[];
+  const walk=(o,depth)=>{
+    if(!o||typeof o!=='object'||depth>5) return;
+    if(Array.isArray(o)){o.forEach(x=>walk(x,depth+1));return}
+    const info=o.TrainInfo||o.DailyTrainInfo||null;
+    const no=o.TrainNo??info?.TrainNo;
+    if(no!=null&&no!==''){found.push(o);return}
+    Object.values(o).forEach(v=>walk(v,depth+1));
+  };
+  walk(d,0);
+  const seen=new Set(),rows=[];
+  for(const x of found){
+    const info=x.TrainInfo||x.DailyTrainInfo||x;
+    const no=String(x.TrainNo??info.TrainNo);
+    const stops=x.StopTimes||[];
+    const st=stops.find(s=>s.StationID===id)||x;
+    const dep=toMin(st.DepartureTime||st.ArrivalTime);
+    if(dep==null) continue;
+    const key=no+'@'+dep;if(seen.has(key)) continue;seen.add(key);
+    const type=info.TrainTypeName?.Zh_tw||x.TrainTypeName?.Zh_tw||'';
+    const end=info.EndingStationName?.Zh_tw||x.EndingStationName?.Zh_tw||(stops.length?stops[stops.length-1].StationName?.Zh_tw:'')||'';
+    rows.push({no:esc(no),type:esc(type),end:esc(end),dep,sortKey:dep<SVC_CUT?dep+1440:dep});
+  }
+  return rows.sort((a,b)=>a.sortKey-b.sortKey);
+}
+async function loadTraBoard(id){
+  if(!id) throw new Error('NO_STATION');
+  const [d,delays]=await Promise.all([
+    cfetch(`${TRA_BASE}/DailyTimetable/Station/${id}/${ymd(0)}?$top=2000&$format=JSON`,216e5),
+    loadDelays()
+  ]);
+  const live=Object.keys(delays).length>0;
+  const rows=trnWalk(d,id).map(r=>({...r,delay:live&&delays[r.no]!=null?delays[r.no]:null}));
+  return {kind:'tra',rows,raw:d,live,stn:trnTraList?.find(s=>s.id===id)?.name||''};
+}
+async function loadHsrBoard(id){
+  const d=await cfetch(`${THSR_BASE}/DailyTimetable/Station/${id}/${ymd(0)}?$top=2000&$format=JSON`,216e5);
+  return {kind:'hsr',rows:trnWalk(d,id).map(r=>({...r,type:'高鐵',delay:null})),raw:d,live:false,stn:HSR_NAME[id]||''};
+}
+function trnErr(e){
+  const m=e&&e.message;
+  if(m==='NO_CREDS') return '尚未設定 TDX 金鑰，請到設定頁輸入。';
+  if(m==='NO_STATION') return '請先選擇車站。';
+  if(m==='RATE_LIMIT') return 'TDX 暫時限制查詢次數，等 10 秒左右再按「更新」。';
+  return `查詢失敗：${esc(m||'未知錯誤')}。按「更新」再試一次。`;
+}
+function renderTrainsShell(){
+  const sel=trnMode==='tra'
+    ?`<select class="trn-sel" aria-label="選擇台鐵車站" onchange="trnSetStn(this.value)">${(trnTraList||[]).map(s=>`<option value="${s.id}"${s.id===trnTra?' selected':''}>${esc(s.name)}</option>`).join('')||'<option>無法載入車站</option>'}</select>`
+    :`<select class="trn-sel" aria-label="選擇高鐵車站" onchange="trnSetStn(this.value)">${HSR_ST.map(([id,n])=>`<option value="${id}"${id===trnHsr?' selected':''}>${n}</option>`).join('')}</select>`;
+  document.getElementById('trainCont').innerHTML=`
+    <div class="xf-hd"><div class="xf-title">班次一覽</div><button class="xf-upd" id="trnUpd" onclick="renderTrains()">更新中⋯</button></div>
+    <div class="trn-seg" role="tablist">
+      <button class="trn-sg${trnMode==='tra'?' on':''}" onclick="trnSetMode('tra')">台鐵</button>
+      <button class="trn-sg${trnMode==='hsr'?' on':''}" onclick="trnSetMode('hsr')">高鐵</button>
+    </div>
+    <div class="trn-ctrl">${sel}
+      <div class="trn-range"><button class="${trnAll?'':'on'}" onclick="trnSetAll(false)">即將發車</button><button class="${trnAll?'on':''}" onclick="trnSetAll(true)">全天</button></div>
+    </div>
+    <div class="xd" id="trnBox"><div class="xd-load"><i></i>查詢今日班表⋯</div></div>`;
+}
+async function renderTrains(){
+  const req=++trnReq;
+  trnLoadPref();
+  let stErr=null;
+  if(trnMode==='tra'){
+    try{await trnTraStations()}catch(e){stErr=e}
+    if(!trnTra&&trnTraList){const f=trnTraList.find(s=>s.name==='桃園')||trnTraList[0];trnTra=f?f.id:null;trnSavePref()}
+  }
+  if(req!==trnReq) return;
+  renderTrainsShell();
+  try{
+    if(stErr) throw stErr;
+    const data=trnMode==='tra'?await loadTraBoard(trnTra):await loadHsrBoard(trnHsr);
+    if(req!==trnReq) return;
+    paintTrains(data);
+  }catch(e){
+    if(req!==trnReq) return;
+    trnRows=null;
+    const b=document.getElementById('trnBox');if(b) b.innerHTML=`<div class="xd-msg">${trnErr(e)}</div>`;
+  }
+  const u=document.getElementById('trnUpd');
+  if(u&&req===trnReq){const d=new Date();u.textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 更新`}
+}
+function paintTrains(data){
+  trnRows=data;
+  const box=document.getElementById('trnBox');if(!box) return;
+  const now=nowM(),unit=data.kind==='tra'?'台鐵':'高鐵';
+  if(!data.rows.length){
+    box.innerHTML=`<div class="xd-msg">${dayFull(0)} 查不到${unit}${data.stn?' '+esc(data.stn):''}的班次。可能是 TDX 還沒公布，或站名選擇有誤。</div><details class="trn-raw"><summary>原始回應（回報問題時可提供）</summary><pre>${esc(JSON.stringify(data.raw).slice(0,1500))}</pre></details>`;
+    return;
+  }
+  const all=data.rows.map(r=>({...r,eta:r.dep+(r.delay||0)}));
+  const win=trnAll?all:all.filter(r=>r.eta>=now-5&&r.eta<=now+180);
+  if(!win.length){box.innerHTML=`<div class="xd-msg">接下來 3 小時沒有${unit}班次。按上方「全天」看全部班次。</div>`;return}
+  const nx=win.find(r=>r.eta>=now-1);
+  const rowsHTML=win.map(r=>{
+    const past=r.eta<now-1,isNext=r===nx;
+    const badge=data.kind==='hsr'?'<span class="trn-badge">高鐵</span>':`<span class="xh-type ${traCls(r.type)}">${r.type||'台鐵'}</span>`;
+    const late=r.delay>0?`<span class="xdl late">晚 ${r.delay} 分</span>`:r.delay===0?'<span class="xdl ok">準點</span>':'';
+    const tm=r.delay>0?`<s>${hm(r.dep)}</s><b>${hm(r.eta)}</b>`:`<b>${hm(r.dep)}</b>`;
+    return `<div class="trn-row${past?' past':''}${isNext?' next':''}">
+      <div class="trn-t">${tm}</div>
+      <div class="trn-m"><div class="trn-top">${badge}<span class="trn-no">${r.no}</span>${late}${isNext?'<span class="xtag">下一班</span>':''}</div><div class="trn-sub">往 ${r.end||'—'}</div></div>
+      <div class="trn-w" data-dep="${r.eta}">${waitLabel(r.eta,now)}</div>
+    </div>`;
+  }).join('');
+  box.innerHTML=`<div class="trn-list">${rowsHTML}</div>`;
+}
+function trnSetMode(m){trnMode=m;trnSavePref();trnRows=null;renderTrains()}
+function trnSetStn(v){if(trnMode==='tra')trnTra=v;else trnHsr=v;trnSavePref();renderTrains()}
+function trnSetAll(v){trnAll=v;if(trnRows){renderTrainsShell();paintTrains(trnRows)}else renderTrains()}
+
 // ---- 版本更新提示：版本檔有新版時，頂部顯示「更新」按鈕 ----
 const APP_VER='2026.12.25.1';   // 每次發布新版時改這個數字
 const UPDATE_URL='';            // 版本檔網址，內容為 {"version":"…","url":"新版網址","notes":"更新說明"}；留空則不檢查
@@ -2636,7 +2800,7 @@ async function init(){
   loadF();renderF();upUI();updateClock();renderDateStrip();
   setInterval(updateClock,30000);
   // 轉乘頁的剩餘時間每 10 秒依當下時間更新（方案列表、彈窗與展開卡片共用）
-  setInterval(()=>{if(currentTab==='xfer')tickXfer()},10000);
+  setInterval(()=>{if(currentTab==='xfer'||currentTab==='trains')tickXfer()},10000);
   checkUpdate();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
   document.getElementById('resCont').innerHTML=`<div class="empty-st"><div class="esi">🚈</div><div class="est">選擇起訖站開始查詢</div><div class="ess">選好出發站與到達站<br>按下查詢即可查看班次時刻</div></div>`;
