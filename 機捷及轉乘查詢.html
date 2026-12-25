@@ -393,6 +393,15 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 .xalt-body.show{display:block}
 .xalt-body .xleg::before{}
 .xalt-body .xdot{background:var(--card2)}
+/* 返家：換一個方案（收合目前方案，展開其他方案） */
+.xd .xpk-tg{display:block;margin:6px 18px 0;color:var(--copper);font-weight:800;font-size:14px}
+.xpk-alts{display:none;padding:12px 18px 16px;flex-direction:column;gap:10px}
+.xpk-hint{font-size:11px;color:var(--text3);font-weight:700;letter-spacing:1px}
+.xpk-alts .pk-top{flex-wrap:wrap}
+.xpk-alts .pk-opt{background:var(--card2)}
+.pk-opt.cur{border-color:var(--copper);background:var(--copper-g2)}
+.xd.swap .xpk-alts{display:flex}
+.xd.swap .xd-sum,.xd.swap .xstrip,.xd.swap .xd-tags,.xd.swap .xtl,.xd.swap .xalts{display:none}
 .xd-more{font-size:11px;color:var(--text3);padding:10px 18px}
 .xd-msg{padding:22px 18px;font-size:12px;color:var(--text2);line-height:1.7}
 .xd-msg button{margin-top:10px;height:36px;padding:0 18px;border:none;border-radius:18px;background:var(--copper);color:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
@@ -2262,26 +2271,37 @@ function planSummary(p,meta){
 }
 function openPlanPicker(k){
   const r=xState[k];if(!r||!r.plans.length) return;
+  document.getElementById('pkTitle').textContent=`${k==='S'?'南下':'北上'}返家方案・${dayFull(Math.floor(r.T0/1440))}`;
+  document.getElementById('pkList').innerHTML=planCardsHTML(k,r,-1);
+  document.getElementById('pkOv').classList.add('show');
+}
+// 方案卡片（彈窗與展開列表共用）。sel 是目前選中的方案序號，-1 表示沒有；剩餘時間會隨 tickXfer 更新
+function planCardsHTML(k,r,sel){
   const opts=r.plans.slice(0,3);
   const minDur=Math.min(...r.plans.map(p=>p.arr-p.dep));
-  const now=nowM();
   const dest=r.meta[r.meta.length-1][2];
-  document.getElementById('pkTitle').textContent=`${k==='S'?'南下':'北上'}返家方案・${dayFull(Math.floor(r.T0/1440))}`;
-  document.getElementById('pkList').innerHTML=opts.map((p,i)=>{
-    const d=p.arr-p.dep,wait=Math.round(p.dep-now);
+  return opts.map((p,i)=>{
+    const d=p.arr-p.dep;
     const tags=[];
+    if(i===sel) tags.push('<span class="xtag">目前方案</span>');
     if(i===0) tags.push('<span class="xtag">最早抵達</span>');
     if(d===minDur) tags.push('<span class="xtag g">最短時間</span>');
     if(p.legs.some((l,j)=>j<p.legs.length-1&&p.legs[j+1].dep-l.arr-r.bufs[j]<3)) tags.push('<span class="xtag r">轉乘偏緊</span>');
-    return `<button class="pk-opt" onclick="choosePlan('${k}',${i})">
-      <div class="pk-top"><span class="pk-no">方案 ${i+1}</span>${tags.join('')}<span class="pk-wait">${waitLabel(p.dep)}</span></div>
+    return `<button class="pk-opt${i===sel?' cur':''}" onclick="choosePlan('${k}',${i})">
+      <div class="pk-top"><span class="pk-no">方案 ${i+1}</span>${tags.join('')}<span class="pk-wait" data-dep="${p.dep}">${waitLabel(p.dep)}</span></div>
       <div class="pk-times"><span>${hmx(p.dep)}</span><span class="pk-dur">${fmtDur(d)}</span><span>${hmx(p.arr)}</span></div>
       <div class="pk-sub"><span>出發</span><span>抵達${dest}</span></div>
       ${stripHTML(p,'xa-strip pk-strip')}
       <div class="pk-legs">${planSummary(p,r.meta)}</div>
     </button>`;
   }).join('');
-  document.getElementById('pkOv').classList.add('show');
+}
+// 換一個方案：收合目前方案，展開其他方案供選擇；再按一次回到目前方案
+function toggleSwap(btn){
+  const box=btn.closest('.xd');if(!box)return;
+  const on=box.classList.toggle('swap');
+  btn.textContent=on?'返回目前方案':'換一個方案';
+  btn.setAttribute('aria-expanded',String(on));
 }
 function closePlanPicker(e){if(e&&e.target!==document.getElementById('pkOv'))return;document.getElementById('pkOv').classList.remove('show')}
 function choosePlan(k,i){
@@ -2436,6 +2456,7 @@ function renderDir(k,r,T0,sel=0){
   r.T0=T0;
   const el=document.getElementById('xd'+k);
   const {plans,meta,bufs,hsrMax,fallback}=r;
+  el.classList.remove('swap');
   if(!plans.length&&r.missing&&r.missing.length){
     el.innerHTML=xdHead(k)+`<div class="xd-msg">TDX 目前查不到 ${dayFull(Math.floor(T0/1440))} 的${[...new Set(r.missing)].join('、')}時刻（可能還沒公布，或這天停駛）。換個日期試試，或稍後按上方「更新」。</div>`;
     return;
@@ -2455,7 +2476,7 @@ function renderDir(k,r,T0,sel=0){
   const tight=best.legs.some((l,i)=>i<best.legs.length-1&&best.legs[i+1].dep-l.arr-bufs[i]<3);
   if(tight) tags.push(`<span class="xtag r">轉乘偏緊</span>`);
   const nX=best.legs.length-1;
-  el.innerHTML=xdHead(k,`<span data-dep="${best.dep}"></span>`)+(xOnly===k&&plans.length>1?`<button class="xf-upd" style="display:block;margin:6px 18px 0;color:var(--copper);font-weight:800;font-size:14px" onclick="openPlanPicker('${k}')">換一個方案</button>`:'')+`
+  el.innerHTML=xdHead(k,`<span data-dep="${best.dep}"></span>`)+(xOnly===k&&plans.length>1?`<button class="xf-upd xpk-tg" aria-expanded="false" onclick="toggleSwap(this)">換一個方案</button>`:'')+`
     <div class="xd-sum">
       <div><div class="xd-lbl">出發</div><div class="xd-big">${hmx(best.dep)}</div></div>
       <div class="xd-mid"><div class="tot">${fmtDur(best.arr-best.dep)}</div><div class="xfn">轉乘 ${nX} 次</div></div>
@@ -2470,6 +2491,7 @@ function renderDir(k,r,T0,sel=0){
       return `<div class="xalt" onclick="this.nextElementSibling.classList.toggle('show')">
         <span class="xa-t">${hm(p.dep)} – ${hm(p.arr)}</span>${stripHTML(p,'xa-strip')}<span class="xa-d">${fmtDur(d)}${d===minDur&&best.arr-best.dep!==minDur?' 最短':''}</span>
       </div><div class="xalt-body">${timelineHTML(p,meta,bufs,r)}</div>`}).join('')}</div>`:''}
+    ${xOnly===k&&plans.length>1?`<div class="xpk-alts"><div class="xpk-hint">選擇要搭的方案</div>${planCardsHTML(k,r,sel)}</div>`:''}
     ${allHsrHTML(k,r,T0)}`;
   tickXfer();
 }
@@ -2563,6 +2585,8 @@ function tickXfer(){
 async function init(){
   loadF();renderF();upUI();updateClock();renderDateStrip();
   setInterval(updateClock,30000);
+  // 轉乘頁的剩餘時間每 10 秒依當下時間更新（方案列表、彈窗與展開卡片共用）
+  setInterval(()=>{if(currentTab==='xfer')tickXfer()},10000);
   document.getElementById('resCont').innerHTML=`<div class="empty-st"><div class="esi">🚈</div><div class="est">選擇起訖站開始查詢</div><div class="ess">選好出發站與到達站<br>按下查詢即可查看班次時刻</div></div>`;
 
   // Auto-connect if saved creds exist
