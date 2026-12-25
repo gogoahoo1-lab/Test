@@ -400,6 +400,14 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 .xpk-alts .pk-top{flex-wrap:wrap}
 .xpk-alts .pk-opt{background:var(--card2)}
 .pk-opt.cur{border-color:var(--copper);background:var(--copper-g2)}
+/* 有新版本時的更新提示 */
+.upd{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:80;display:flex;align-items:center;gap:10px;background:var(--card2);border:1px solid var(--copper);border-radius:16px;padding:12px 12px 12px 16px;box-shadow:0 10px 30px rgba(0,0,0,.45);font-size:14px;color:var(--text);line-height:1.5;animation:updIn .35s ease both}
+@keyframes updIn{from{transform:translateY(-12px);opacity:0}}
+.upd span{flex:1;min-width:0}
+.upd b{color:var(--copper-l)}
+.upd button{border:none;font-family:inherit;font-size:14px;font-weight:700;border-radius:12px;height:36px;padding:0 14px;cursor:pointer;flex:none}
+.upd-go{background:var(--copper);color:#fff}
+.upd-later{background:transparent;color:var(--text2)}
 .xd.swap .xpk-alts{display:flex}
 .xd.swap .xd-sum,.xd.swap .xstrip,.xd.swap .xd-tags,.xd.swap .xtl,.xd.swap .xalts{display:none}
 .xd-more{font-size:11px;color:var(--text3);padding:10px 18px}
@@ -2581,12 +2589,47 @@ function tickXfer(){
   });
 }
 
+// ---- 版本更新提示：版本檔有新版時，頂部顯示「更新」按鈕 ----
+const APP_VER='2026.12.25.1';   // 每次發布新版時改這個數字
+const UPDATE_URL='';            // 版本檔網址，內容為 {"version":"…","url":"新版網址","notes":"更新說明"}；留空則不檢查
+function verNewer(a,b){
+  const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);
+  for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d) return d>0}
+  return false;
+}
+async function checkUpdate(){
+  if(!UPDATE_URL) return;
+  try{
+    const r=await fetch(UPDATE_URL+(UPDATE_URL.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return;
+    const j=await r.json();
+    if(!j.version||!j.url||!verNewer(j.version,APP_VER)) return;
+    let skip=null;try{skip=localStorage.getItem('upd_skip')}catch(e){}
+    if(skip===String(j.version)) return;
+    showUpdateBanner(j);
+  }catch(e){}
+}
+function showUpdateBanner(j){
+  if(document.getElementById('updBar')) return;
+  const bar=document.createElement('div');
+  bar.id='updBar';bar.className='upd';bar.setAttribute('role','status');
+  const span=document.createElement('span');
+  span.innerHTML=`<b>有新版本 ${esc(j.version)}</b>${j.notes?'<br>'+esc(j.notes):''}`;
+  const go=document.createElement('button');go.className='upd-go';go.textContent='更新';
+  go.onclick=()=>{location.href=j.url};
+  const later=document.createElement('button');later.className='upd-later';later.textContent='稍後';
+  later.onclick=()=>{try{localStorage.setItem('upd_skip',String(j.version))}catch(e){}bar.remove()};
+  bar.append(span,go,later);document.body.appendChild(bar);
+}
+
 // Init
 async function init(){
   loadF();renderF();upUI();updateClock();renderDateStrip();
   setInterval(updateClock,30000);
   // 轉乘頁的剩餘時間每 10 秒依當下時間更新（方案列表、彈窗與展開卡片共用）
   setInterval(()=>{if(currentTab==='xfer')tickXfer()},10000);
+  checkUpdate();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
   document.getElementById('resCont').innerHTML=`<div class="empty-st"><div class="esi">🚈</div><div class="est">選擇起訖站開始查詢</div><div class="ess">選好出發站與到達站<br>按下查詢即可查看班次時刻</div></div>`;
 
   // Auto-connect if saved creds exist
