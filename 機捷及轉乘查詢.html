@@ -438,6 +438,12 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 .trn-w{font-size:13px;font-weight:700;color:var(--copper-l);font-variant-numeric:tabular-nums;white-space:nowrap}
 .trn-badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--hsr);color:#fff}
 .trn-raw{margin:12px 18px 16px;font-size:11px;color:var(--text3)}
+.trn-picks{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 12px 4px;margin-bottom:12px}
+.trn-prow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.trn-plb{font-size:13px;font-weight:800;color:var(--copper-l);width:36px;flex:none}
+.trn-tools{display:flex;justify-content:flex-end;padding:0 2px 6px}
+.trn-swap{background:none;border:none;color:var(--copper);font-family:inherit;font-size:13px;font-weight:700;padding:4px 2px;cursor:pointer}
+.trn-dseg{margin-top:0}
 .trn-raw pre{white-space:pre-wrap;word-break:break-all;background:var(--card2);padding:8px;border-radius:8px;max-height:180px;overflow:auto}
 .xd.swap .xpk-alts{display:flex}
 .xd.swap .xd-sum,.xd.swap .xstrip,.xd.swap .xd-tags,.xd.swap .xtl,.xd.swap .xalts{display:none}
@@ -2639,10 +2645,22 @@ function tickXfer(){
   });
 }
 
-// ========== 列車時刻：台鐵／高鐵各站班表（今日） ==========
-let trnMode='tra',trnTra=null,trnHsr=HSR_ID.TY,trnAll=false,trnReq=0,trnTimer=null,trnRows=null,trnTraList=null;
-function trnLoadPref(){try{trnMode=localStorage.getItem('trn_mode')||'tra';trnTra=localStorage.getItem('trn_tra')||null;trnHsr=localStorage.getItem('trn_hsr')||HSR_ID.TY}catch(e){}}
-function trnSavePref(){try{localStorage.setItem('trn_mode',trnMode);if(trnTra)localStorage.setItem('trn_tra',trnTra);localStorage.setItem('trn_hsr',trnHsr)}catch(e){}}
+// ========== 時刻：南下／北上、起訖站查詢（台鐵／高鐵，今日班次） ==========
+let trnMode='tra',trnDir='S',trnAll=false,trnReq=0,trnTimer=null,trnRows=null,trnTraList=null,trnPairs={};
+function trnLoadPref(){
+  try{
+    trnMode=localStorage.getItem('trn_mode')||'tra';
+    trnDir=localStorage.getItem('trn_dir')||'S';
+    trnPairs=JSON.parse(localStorage.getItem('trn_pairs')||'{}')||{};
+  }catch(e){}
+}
+function trnSavePref(){
+  try{
+    localStorage.setItem('trn_mode',trnMode);
+    localStorage.setItem('trn_dir',trnDir);
+    localStorage.setItem('trn_pairs',JSON.stringify(trnPairs));
+  }catch(e){}
+}
 async function trnTraStations(){
   if(trnTraList) return trnTraList;
   const d=await cfetch(`${TRA_BASE}/Station?$format=JSON`,864e5);
@@ -2654,98 +2672,108 @@ async function trnTraStations(){
   }).filter(x=>x.id&&x.name);
   return trnTraList;
 }
-// 從回應裡找出所有「班次」物件（不管巢狀結構為何），再抓出這一站的時間
-function trnWalk(d,id){
-  const found=[];
-  const walk=(o,depth)=>{
-    if(!o||typeof o!=='object'||depth>5) return;
-    if(Array.isArray(o)){o.forEach(x=>walk(x,depth+1));return}
-    const info=o.TrainInfo||o.DailyTrainInfo||null;
-    const no=o.TrainNo??info?.TrainNo;
-    if(no!=null&&no!==''){found.push(o);return}
-    Object.values(o).forEach(v=>walk(v,depth+1));
-  };
-  walk(d,0);
-  const seen=new Set(),rows=[];
-  for(const x of found){
-    const info=x.TrainInfo||x.DailyTrainInfo||x;
-    const no=String(x.TrainNo??info.TrainNo);
-    const stops=x.StopTimes||[];
-    const st=stops.find(s=>s.StationID===id)||x;
-    const dep=toMin(st.DepartureTime||st.ArrivalTime);
-    if(dep==null) continue;
-    const key=no+'@'+dep;if(seen.has(key)) continue;seen.add(key);
-    const type=info.TrainTypeName?.Zh_tw||x.TrainTypeName?.Zh_tw||'';
-    const end=info.EndingStationName?.Zh_tw||x.EndingStationName?.Zh_tw||(stops.length?stops[stops.length-1].StationName?.Zh_tw:'')||'';
-    rows.push({no:esc(no),type:esc(type),end:esc(end),dep,sortKey:dep<SVC_CUT?dep+1440:dep});
+const trnStnName=(mode,id)=>mode==='tra'?(trnTraList||[]).find(s=>s.id===id)?.name||id:HSR_NAME[id]||id;
+const trnCountyOf=id=>(trnTraList||[]).find(s=>s.id===id)?.county||'';
+// 每個「方向」各自記住起訖站；預設：南下＝北→南，北上＝南→北
+function trnPair(){
+  const key=trnMode+'-'+trnDir;
+  if(!trnPairs[key]){
+    if(trnMode==='tra'){
+      const byName=n=>(trnTraList||[]).find(s=>s.name===n)?.id||null;
+      const a=byName('桃園'),b=byName('屏東');
+      trnPairs[key]=trnDir==='S'?{o:a,d:b}:{o:b,d:a};
+    }else{
+      const a=HSR_ID.TY,b=HSR_ID.ZY;
+      trnPairs[key]=trnDir==='S'?{o:a,d:b}:{o:b,d:a};
+    }
   }
-  return rows.sort((a,b)=>a.sortKey-b.sortKey);
+  return trnPairs[key];
 }
-async function loadTraBoard(id){
-  if(!id) throw new Error('NO_STATION');
-  const [d,delays]=await Promise.all([
-    cfetch(`${TRA_BASE}/DailyTimetable/Station/${id}/${ymd(0)}?$top=2000&$format=JSON`,216e5),
-    loadDelays()
-  ]);
-  const live=Object.keys(delays).length>0;
-  const rows=trnWalk(d,id).map(r=>({...r,delay:live&&delays[r.no]!=null?delays[r.no]:null}));
-  return {kind:'tra',rows,raw:d,live,stn:trnTraList?.find(s=>s.id===id)?.name||''};
+function trnPickHTML(end,lbl){
+  const p=trnPair(),id=p[end];
+  if(trnMode==='hsr'){
+    return `<div class="trn-prow"><span class="trn-plb">${lbl}</span><select class="trn-sel" aria-label="${lbl}" onchange="trnPickStn('${end}',this.value)">${HSR_ST.map(([v,n])=>`<option value="${v}"${v===id?' selected':''}>${n}</option>`).join('')}</select></div>`;
+  }
+  const list=trnTraList||[];
+  if(!list.length) return `<div class="trn-prow"><span class="trn-plb">${lbl}</span><select class="trn-sel" disabled><option>無法載入車站</option></select></div>`;
+  const counties=[...new Set(list.map(s=>s.county))].sort((a,b)=>(CNTY_ORDER.indexOf(a)+1||99)-(CNTY_ORDER.indexOf(b)+1||99));
+  const cur=list.find(s=>s.id===id)||list[0];
+  const stns=list.filter(s=>s.county===cur.county);
+  return `<div class="trn-prow"><span class="trn-plb">${lbl}</span>
+    <select class="trn-sel trn-csel" aria-label="${lbl}縣市" onchange="trnPickCounty('${end}',this.value)">${counties.map(c=>`<option value="${esc(c)}"${c===cur.county?' selected':''}>${esc(c)}</option>`).join('')}</select>
+    <select class="trn-sel" aria-label="${lbl}車站" onchange="trnPickStn('${end}',this.value)">${stns.map(x=>`<option value="${x.id}"${x.id===cur.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
+  </div>`;
 }
-async function loadHsrBoard(id){
-  const d=await cfetch(`${THSR_BASE}/DailyTimetable/Station/${id}/${ymd(0)}?$top=2000&$format=JSON`,216e5);
-  return {kind:'hsr',rows:trnWalk(d,id).map(r=>({...r,type:'高鐵',delay:null})),raw:d,live:false,stn:HSR_NAME[id]||''};
+const CNTY_ORDER=['基隆市','台北市','新北市','桃園市','新竹市','新竹縣','苗栗縣','台中市','彰化縣','南投縣','雲林縣','嘉義市','嘉義縣','台南市','高雄市','屏東縣','宜蘭縣','花蓮縣','台東縣'];
+function trnPickCounty(end,c){
+  const f=(trnTraList||[]).find(s=>s.county===c);
+  if(f){trnPair()[end]=f.id;trnSavePref();renderTrains()}
+}
+function trnPickStn(end,v){trnPair()[end]=v;trnSavePref();renderTrains()}
+function trnSwap(){const p=trnPair();[p.o,p.d]=[p.d,p.o];trnSavePref();renderTrains()}
+function trnSetDir(d){trnDir=d;trnSavePref();trnRows=null;renderTrains()}
+function trnSetMode(m){trnMode=m;trnSavePref();trnRows=null;renderTrains()}
+function trnSetAll(v){trnAll=v;if(trnRows){renderTrainsShell();paintTrains(trnRows)}else renderTrains()}
+
+async function loadTrips(){
+  const p=trnPair();
+  if(!p.o||!p.d) throw new Error('NO_STATION');
+  if(p.o===p.d) throw new Error('SAME_STATION');
+  const from=trnStnName(trnMode,p.o),to=trnStnName(trnMode,p.d);
+  if(trnMode==='tra'){
+    const [d,delays]=await Promise.all([
+      cfetch(`${TRA_BASE}/DailyTrainTimetable/OD/${p.o}/to/${p.d}/${ymd(0)}?$top=2000&$format=JSON`,216e5),
+      loadDelays()
+    ]);
+    const live=Object.keys(delays).length>0;
+    const trips=parseTRA(d,p.o,p.d,0).map(t=>({...t,delay:live&&delays[t.no]!=null?delays[t.no]:null})).sort((a,b)=>a.dep-b.dep);
+    return {kind:'tra',trips,live,raw:d,from,to};
+  }
+  const d=await cfetch(`${THSR_BASE}/DailyTimetable/OD/${p.o}/to/${p.d}/${ymd(0)}?$top=2000&$format=JSON`,216e5);
+  const trips=parseTHSR(d,0).map(t=>({...t,type:'高鐵',delay:null})).sort((a,b)=>a.dep-b.dep);
+  return {kind:'hsr',trips,live:false,raw:d,from,to};
 }
 function trnErr(e){
   const m=e&&e.message;
   if(m==='NO_CREDS') return '尚未設定 TDX 金鑰，請到設定頁輸入。';
-  if(m==='NO_STATION') return '請先選擇車站。';
+  if(m==='NO_STATION') return '請先選擇起站與迄站。';
+  if(m==='SAME_STATION') return '起站與迄站不能相同，請重新選擇。';
   if(m==='RATE_LIMIT') return 'TDX 暫時限制查詢次數，等 10 秒左右再按「更新」。';
   return `查詢失敗：${esc(m||'未知錯誤')}。按「更新」再試一次。`;
 }
-const CNTY_ORDER=['基隆市','台北市','新北市','桃園市','新竹市','新竹縣','苗栗縣','台中市','彰化縣','南投縣','雲林縣','嘉義市','嘉義縣','台南市','高雄市','屏東縣','宜蘭縣','花蓮縣','台東縣'];
-function trnPickHTML(){
-  const list=trnTraList||[];
-  if(!list.length) return '<select class="trn-sel" disabled><option>無法載入車站</option></select>';
-  const counties=[...new Set(list.map(s=>s.county))].sort((a,b)=>(CNTY_ORDER.indexOf(a)+1||99)-(CNTY_ORDER.indexOf(b)+1||99));
-  const cur=list.find(s=>s.id===trnTra)||list[0];
-  const stns=list.filter(s=>s.county===cur.county);
-  return `<div class="trn-pick">
-    <select class="trn-sel trn-csel" aria-label="選擇縣市" onchange="trnSetCounty(this.value)">${counties.map(c=>`<option value="${esc(c)}"${c===cur.county?' selected':''}>${esc(c)}</option>`).join('')}</select>
-    <select class="trn-sel" aria-label="選擇車站" onchange="trnSetStn(this.value)">${stns.map(x=>`<option value="${x.id}"${x.id===cur.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
-  </div>`;
-}
-function trnSetCounty(c){
-  const f=(trnTraList||[]).find(s=>s.county===c);
-  if(f){trnTra=f.id;trnSavePref();renderTrains()}
-}
 function renderTrainsShell(){
-  const sel=trnMode==='tra'
-    ?trnPickHTML()
-    :`<select class="trn-sel" aria-label="選擇高鐵車站" onchange="trnSetStn(this.value)">${HSR_ST.map(([id,n])=>`<option value="${id}"${id===trnHsr?' selected':''}>${n}</option>`).join('')}</select>`;
+  const p=trnPair();
+  const dirSeg=`<div class="trn-seg trn-dseg" role="tablist">
+      <button class="trn-sg${trnDir==='S'?' on':''}" onclick="trnSetDir('S')">南下</button>
+      <button class="trn-sg${trnDir==='N'?' on':''}" onclick="trnSetDir('N')">北上</button>
+    </div>`;
   document.getElementById('trainCont').innerHTML=`
-    <div class="xf-hd"><div class="xf-title">班次一覽</div><button class="xf-upd" id="trnUpd" onclick="renderTrains()">更新中⋯</button></div>
+    <div class="xf-hd"><div class="xf-title">班次查詢</div><button class="xf-upd" id="trnUpd" onclick="renderTrains()">更新中⋯</button></div>
     <div class="trn-seg" role="tablist">
       <button class="trn-sg${trnMode==='tra'?' on':''}" onclick="trnSetMode('tra')">台鐵</button>
       <button class="trn-sg${trnMode==='hsr'?' on':''}" onclick="trnSetMode('hsr')">高鐵</button>
     </div>
-    <div class="trn-ctrl">${sel}
+    ${dirSeg}
+    <div class="trn-picks">
+      ${trnPickHTML('o','起站')}
+      ${trnPickHTML('d','迄站')}
+      <div class="trn-tools"><button class="trn-swap" onclick="trnSwap()">⇅ 對調起訖</button></div>
+    </div>
+    <div class="trn-ctrl">
       <div class="trn-range"><button class="${trnAll?'':'on'}" onclick="trnSetAll(false)">即將發車</button><button class="${trnAll?'on':''}" onclick="trnSetAll(true)">全天</button></div>
     </div>
-    <div class="xd" id="trnBox"><div class="xd-load"><i></i>查詢今日班表⋯</div></div>`;
+    <div class="xd" id="trnBox"><div class="xd-load"><i></i>查詢今日班次⋯</div></div>`;
 }
 async function renderTrains(){
   const req=++trnReq;
   trnLoadPref();
   let stErr=null;
-  if(trnMode==='tra'){
-    try{await trnTraStations()}catch(e){stErr=e}
-    if(!trnTra&&trnTraList){const f=trnTraList.find(s=>s.name==='桃園')||trnTraList[0];trnTra=f?f.id:null;trnSavePref()}
-  }
+  if(trnMode==='tra'){try{await trnTraStations()}catch(e){stErr=e}}
   if(req!==trnReq) return;
   renderTrainsShell();
   try{
     if(stErr) throw stErr;
-    const data=trnMode==='tra'?await loadTraBoard(trnTra):await loadHsrBoard(trnHsr);
+    const data=await loadTrips();
     if(req!==trnReq) return;
     paintTrains(data);
   }catch(e){
@@ -2760,13 +2788,15 @@ function paintTrains(data){
   trnRows=data;
   const box=document.getElementById('trnBox');if(!box) return;
   const now=nowM(),unit=data.kind==='tra'?'台鐵':'高鐵';
-  if(!data.rows.length){
-    box.innerHTML=`<div class="xd-msg">${dayFull(0)} 查不到${unit}${data.stn?' '+esc(data.stn):''}的班次。可能是 TDX 還沒公布，或站名選擇有誤。</div><details class="trn-raw"><summary>原始回應（回報問題時可提供）</summary><pre>${esc(JSON.stringify(data.raw).slice(0,1500))}</pre></details>`;
+  const route=`${esc(data.from)} → ${esc(data.to)}`;
+  if(!data.trips.length){
+    const raw=data.kind==='tra'?`<details class="trn-raw"><summary>原始回應（回報問題時可提供）</summary><pre>${esc(JSON.stringify(data.raw).slice(0,1500))}</pre></details>`:'';
+    box.innerHTML=`<div class="xd-msg">${dayFull(0)} 沒有${unit} ${route} 的班次。</div>${raw}`;
     return;
   }
-  const all=data.rows.map(r=>({...r,eta:r.dep+(r.delay||0)}));
+  const all=data.trips.map(r=>({...r,eta:r.dep+(r.delay||0)}));
   const win=trnAll?all:all.filter(r=>r.eta>=now-5&&r.eta<=now+180);
-  if(!win.length){box.innerHTML=`<div class="xd-msg">接下來 3 小時沒有${unit}班次。按上方「全天」看全部班次。</div>`;return}
+  if(!win.length){box.innerHTML=`<div class="xd-msg">${route}：接下來 3 小時沒有班次。按上方「全天」看全部班次。</div>`;return}
   const nx=win.find(r=>r.eta>=now-1);
   const rowsHTML=win.map(r=>{
     const past=r.eta<now-1,isNext=r===nx;
@@ -2775,15 +2805,13 @@ function paintTrains(data){
     const tm=r.delay>0?`<s>${hm(r.dep)}</s><b>${hm(r.eta)}</b>`:`<b>${hm(r.dep)}</b>`;
     return `<div class="trn-row${past?' past':''}${isNext?' next':''}">
       <div class="trn-t">${tm}</div>
-      <div class="trn-m"><div class="trn-top">${badge}<span class="trn-no">${r.no}</span>${late}${isNext?'<span class="xtag">下一班</span>':''}</div><div class="trn-sub">往 ${r.end||'—'}</div></div>
+      <div class="trn-m"><div class="trn-top">${badge}<span class="trn-no">${r.no}</span>${late}${isNext?'<span class="xtag">下一班</span>':''}</div>
+        <div class="trn-sub">抵達 ${hm(r.arr+(r.delay||0))}・${fmtDur(r.arr-r.dep)}</div></div>
       <div class="trn-w" data-dep="${r.eta}">${waitLabel(r.eta,now)}</div>
     </div>`;
   }).join('');
   box.innerHTML=`<div class="trn-list">${rowsHTML}</div>`;
 }
-function trnSetMode(m){trnMode=m;trnSavePref();trnRows=null;renderTrains()}
-function trnSetStn(v){if(trnMode==='tra')trnTra=v;else trnHsr=v;trnSavePref();renderTrains()}
-function trnSetAll(v){trnAll=v;if(trnRows){renderTrainsShell();paintTrains(trnRows)}else renderTrains()}
 
 // ---- 版本更新提示：版本檔有新版時，頂部顯示「更新」按鈕 ----
 const APP_VER='2026.12.25.1';   // 每次發布新版時改這個數字
