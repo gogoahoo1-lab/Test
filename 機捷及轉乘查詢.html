@@ -2824,6 +2824,11 @@ function findStops(d){
   walk(d,0);
   return out||[];
 }
+// 點停靠站列表任一處：收摺
+function trnCollapse(wrap){
+  wrap.classList.remove('open');
+  trnOpen.delete(wrap.dataset.no);
+}
 // 點高鐵車次：展開／收合整班車的停靠站（含目的地之後的延續行駛站）
 function trnToggleStops(wrap){
   const on=wrap.classList.toggle('open');
@@ -2881,7 +2886,7 @@ function paintTrains(data){
       <div class="trn-w" data-dep="${r.eta}">${waitLabel(r.eta,now)}</div>
     </div>`;
     if(data.kind!=='hsr') return row;
-    return `<div class="trn-wrap${trnOpen.has(r.no)?' open':''}" data-no="${r.no}">${row}<div class="trn-stops"></div></div>`;
+    return `<div class="trn-wrap${trnOpen.has(r.no)?' open':''}" data-no="${r.no}">${row}<div class="trn-stops"${data.kind==='hsr'?' onclick="trnCollapse(this.parentNode)"':''}></div></div>`;
   }).join('');
   box.innerHTML=`<div class="trn-list">${rowsHTML}</div>`;
   box.querySelectorAll('.trn-wrap.open').forEach(w=>trnLoadStops(w));
