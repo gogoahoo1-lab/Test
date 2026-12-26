@@ -444,6 +444,7 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 .trn-tools{display:flex;justify-content:flex-end;padding:0 2px 6px}
 .trn-swap{background:none;border:none;color:var(--copper);font-family:inherit;font-size:13px;font-weight:700;padding:4px 2px;cursor:pointer}
 .trn-dseg{margin-top:0}
+.trn-ta{width:100%;height:160px;font-size:11px;background:var(--card2);color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:8px;font-family:monospace;box-sizing:border-box}
 .trn-raw pre{white-space:pre-wrap;word-break:break-all;background:var(--card2);padding:8px;border-radius:8px;max-height:180px;overflow:auto}
 .xd.swap .xpk-alts{display:flex}
 .xd.swap .xd-sum,.xd.swap .xstrip,.xd.swap .xd-tags,.xd.swap .xtl,.xd.swap .xalts{display:none}
@@ -2646,7 +2647,7 @@ function tickXfer(){
 }
 
 // ========== 時刻：南下／北上、起訖站查詢（台鐵／高鐵，今日班次） ==========
-let trnMode='tra',trnDir='S',trnAll=false,trnReq=0,trnTimer=null,trnRows=null,trnTraList=null,trnPairs={};
+let trnMode='tra',trnDir='S',trnAll=false,trnReq=0,trnTimer=null,trnRows=null,trnTraList=null,trnPairs={},trnTraDiag='';
 function trnLoadPref(){
   try{
     trnMode=localStorage.getItem('trn_mode')||'tra';
@@ -2661,15 +2662,25 @@ function trnSavePref(){
     localStorage.setItem('trn_pairs',JSON.stringify(trnPairs));
   }catch(e){}
 }
+// 台鐵車站所屬縣市（依使用者提供的車站清單，共 239 站；八斗子、海科館歸為基隆市）
+const TRA_COUNTY={"八堵":"基隆市","三坑":"基隆市","基隆":"基隆市","暖暖":"基隆市","七堵":"基隆市","百福":"基隆市","南港":"台北市","松山":"台北市","台北":"台北市","萬華":"台北市","福隆":"新北市","貢寮":"新北市","雙溪":"新北市","牡丹":"新北市","三貂嶺":"新北市","猴硐":"新北市","瑞芳":"新北市","四腳亭":"新北市","五堵":"基隆市","汐止":"新北市","汐科":"新北市","板橋":"新北市","浮洲":"新北市","樹林":"新北市","南樹林":"新北市","山佳":"新北市","鶯歌":"新北市","大華":"新北市","十分":"新北市","望古":"新北市","嶺腳":"新北市","平溪":"新北市","菁桐":"新北市","海科館":"基隆市","八斗子":"基隆市","桃園":"桃園市","內壢":"桃園市","中壢":"桃園市","埔心":"桃園市","楊梅":"桃園市","富岡":"桃園市","新富":"桃園市","北湖":"新竹縣","湖口":"新竹縣","新豐":"新竹縣","竹北":"新竹縣","竹中":"新竹縣","上員":"新竹縣","榮華":"新竹縣","竹東":"新竹縣","橫山":"新竹縣","九讚頭":"新竹縣","合興":"新竹縣","富貴":"新竹縣","內灣":"新竹縣","六家":"新竹縣","北新竹":"新竹市","千甲":"新竹市","新莊":"新竹市","新竹":"新竹市","三姓橋":"新竹市","香山":"新竹市","崎頂":"苗栗縣","竹南":"苗栗縣","談文":"苗栗縣","大山":"苗栗縣","後龍":"苗栗縣","龍港":"苗栗縣","白沙屯":"苗栗縣","新埔":"苗栗縣","通霄":"苗栗縣","苑裡":"苗栗縣","造橋":"苗栗縣","豐富":"苗栗縣","苗栗":"苗栗縣","南勢":"苗栗縣","銅鑼":"苗栗縣","三義":"苗栗縣","日南":"台中市","大甲":"台中市","台中港":"台中市","清水":"台中市","沙鹿":"台中市","龍井":"台中市","大肚":"台中市","追分":"台中市","泰安":"台中市","后里":"台中市","豐原":"台中市","栗林":"台中市","潭子":"台中市","頭家厝":"台中市","松竹":"台中市","太原":"台中市","精武":"台中市","台中":"台中市","五權":"台中市","大慶":"台中市","烏日":"台中市","新烏日":"台中市","成功":"台中市","彰化":"彰化縣","花壇":"彰化縣","大村":"彰化縣","員林":"彰化縣","永靖":"彰化縣","社頭":"彰化縣","田中":"彰化縣","二水":"彰化縣","源泉":"彰化縣","濁水":"南投縣","龍泉":"南投縣","集集":"南投縣","水里":"南投縣","車埕":"南投縣","林內":"雲林縣","石榴":"雲林縣","斗六":"雲林縣","斗南":"雲林縣","石龜":"雲林縣","大林":"嘉義縣","民雄":"嘉義縣","水上":"嘉義縣","南靖":"嘉義縣","嘉北":"嘉義市","嘉義":"嘉義市","後壁":"台南市","新營":"台南市","柳營":"台南市","林鳳營":"台南市","隆田":"台南市","拔林":"台南市","善化":"台南市","南科":"台南市","新市":"台南市","永康":"台南市","大橋":"台南市","台南":"台南市","保安":"台南市","仁德":"台南市","中洲":"台南市","長榮大學":"台南市","沙崙":"台南市","大湖":"高雄市","路竹":"高雄市","岡山":"高雄市","橋頭":"高雄市","楠梓":"高雄市","新左營":"高雄市","左營":"高雄市","內惟":"高雄市","美術館":"高雄市","鼓山":"高雄市","三塊厝":"高雄市","高雄":"高雄市","民族":"高雄市","科工館":"高雄市","正義":"高雄市","鳳山":"高雄市","後庄":"高雄市","九曲堂":"高雄市","六塊厝":"屏東縣","屏東":"屏東縣","歸來":"屏東縣","麟洛":"屏東縣","西勢":"屏東縣","竹田":"屏東縣","潮州":"屏東縣","崁頂":"屏東縣","南州":"屏東縣","鎮安":"屏東縣","林邊":"屏東縣","佳冬":"屏東縣","東海":"屏東縣","枋寮":"屏東縣","加祿":"屏東縣","內獅":"屏東縣","枋山":"屏東縣","石城":"宜蘭縣","大里":"宜蘭縣","大溪":"宜蘭縣","龜山":"宜蘭縣","外澳":"宜蘭縣","頭城":"宜蘭縣","頂埔":"宜蘭縣","礁溪":"宜蘭縣","四城":"宜蘭縣","宜蘭":"宜蘭縣","二結":"宜蘭縣","中里":"宜蘭縣","羅東":"宜蘭縣","冬山":"宜蘭縣","新馬":"宜蘭縣","蘇澳新":"宜蘭縣","蘇澳":"宜蘭縣","永樂":"宜蘭縣","東澳":"宜蘭縣","南澳":"宜蘭縣","武塔":"宜蘭縣","漢本":"宜蘭縣","和平":"花蓮縣","和仁":"花蓮縣","崇德":"花蓮縣","新城":"花蓮縣","景美":"花蓮縣","北埔":"花蓮縣","花蓮":"花蓮縣","吉安":"花蓮縣","志學":"花蓮縣","平和":"花蓮縣","壽豐":"花蓮縣","豐田":"花蓮縣","林榮新光":"花蓮縣","南平":"花蓮縣","鳳林":"花蓮縣","萬榮":"花蓮縣","光復":"花蓮縣","大富":"花蓮縣","富源":"花蓮縣","瑞穗":"花蓮縣","三民":"花蓮縣","玉里":"花蓮縣","東里":"花蓮縣","東竹":"花蓮縣","富里":"花蓮縣","池上":"台東縣","海端":"台東縣","關山":"台東縣","瑞和":"台東縣","瑞源":"台東縣","鹿野":"台東縣","山里":"台東縣","台東":"台東縣","康樂":"台東縣","知本":"台東縣","太麻里":"台東縣","金崙":"台東縣","瀧溪":"台東縣","大武":"台東縣"};
 async function trnTraStations(){
   if(trnTraList) return trnTraList;
   const d=await cfetch(`${TRA_BASE}/Station?$format=JSON`,864e5);
   const list=d?.Stations||(Array.isArray(d)?d:[]);
+  // 縣市：先用下方的車站對照表（依站名）；對照表沒有的站，才從 TDX 地址取出「○○縣／市」
   trnTraList=list.map(x=>{
-    const addr=(x.StationAddress?.Zh_tw||x.StationAddress||'').replace('臺','台');
-    const m=String(addr).match(/^(.{2,3}?[縣市])/);
-    return {id:String(x.StationID||''),name:(x.StationName?.Zh_tw||'').replace('臺','台'),county:m?m[1]:'其他'};
+    const name=(x.StationName?.Zh_tw||'').replace('臺','台');
+    const raw=x.StationAddress?.Zh_tw??x.StationAddress??'';
+    const addr=String(raw).replace(/\s/g,'').replace('臺','台');
+    const m=addr.match(/([^\d\s]{2,3}[縣市])/);
+    return {id:String(x.StationID||''),name,county:TRA_COUNTY[name]||(m?m[1]:'未分類')};
   }).filter(x=>x.id&&x.name);
+  // 回報用：每一站的原始代碼、站名、TDX 地址（可複製貼給我，用來建立正確的縣市對照）
+  trnTraDiag=list.map(x=>{
+    const a=x.StationAddress?.Zh_tw??x.StationAddress??'';
+    return [x.StationID??'',x.StationName?.Zh_tw??'',a].join('\t');
+  }).join('\n');
   return trnTraList;
 }
 const trnStnName=(mode,id)=>mode==='tra'?(trnTraList||[]).find(s=>s.id===id)?.name||id:HSR_NAME[id]||id;
@@ -2759,6 +2770,7 @@ function renderTrainsShell(){
       ${trnPickHTML('d','迄站')}
       <div class="trn-tools"><button class="trn-swap" onclick="trnSwap()">⇅ 對調起訖</button></div>
     </div>
+    ${trnMode==='tra'&&trnTraDiag?`<details class="trn-raw trn-diag"><summary>車站資料（回報用，共 ${trnTraList?trnTraList.length:0} 站）</summary><textarea readonly class="trn-ta" onfocus="this.select()">${esc('StationID\t站名\t地址\n'+trnTraDiag)}</textarea></details>`:''}
     <div class="trn-ctrl">
       <div class="trn-range"><button class="${trnAll?'':'on'}" onclick="trnSetAll(false)">即將發車</button><button class="${trnAll?'on':''}" onclick="trnSetAll(true)">全天</button></div>
     </div>
