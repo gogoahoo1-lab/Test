@@ -438,6 +438,18 @@ body:not(.tab-xfer) .hero-time{margin-bottom:0}
 .trn-w{font-size:13px;font-weight:700;color:var(--copper-l);font-variant-numeric:tabular-nums;white-space:nowrap}
 .trn-badge{font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--hsr);color:#fff}
 .trn-raw{margin:12px 18px 16px;font-size:11px;color:var(--text3)}
+.trn-wrap{border-bottom:1px solid var(--border)}
+.trn-wrap:last-child{border-bottom:none}
+.trn-wrap .trn-row{border-bottom:none;cursor:pointer}
+.trn-stops{display:none;background:var(--card2);padding:4px 16px 12px}
+.trn-wrap.open .trn-stops{display:block}
+.trn-stl{display:flex;flex-direction:column}
+.trn-st{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border);font-size:15px}
+.trn-st:last-child{border-bottom:none}
+.trn-st b{font-variant-numeric:tabular-nums;font-weight:700}
+.trn-st.pre{opacity:.4}
+.trn-st.ext .trn-stn{color:var(--copper-l)}
+.trn-stops-msg{font-size:13px;color:var(--text3);padding:10px 0}
 .trn-picks{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px 12px 4px;margin-bottom:12px}
 .trn-prow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
 .trn-plb{font-size:13px;font-weight:800;color:var(--copper-l);width:36px;flex:none}
@@ -2304,7 +2316,7 @@ function updateHomeBtn(){
 function setPageTab(t){
   document.body.classList.remove('tab-home','tab-xfer','tab-settings','tab-trains');
   document.body.classList.add('tab-'+t);
-  const hn=document.querySelector('.hero-name');if(hn) hn.textContent=t==='xfer'?'轉乘時刻':t==='trains'?'列車時刻':'機捷時刻';
+  const hn=document.querySelector('.hero-name');if(hn) hn.textContent=t==='xfer'?'轉乘時刻':t==='trains'?'台/高鐵時刻':'機捷時刻';
 }
 function renderXferIntro(){
   const c=loadCreds(),ok=c.id&&c.secret;
@@ -2796,6 +2808,53 @@ async function renderTrains(){
   const u=document.getElementById('trnUpd');
   if(u&&req===trnReq){const d=new Date();u.textContent=`${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')} 更新`}
 }
+let trnOpen=new Set();   // 展開停靠站的高鐵車次（重新繪製後仍保持展開）
+// 從回應裡找出停靠站清單（StopTimes）
+function findStops(d){
+  let out=null;
+  const walk=(o,depth)=>{
+    if(out||!o||typeof o!=='object'||depth>6) return;
+    if(Array.isArray(o)){
+      if(o.length&&o[0]&&o[0].StationID!=null&&(o[0].DepartureTime||o[0].ArrivalTime)){out=o;return}
+      o.forEach(x=>walk(x,depth+1));return;
+    }
+    if(Array.isArray(o.StopTimes)&&o.StopTimes.length){out=o.StopTimes;return}
+    Object.values(o).forEach(v=>walk(v,depth+1));
+  };
+  walk(d,0);
+  return out||[];
+}
+// 點高鐵車次：展開／收合整班車的停靠站（含目的地之後的延續行駛站）
+function trnToggleStops(wrap){
+  const on=wrap.classList.toggle('open');
+  const no=wrap.dataset.no;
+  if(on){trnOpen.add(no);trnLoadStops(wrap)}else trnOpen.delete(no);
+}
+async function trnLoadStops(wrap){
+  const no=wrap.dataset.no,box=wrap.querySelector('.trn-stops');
+  box.innerHTML='<div class="trn-stops-msg">載入停靠站⋯</div>';
+  const p=trnPair();
+  try{
+    const d=await cfetch(`${THSR_BASE}/DailyTimetable/TrainNo/${no}/TrainDate/${ymd(0)}?$format=JSON`,216e5);
+    const st=findStops(d);
+    if(!st.length) throw new Error('NO_STOPS');
+    const oi=st.findIndex(x=>String(x.StationID)===String(p.o));
+    const di=st.findIndex(x=>String(x.StationID)===String(p.d));
+    box.innerHTML=`<div class="trn-stl">${st.map((x,i)=>{
+      const t=x.DepartureTime||x.ArrivalTime||'';
+      const raw=typeof x.StationName==='string'?x.StationName:(x.StationName?.Zh_tw||HSR_NAME[x.StationID]||'');
+      const name=esc(String(raw).replace('高鐵',''));
+      const ext=di>=0&&i>di, pre=oi>=0&&i<oi;
+      let tag='';
+      if(i===oi) tag='<span class="xtag">起</span>';
+      else if(i===di) tag='<span class="xtag">迄</span>';
+      else if(ext) tag='<span class="xtag g">延續行駛</span>';
+      return `<div class="trn-st${ext?' ext':''}${pre?' pre':''}"><b>${t?hm(toMin(t)):'—'}</b><span class="trn-stn">${name}</span>${tag}</div>`;
+    }).join('')}</div>`;
+  }catch(e){
+    box.innerHTML=`<div class="trn-stops-msg">${e.message==='NO_STOPS'?'查不到這班車的停靠站資料':trnErr(e)}</div>`;
+  }
+}
 function paintTrains(data){
   trnRows=data;
   const box=document.getElementById('trnBox');if(!box) return;
@@ -2815,14 +2874,17 @@ function paintTrains(data){
     const badge=data.kind==='hsr'?'<span class="trn-badge">高鐵</span>':`<span class="xh-type ${traCls(r.type)}">${r.type||'台鐵'}</span>`;
     const late=r.delay>0?`<span class="xdl late">晚 ${r.delay} 分</span>`:r.delay===0?'<span class="xdl ok">準點</span>':'';
     const tm=r.delay>0?`<s>${hm(r.dep)}</s><b>${hm(r.eta)}</b>`:`<b>${hm(r.dep)}</b>`;
-    return `<div class="trn-row${past?' past':''}${isNext?' next':''}">
+    const row=`<div class="trn-row${past?' past':''}${isNext?' next':''}"${data.kind==='hsr'?' onclick="trnToggleStops(this.parentNode)"':''}>
       <div class="trn-t">${tm}</div>
       <div class="trn-m"><div class="trn-top">${badge}<span class="trn-no">${r.no}</span>${late}${isNext?'<span class="xtag">下一班</span>':''}</div>
         <div class="trn-sub">抵達 ${hm(r.arr+(r.delay||0))}・${fmtDur(r.arr-r.dep)}</div></div>
       <div class="trn-w" data-dep="${r.eta}">${waitLabel(r.eta,now)}</div>
     </div>`;
+    if(data.kind!=='hsr') return row;
+    return `<div class="trn-wrap${trnOpen.has(r.no)?' open':''}" data-no="${r.no}">${row}<div class="trn-stops"></div></div>`;
   }).join('');
   box.innerHTML=`<div class="trn-list">${rowsHTML}</div>`;
+  box.querySelectorAll('.trn-wrap.open').forEach(w=>trnLoadStops(w));
 }
 
 // ---- 版本更新提示：版本檔有新版時，頂部顯示「更新」按鈕 ----
