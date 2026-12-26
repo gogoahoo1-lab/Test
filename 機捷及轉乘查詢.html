@@ -2831,9 +2831,11 @@ function trnCollapse(wrap){
 }
 // 點高鐵車次：展開／收合整班車的停靠站（含目的地之後的延續行駛站）
 function trnToggleStops(wrap){
-  const on=wrap.classList.toggle('open');
   const no=wrap.dataset.no;
-  if(on){trnOpen.add(no);trnLoadStops(wrap)}else trnOpen.delete(no);
+  if(wrap.classList.contains('open')){trnCollapse(wrap);return}
+  // 一次只展開一班：先收摺其他已展開的班次
+  document.querySelectorAll('.trn-wrap.open').forEach(w=>{if(w!==wrap)trnCollapse(w)});
+  wrap.classList.add('open');trnOpen.clear();trnOpen.add(no);trnLoadStops(wrap);
 }
 async function trnLoadStops(wrap){
   const no=wrap.dataset.no,box=wrap.querySelector('.trn-stops');
